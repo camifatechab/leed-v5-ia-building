@@ -1,0 +1,318 @@
+/* MRc1 — Building and Materials Reuse
+   Owner: Mary. Edit ONLY this file for this credit; see maintain.html for the field guide.
+   Scaffolded 2026-11-26 from the class deck. "src" = where a fact came from; "low": true = read off an image or inferred. */
+LEED.registerCredit({
+  "code": "MRc1",
+  "name": "Building and Materials Reuse",
+  "category": "MR",
+  "owner": "Mary",
+  "status": "draft",
+  "points": {
+    "nc": 3,
+    "cs": 5
+  },
+  "source": {
+    "edition": "LEED v5 BD+C Rating System, July 2026 Edition",
+    "url": "https://www.usgbc.org/sites/default/files/2026-07/LEED%20v5%20BD+C%20Rating%20System_July%202026.pdf",
+    "section": "Materials and Resources > MRc1, p. 130",
+    "references": [
+      "LEED v5 BD+C Reference Guide, July 2026: MRc1 starts p. 381",
+      "Case studies: Everitt Laboratory (University of Illinois), Pizitz (KPS Group), Fay House (Harvard)"
+    ]
+  },
+  "officialOptions": [
+    {
+      "name": "Option 1. Building Reuse",
+      "points": "1-3 NC (20/35/50% reuse) / 1-5 CS (10-50% reuse)"
+    },
+    {
+      "name": "Option 2. Materials Reuse",
+      "points": "1-2"
+    }
+  ],
+  "intent": {
+    "t": "Preserve existing building resources and extend the useful life of existing products instead of using newly manufactured materials.",
+    "src": "deck:Su Myat_MRc1.pdf s4; deck:Su Myat_MRc1.pdf s6"
+  },
+  "requirements": [
+    {
+      "t": "Option 1 Building Reuse: maintain existing structure (incl. floor & roof decking) and enclosure; % reused by project area; exclude structurally unsound/hazardous portions; window assemblies and roofing membranes excluded.",
+      "src": "deck:Su Myat_MRc1.pdf s4; deck:Su Myat_MRc1.pdf s5"
+    },
+    {
+      "t": "Option 2 Materials Reuse: reuse on-site or procure salvaged materials; Reuse % = amount reused / total amount per material type.",
+      "src": "deck:Su Myat_MRc1.pdf s6; deck:Su Myat_MRc1.pdf s8"
+    },
+    {
+      "t": "Options can be combined; total cannot exceed the rating-system max.",
+      "src": "deck:Su Myat_MRc1.pdf s3"
+    },
+    {
+      "t": "Salvage sent off-site counts to MRc5, not MRc1.",
+      "src": "deck:Su Myat_MRc1.pdf s6"
+    }
+  ],
+  "options": [
+    {
+      "name": "Option 1 - Building Reuse",
+      "points": "NC 1-3 / C&S 1-5",
+      "t": "NC: 20%=1, 35%=2, 50%=3. C&S: 10%=1, 20%=2, 30%=3, 40%=4, 50%=5.",
+      "src": "deck:Su Myat_MRc1.pdf s5"
+    },
+    {
+      "name": "Option 2 - Materials Reuse",
+      "points": "1-2",
+      "t": "1 pt: >=15% of 1 targeted type, or >=15% of 2 other types, or equivalent weighted avg. 2 pts: >=30% of 1 targeted, or >=15% of 2 targeted, or >=15% of 4 other types, or weighted avg. Targeted: carpeting, ceilings, furniture, interior walls. Other: lumber, doors, casework, floor coverings, lighting, plumbing fixtures, mech equipment, door hardware, project-defined.",
+      "src": "deck:Su Myat_MRc1.pdf s7; deck:Su Myat_MRc1.pdf s8"
+    }
+  ],
+  "v4v5": {
+    "t": "v4: 4 options under Building Life-Cycle Impact Reduction (historic reuse, abandoned/blighted, building & material reuse, WBLCA); v4.1: 2 options; v5: dedicated credit with Building Reuse + Materials Reuse, WBLCA moved to MRc2. NC points: v4 2-4, v4.1 1-4, v5 1-3; C&S v4 2-5, v4.1 2-5, v5 1-5.",
+    "src": "deck:Su Myat_MRc1.pdf s9; deck:Su Myat_MRc1.pdf s10"
+  },
+  "ia": {
+    "existing": [
+      {
+        "t": "Assessment based on drawing observations (elevation + typical 2F/3F plan) under New Construction.",
+        "src": "deck:Su Myat_MRc1.pdf s14"
+      },
+      {
+        "t": "Existing building is relatively new (foundations 'under 10 years').",
+        "src": "deck:Su Myat_MRc1.pdf s15",
+        "low": true
+      }
+    ],
+    "locations": [
+      {
+        "t": "Foundation & basement slabs (100% retained)",
+        "where": "B1-B2",
+        "src": "deck:Su Myat_MRc1.pdf s15"
+      },
+      {
+        "t": "Superstructure columns/beams/slabs (90%)",
+        "where": "all floors",
+        "src": "deck:Su Myat_MRc1.pdf s15"
+      },
+      {
+        "t": "Exterior enclosure: mullions, aluminium framing, solid wall panels (75%)",
+        "where": "all facades",
+        "src": "deck:Su Myat_MRc1.pdf s15"
+      },
+      {
+        "t": "Interior walls -> salvaged demountable partitions (1,600 m2)",
+        "where": "6F–10F",
+        "src": "deck:Su Myat_MRc1.pdf s16"
+      },
+      {
+        "t": "Ceilings -> salvaged modular ceiling panels (950 m2)",
+        "where": "above-ground floors, excl. basement",
+        "src": "deck:Su Myat_MRc1.pdf s16"
+      },
+      {
+        "t": "Reused interior walls 1,600 m² on 6F–10F; reused ceilings 950 m² on 6F–9F",
+        "src": "IA_Model_Credit_Brief.xlsx (Mary)",
+        "where": "6F–10F"
+      }
+    ],
+    "proposals": [
+      {
+        "t": "Retain foundations 100%, superstructure 90%, enclosure 75% (avg 88%); minor openings for new stairs/lifts allowed; upgrade glazing/seals only if needed",
+        "addresses": "Option 1 - target 3 pts (NC, >=50%)",
+        "src": "deck:Su Myat_MRc1.pdf s15"
+      },
+      {
+        "t": "Reuse 15% of interior walls (1,600 / 10,494 m2) and 15% of ceilings (950 / 6,072 m2)",
+        "addresses": "Option 2 - 2 pts (15% of 2 targeted types)",
+        "src": "deck:Su Myat_MRc1.pdf s16"
+      }
+    ],
+    "score": {
+      "existing": 0,
+      "proposed": 3,
+      "note": "88% retention (needs area-weighted recalculation, windows excluded) + 15% reuse of walls and ceilings; capped at 3 (NC)."
+    },
+    "evidence": [
+      {
+        "t": "Interior wall total 10,494 m2 (midpoint estimate of 8,625-12,363 m2 range).",
+        "src": "deck:Su Myat_MRc1.pdf s16",
+        "low": true
+      },
+      {
+        "t": "Ceiling total 6,072 m2 (above-ground floors).",
+        "src": "deck:Su Myat_MRc1.pdf s16",
+        "low": true
+      }
+    ],
+    "costs": [
+      {
+        "item": "Reused interior partitions",
+        "quantity": "1,600 m²",
+        "unit_rate": "",
+        "total": "NT$1.36–2.18 M",
+        "source": "Preliminary benchmark (Mary); to be verified"
+      },
+      {
+        "item": "Reused ceiling systems",
+        "quantity": "950 m²",
+        "unit_rate": "",
+        "total": "NT$0.52–0.81 M",
+        "source": "Preliminary benchmark (Mary); to be verified"
+      },
+      {
+        "item": "Total",
+        "quantity": "",
+        "unit_rate": "",
+        "total": "NT$1.87–2.98 M",
+        "source": "IA_Model_Credit_Brief.xlsx (Mary)"
+      }
+    ],
+    "assumptions": [
+      {
+        "t": "Reuse % = simple average (100+90+75)/3 = 88% - not area-weighted.",
+        "src": "deck:Su Myat_MRc1.pdf s15"
+      },
+      {
+        "t": "Scored as New Construction; if no qualifying major renovation, project is O+M and MRc1 is unavailable.",
+        "src": "deck:Su Myat_MRc1.pdf s14; deck:Su Myat_MRc1.pdf s17"
+      }
+    ],
+    "toVerify": [
+      {
+        "t": "Existing-building survey / structural assessment and area calculation.",
+        "src": "deck:Su Myat_MRc1.pdf s17"
+      },
+      {
+        "t": "Salvage assessment, material schedule, quantity take-off by material type.",
+        "src": "deck:Su Myat_MRc1.pdf s17"
+      },
+      {
+        "t": "Supplier/salvage invoices, chain of custody, delivery tickets, photos, as-built schedule.",
+        "src": "deck:Su Myat_MRc1.pdf s17"
+      },
+      {
+        "t": "Whether a major renovation of IA is actually planned.",
+        "src": "deck:Su Myat_MRc1.pdf s17"
+      }
+    ],
+    "boundary": null,
+    "figures": [
+      {
+        "img": "assets/img/MRc1/7F-plan.jpg",
+        "caption": "7F plan (typical upper floor): the columns, cores and slabs to keep, and the partitions and ceilings proposed for reuse on 6F–10F.",
+        "src": "Completion drawings (Hsiao Li-Jen Architect & Associates, 2019)"
+      },
+      {
+        "img": "assets/img/IA/elev-1.jpg",
+        "caption": "Elevation: the facade enclosure (wall panels and framing) proposed to stay.",
+        "src": "Completion drawings (Hsiao Li-Jen Architect & Associates, 2019)"
+      }
+    ]
+  },
+  "team": {
+    "floorPlan": [
+      "Hatch retained structure (columns, cores, slabs) on typical floors; mark proposed new stair/elevator openings (TODO location).",
+      "Mark interior walls proposed as salvaged demountable partitions and rooms receiving salvaged modular ceilings (above-ground floors).",
+      "Basement plans: foundation/basement slabs 100% retained."
+    ],
+    "rhino": [
+      "Layer MR1_Retained_Structure: foundations, columns, beams, slabs.",
+      "Layer MR1_Retained_Enclosure: cladding panels, mullions, aluminium framing (exclude glazing).",
+      "Layer MR1_Proposed_Reused_Interiors: demountable partitions + ceilings (indicative)."
+    ],
+    "notes": "Applies only if a major renovation of IA is the scenario. Retention to be recalculated by area, without windows."
+  },
+  "openItems": [
+    {
+      "kind": "conflict",
+      "t": "88% retention is a simple average of three percentages and counts windows, which the credit excludes. Recalculate by area, without windows."
+    },
+    {
+      "kind": "missing",
+      "t": "Unit rates and sources for the partition and ceiling costs (only totals so far)."
+    },
+    {
+      "kind": "missing",
+      "t": "Plan marking the retained structure and the reused walls and ceilings."
+    },
+    {
+      "kind": "check",
+      "t": "Points assume a major renovation of IA; state this as the scenario."
+    }
+  ],
+  "learn": {
+    "oneLine": "Keep the existing structure and reuse materials instead of building new.",
+    "why": "Making concrete, steel and finishes produces a large share of a building's lifetime carbon. Reusing what already exists avoids most of it.",
+    "howPoints": [
+      {
+        "name": "Building reuse",
+        "what": "Keep part of the existing structure and enclosure, measured by area: 20/35/50% = 1/2/3 points (New Construction).",
+        "points": "1–3"
+      },
+      {
+        "name": "Materials reuse",
+        "what": "Reuse 15–30% of selected materials, such as partitions or ceilings.",
+        "points": "1–2"
+      }
+    ],
+    "cap": "Options add up, to a maximum of 3 points (New Construction).",
+    "terms": [
+      {
+        "term": "Structure",
+        "def": "Foundations, columns, beams and floor slabs."
+      },
+      {
+        "term": "Enclosure",
+        "def": "The walls and roof that separate inside from outside."
+      },
+      {
+        "term": "Salvaged material",
+        "def": "A material taken from a building and used again."
+      }
+    ],
+    "story": "Renovating IA instead of rebuilding keeps its foundations, frame and most of its facade, which alone reaches the 3-point cap. Reusing partitions and ceilings adds margin, at about NT$1.9–3.0 million. The share kept still has to be measured by area.",
+    "status": "draft by coordinators, owner to approve"
+  },
+  "tool": {
+    "inputs": [
+      {
+        "id": "retained",
+        "label": "Existing structure + enclosure retained (area-weighted)",
+        "unit": "%",
+        "type": "number",
+        "required": true,
+        "help": "Exclude window assemblies and roofing membranes."
+      },
+      {
+        "id": "matA",
+        "label": "Targeted material 1 reused (e.g. interior walls)",
+        "unit": "%",
+        "type": "number",
+        "required": false
+      },
+      {
+        "id": "matB",
+        "label": "Targeted material 2 reused (e.g. ceilings)",
+        "unit": "%",
+        "type": "number",
+        "required": false
+      }
+    ],
+    "sample": {"retained": null, "matA": null, "matB": null},
+    "evaluate": function (v, ctx) {
+    var r = { points: 0, notes: [], flags: [] };
+    var cs = ctx.projectType === 'CS', cap = cs ? 5 : 3, o1 = 0, o2 = 0;
+    if (v.retained != null) {
+      var steps = cs ? [10, 20, 30, 40, 50] : [20, 35, 50];
+      steps.forEach(function (s) { if (v.retained >= s) o1++; });
+      r.notes.push('Option 1: ' + v.retained + '% retained → ' + o1 + ' pt');
+    }
+    var a = v.matA || 0, b = v.matB || 0;
+    o2 = (a >= 30 || b >= 30 || (a >= 15 && b >= 15)) ? 2 : (a >= 15 || b >= 15) ? 1 : 0;
+    if (v.matA != null || v.matB != null) r.notes.push('Option 2: ' + a + '% / ' + b + '% reused → ' + o2 + ' pt');
+    r.points = Math.min(o1 + o2, cap);
+    if (o1 + o2 > cap) r.notes.push('Capped at ' + cap + ' (' + (cs ? 'Core and Shell' : 'New Construction') + ')');
+    r.flags.push('Retention % must be area-weighted from a building survey, excluding windows and roofing membranes.');
+    return r;
+  }
+  }
+});

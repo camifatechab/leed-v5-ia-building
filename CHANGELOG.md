@@ -1,0 +1,53 @@
+# Changelog
+
+## 2026-11-28 — a plan for every credit
+- Floor plans added to the 8 credits that had no figure (LTc5, SSc6, WEc2, EAc3, EAc4, EAc6, EQc2, MRc1), each with a caption saying what to look at. Exact spots still to be marked by each owner.
+- Drawings named by floor (B2/B1, ground and site, 2F–11F, roof).
+- Local preview server sends no-cache headers (serve_website.py); version tag 20261128a.
+
+## 2026-11-27 (night) — fixes from the re-audit
+- Visitor-facing text: about 40 internal notes and slide fragments rewritten in plain language (no numbers changed); blunt notes about classmates removed from the files.
+- Sources show readable names (for example "SSc4 class presentation (Yelly), slide 21") instead of file names.
+- SSc4 cost total now includes the wind works (NT$10.1–34.4 M in all).
+- IA page: boundary plan beside the building facts; boundary legend collapsed.
+- Tool: shorter improvement ideas; note explaining why the IA sample (6) differs from the scorecard (8).
+- HOW TO OPEN.txt rewritten for classmates and future classes.
+
+## 2026-11-27 (night) — polish from the UX, UI and learning reviews
+- Class view (?class=1): to-do boxes, draft status and team notes are hidden from visitors; classmates turn them on from the footer.
+- Credit pages: plain-language summary first (one line, why it matters, how to earn points, key terms), presentation detail collapsed; IA tab opens with a 3-sentence story and today -> proposed points; points shown in the header; numbered sources with a list at the bottom.
+- IA page: scorecard moved to the top with summary numbers and progress bars; drawings collapsed.
+- Home: new header with photo and key numbers, four parts at the top, NC vs C&S explained.
+- Tool: each credit collapsible with a live score; results panel scrolls.
+- Visual: darker category colours (contrast), larger headings, shorter lines, keyboard focus, one-row menu on phones.
+
+## 2026-11-27 (late) — open items
+- Each credit page shows a "What's still needed" box (missing items, contradictions, things to check); the credit list shows the number of open items. Field: openItems in each credit file.
+
+## 2026-11-27 (late) — fixes from the requirements audit
+- Tool: the IA sample now describes the building as it is today (EAc3 and MRc1 no longer load proposed values).
+- Scorecard: the cost column shows NTD totals instead of an item count.
+- Wording: 11 credit pages from 10 students; EQc3 strategy count clarified; stale SSc4 note removed; 3D model section of the maintenance guide matches the hosted model.
+
+## 2026-11-27 (evening) — second class uploads
+- EQc3 (Jenifer): IA assessment (9 strategies now → 11 with all-gender restrooms and stair warning strips), 0 → 1 pt, quotation ≈ NT$250,774, two site photos.
+- EQc2 (Vincent): Room RA0601 assessment, 2 → 6 pts, cost ≈ NT$3.86 M (flagged as probably overpriced).
+- SSc4 (Yelly): cost sheet NT$8.3–26.2 M (flood + backup power) + NT$1.8–8.2 M wind; flood-level source; IA–TR linking plan.
+- MRc1 (Mary): cost NT$1.87–2.98 M and floor locations, from the 3D model brief.
+- SSc6 (Jens): flagged conflict between his summary (compliant) and 3D brief (fails at night).
+- IA page: TR-link plan added; link described as underground (reported, not surveyed).
+
+## 2026-11-27 — first class uploads
+- IA case study: Howard's boundary plan (boundaries 1–6) and legend, 8 floor-plan sheets, 3 elevations; link to Minh's interactive 3D model.
+- EAc4 rebuilt and EAc6 added from Minh's deck (0 → 7 points, first NTD cost estimates, illustrative). Tool scoring for both.
+- Guide page references for every credit, from "LEED Introduction and References" (Mary & Amelia).
+- SSc6: Jens's summary added; stays 1 point (bird-friendly glass is SSc1). LTc5: Marc's summary added; 2 points = 5% chargers + 10% EV-ready.
+- Each credit page shows which of Howard's boundaries it uses.
+- Assessment tool: second sample building, TR (EV parking data from Marc's TR deck; other credits show as missing).
+- HOW TO OPEN.txt for classmates; shared as LEED-website-draft-2026-11-27.zip.
+- Open: bridge to TR (ground level vs underground; in or out of the boundary).
+
+## 2026-11-26 — skeleton
+- Site structure, shared credit template, IA case study + partial scorecard, assessment tool, maintenance guide.
+- 10 credit files scaffolded from the class presentations (status: draft). Max points checked against LEED v5 BD+C Rating System, July 2026 Edition.
+- Not yet included: NTD costs (all credits), IA plans/3D model, EQc2 and EQc3 IA assessments, Minh's credit (EAc4 placeholder).
