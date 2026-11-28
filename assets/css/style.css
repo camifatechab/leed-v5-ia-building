@@ -1,7 +1,7 @@
 /* Shared visual style for every page. Change colours here only. */
 :root {
   --ink: #1d2a24;
-  --muted: #5b6b63;
+  --muted: #4f5e57;
   --line: #dfe6e1;
   --bg: #f6f8f6;
   --card: #ffffff;
@@ -14,7 +14,7 @@
   --radius: 10px;
   /* category colours (also used in data/project.js) */
   --LT: #43629a; --SS: #4a7230; --WE: #1f7386; --EA: #946412; --MR: #7d5034; --EQ: #7c4c99; --IP: #56645d;
-  font-family: "Segoe UI", system-ui, -apple-system, "Noto Sans TC", sans-serif;
+  font-family: "Segoe UI", system-ui, -apple-system, "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
 }
 * { box-sizing: border-box; }
 body { margin: 0; color: var(--ink); background: var(--bg); line-height: 1.55; font-size: 16px; }
@@ -247,4 +247,56 @@ figure img { box-shadow: 0 1px 4px rgba(0,0,0,.06); }
   .credit-head { flex-direction: column; }
   .levels { grid-template-columns: repeat(2, 1fr); }
   .field { grid-template-columns: 1fr; }
+}
+
+/* ===== UI pass (28 Nov): typography, spacing, layout (Fable review) ===== */
+/* 6. base text */
+body { font-size: 17px; line-height: 1.6; }
+table { font-size: .9375rem; }
+
+/* 2. heading hierarchy and section rhythm */
+h1 { font-size: 2.25rem; line-height: 1.15; letter-spacing: -.02em; }
+h2 { font-size: 1.5rem; }
+h3 { font-size: 1.2rem; margin-top: 1.6em; }
+h4 { font-size: 1rem; }
+section.block { margin-top: 28px; }
+section.block > h3 { margin-top: 0; }
+
+/* 1. credit guide: text and tables share one edge */
+#tab-guide { max-width: 860px; }
+#tab-guide table.how td:first-child { width: 22%; }
+
+/* 3. small-text floor: two sizes only */
+.badge, .src, .needs .kind, .miss-dot, .field .unit, .field .help, .open-count { font-size: .8125rem; }
+.stat .l, .level .l, figcaption, .credit-card .meta, table.scorecard td.note, .site-footer, .score-row .score small { font-size: .875rem; }
+
+/* 4. scorecard table */
+th, td { padding: 10px 12px; }
+table.scorecard td.note { max-width: none; width: 38%; color: #34423b; }
+table.scorecard td.nm { min-width: 160px; }
+
+/* 7. wide screens */
+.wrap { max-width: 1200px; padding: 0 24px; }
+main.wrap { padding-top: 40px; padding-bottom: 80px; }
+.hero { gap: 40px; margin-bottom: 40px; }
+.grid { gap: 20px; }
+
+/* 8. figures and cards */
+.card { padding: 20px 24px; }
+figure img { aspect-ratio: 4 / 3; object-fit: contain; background: #fff; }
+.hero-img img { aspect-ratio: auto; object-fit: cover; }
+.score-row .score-note { color: var(--ink); max-width: 60ch; }
+
+/* 5. phone layout */
+@media (max-width: 640px) {
+  .tabs { flex-wrap: nowrap; gap: 0; }
+  .tabs button { flex: 1 1 0; white-space: normal; text-align: center; padding: 10px 6px; line-height: 1.3; }
+  .stats { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .stat { padding: 10px; }
+  .stat .v { font-size: 1.25rem; }
+  .nav { scrollbar-width: none; }
+  .nav::-webkit-scrollbar { display: none; }
+  .points-box { width: 100%; }
+  .wrap { padding: 0 16px; }
+  main.wrap { padding-top: 24px; }
 }

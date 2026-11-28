@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-11-28 (night) — interface pass
+- Typography: larger body text (17 px), clearer heading sizes, small text reduced to two sizes and darker grey; Traditional Chinese fonts added (Microsoft JhengHei, PingFang TC).
+- Layout: credit guide text and tables share one width; more space between sections; wider page on large screens; evenly sized figures.
+- Scorecard: wider notes column, shorter rows.
+- Phone: tabs share the width, number tiles side by side, no visible menu scrollbar.
+
 ## 2026-11-28 (evening) — class uploads, round 4
 - LTc5 (Marc): parking is IA's share of the shared TR Building garage; 30-space baseline method stated (campus inventory still to verify); proposal located in the TR garage.
 - MRc1 (Mary): five colour-coded markups (north elevation, B1–B2, 6F–11F); cost revised to NT$2.21–2.92 M and labelled as avoided cost (a saving), on the credit page and the scorecard.
