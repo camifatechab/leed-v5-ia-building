@@ -80,7 +80,7 @@ LEED.ready(function (credits) {
     parts.push(cut > -1 ? last.slice(0, cut) : last);
     return "<p>" + e(intro) + '</p><ol class="facts">' + parts.map(function (x) { return "<li>" + e(x.replace(/[;,.]\s*$/, "")) + "</li>"; }).join("") + "</ol>" + (after ? "<p>" + e(after) + "</p>" : "");
   }
-  var photoFig = (B.boundaryImages || [])[0];
+  var photoFig = { img: "assets/img/EQc3/ia-entrance-ramp.jpg", caption: "The IA Building today: main entrance and ramp", src: "Jenifer, EQc3 site photos" };
   var M = B.model3d;
 
   document.getElementById("app").innerHTML =
@@ -113,8 +113,9 @@ LEED.ready(function (credits) {
 
     '<h2 id="boundaries">Assessment boundaries</h2>' +
     '<div class="grid cols-2"><div>' + numbered(B.boundary) + "<h3>Link to the TR Building</h3><p>" + e(B.trLink) + "</p></div>" +
-    ((B.boundaryImages || [])[2] ? fig(B.boundaryImages[2]) : "") + "</div>" +
-    ((B.boundaryImages || [])[1] ? '<details class="more"><summary>Which credits use which boundary</summary>' + fig(B.boundaryImages[1]) + "</details>" : "") +
+    ((B.boundaryImages || [])[0] ? fig(B.boundaryImages[0]) : "") + "</div>" +
+    ((B.boundaryImages || [])[1] ? '<details class="more"><summary>Which credits use which boundary (Howard)</summary>' + fig(B.boundaryImages[1]) + "</details>" : "") +
+    ((B.boundaryImages || [])[2] ? '<details class="more"><summary>IA–TR link drawing (Yelly, SSc4 flood review)</summary>' + fig(B.boundaryImages[2]) + "</details>" : "") +
 
     '<h2 id="model3d">3D model</h2>' +
     (M ? '<div class="card"><p>' + e(M.note) + '</p><p><a class="btn" href="' + e(M.url) + '" target="_blank" rel="noopener">Open the interactive 3D model</a> <small class="muted">by ' + e(M.by) + " · opens in a new tab, needs internet</small></p></div>"
