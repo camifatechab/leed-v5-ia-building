@@ -13,12 +13,12 @@ LEED.ready(function (credits) {
     { id: "floors", label: "Floors above ground", unit: "floors", type: "number", required: false },
     { id: "windowArea", label: "Total window area", unit: "m²", type: "number", required: false }
   ];
-  var IA_PROJECT = { name: "IA Building, NTUST (class sample)", use: "Office", scope: "Major renovation", gfa: 7158.31, floors: 11, windowArea: null };
+  var IA_PROJECT = { name: "IA Building, NTUST (class sample)", use: "Mixed use", scope: "Major renovation", gfa: 7158.31, floors: 11, windowArea: null };
 
   /* Starting points: the IA sample (built from each credit's tool.sample), extra samples, and a blank form. */
-  var STARTS = [{ id: "ia", label: "IA Building", note: "IA Building as it is today, using values from the class studies. The tool gives 6 points while the IA scorecard says 8: the 2 points EQc2 earns today come from options the tool does not model yet." }]
+  var STARTS = [{ id: "ia", label: "IA sample", note: "IA Building as it is today, using values from the class studies. The tool gives 6 points while the IA scorecard says 8: the 2 points EQc2 earns today come from options the tool does not model yet." }]
     .concat((window.LEED_SAMPLES || []).map(function (s) { return { id: s.id, label: s.label.replace(" (partial data)", " (partial)"), note: s.note + (s.source ? " Source: " + s.source + "." : ""), sample: s }; }))
-    .concat([{ id: "blank", label: "Blank", note: "An empty form. Fill in The building first, then open any credit." }]);
+    .concat([{ id: "blank", label: "Another building", note: "Assess another building: an empty form. Fill in The building first, then open any credit." }]);
 
   function startValues(id) {
     if (id === "blank") return {};
@@ -59,10 +59,10 @@ LEED.ready(function (credits) {
     '<p class="hint">Try it: delete a value and watch the estimate change. <span class="req">*</span> needed for an estimate.</p>' +
     '<div class="tool-layout"><form id="form" autocomplete="off">' +
     '<fieldset class="card"><legend>1 · The building</legend>' + PROJECT_INPUTS.map(function (f) { return fieldHtml("project", f); }).join("") + "</fieldset>" +
-    '<h2 class="sec form-sec">2 · Credit questions</h2>' +
-    credits.map(function (c) {
+    '<h2 class="sec form-sec">2 · Credit questions</h2><p class="hint">Open a credit to see and answer its questions.</p>' +
+    credits.map(function (c, i) {
       var inputs = (c.tool && c.tool.inputs) || [];
-      return '<details class="credit-fields" data-code="' + e(c.code) + '"><summary><span class="badge cat" style="--cat:' + LEED.catColor(c.category) + '">' + e(c.code) + '</span><span class="cf-name">' + e(c.name) + '</span><span class="sum-score" id="sum-' + e(c.code) + '"></span></summary><div class="fields">' +
+      return '<details class="credit-fields" data-code="' + e(c.code) + '"' + (i === 0 ? " open" : "") + '><summary><span class="badge cat" style="--cat:' + LEED.catColor(c.category) + '">' + e(c.code) + '</span><span class="cf-name">' + e(c.name) + '</span><span class="sum-score" id="sum-' + e(c.code) + '"></span></summary><div class="fields">' +
         (inputs.length ? inputs.map(function (f) { return fieldHtml(c.code, f); }).join("") : '<p class="empty">No questions defined yet for this credit.</p>') + "</div></details>";
     }).join("") +
     '</form><aside class="card tool-results" id="results" aria-label="Estimate"></aside></div>' +
@@ -70,7 +70,7 @@ LEED.ready(function (credits) {
 
   var form = document.getElementById("form");
   var state = { start: "ia", edited: false, touched: {}, prev: null, lastChange: "", undo: null, deltas: {} };
-  var openRows = {}; // result rows that are open, by credit code
+  var openRows = {}; if (credits[0]) openRows[credits[0].code] = true; // result rows that are open, by credit code
 
   function read(prefix, inputs) {
     var v = {};
@@ -150,6 +150,7 @@ LEED.ready(function (credits) {
         '<div class="rc-body">' +
         (status === "prov" ? '<p class="rc-prov">Based on incomplete answers. Could change when the missing items are filled in.</p>' : "") +
         group("How it was scored", r.notes, "g-notes") + group("Still needed", still, "g-need") + group("Could improve", ideas, "g-ideas") +
+        (status !== "ok" ? '<button type="button" class="btn sm goto" data-goto="' + e(c.code) + '">Answer the ' + e(c.code) + ' questions</button> ' : "") +
         '<a class="rc-link" href="credit.html?c=' + e(c.code) + '">Open the ' + e(c.code) + " credit page →</a></div></details>";
     }).join("");
 
@@ -173,7 +174,8 @@ LEED.ready(function (credits) {
       '<div class="res-head"><div class="res-total" aria-live="polite"><span class="v">' + total + '</span><span class="of">/ ' + max + " points</span></div>" +
       '<div class="res-bar"><span style="width:' + pctTotal + '%"></span></div>' +
       '<div class="res-counts"><span class="chip ok">Estimated ' + counts.ok + '</span><span class="chip prov">Provisional ' + counts.prov + '</span><span class="chip none">Needs data ' + counts.none + "</span></div>" +
-      (state.lastChange ? '<p class="res-change">' + e(state.lastChange) + "</p>" : "") + "</div>";
+      (state.lastChange ? '<p class="res-change">' + e(state.lastChange) + "</p>" : "") +
+      (state.start === "ia" && !state.edited ? '<p class="res-note">The IA scorecard says 8 points today. The tool gives ' + total + ' because the 2 points EQc2 earns today come from options it does not model yet.</p>' : "") + "</div>";
 
     var projMissing = PROJECT_INPUTS.filter(function (f) { return f.required && proj[f.id] == null; }).map(function (f) { return f.label; });
     var keepY = window.scrollY;
@@ -188,7 +190,7 @@ LEED.ready(function (credits) {
       '<div class="dock-total"><b>' + total + "</b> / " + max + ' pts <span class="muted">· ' + counts.ok + " estimated, " + counts.prov + " provisional</span></div>" +
       '<div class="res-bar"><span style="width:' + pctTotal + '%"></span></div>' +
       (state.lastChange ? '<div class="dock-change">' + e(state.lastChange) + "</div>" : "") +
-      '<a href="#results">See details ↓</a>';
+      '<a href="#results">Jump to the estimate ↓</a>';
     // Re-drawing the results must not move the page.
     if (window.scrollY !== keepY) window.scrollTo(0, keepY);
 
@@ -268,6 +270,17 @@ LEED.ready(function (credits) {
       if (r) r.open = d.open;
     });
   });
+  // "Answer the questions": open that credit's questions in the form and move there.
+  document.getElementById("results").addEventListener("click", function (ev) {
+    var b = ev.target.closest(".goto"); if (!b) return;
+    var d = form.querySelector('details[data-code="' + b.dataset.goto + '"]'); if (!d) return;
+    d.open = true; d.scrollIntoView({ block: "start" });
+    var first = d.querySelector("input, select"); if (first) first.focus({ preventScroll: true });
+  });
+  // Phone: hide the bottom summary bar while the full estimate is on screen.
+  if ("IntersectionObserver" in window) new IntersectionObserver(function (en) {
+    document.getElementById("dock").classList.toggle("off", en[0].isIntersecting);
+  }).observe(document.getElementById("results"));
   // Remember result rows the user opens or closes, so typing does not collapse them.
   document.getElementById("results").addEventListener("toggle", function (ev) {
     var r = ev.target;

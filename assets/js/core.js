@@ -135,7 +135,7 @@ window.LEED = (function () {
     var toggle = location.pathname.split("/").pop() || "index.html";
     var q = new URLSearchParams(location.search); q.set("class", classView ? "0" : "1");
     footer.innerHTML = '<div class="wrap">' + esc(P.course) + " · Source edition: <a href=\"" + esc(P.edition.url) + '" target="_blank" rel="noopener">' + esc(P.edition.name) + "</a> (checked " + esc(P.edition.checked) + ")<br>" + esc(P.scopeNote) +
-      '<br><a class="class-toggle" href="' + esc(toggle + "?" + q.toString() + location.hash) + '">' + (classView ? "Turn off class view" : "Class view (for team members)") + "</a></div>";
+      '<br><a class="class-toggle" href="' + esc(toggle + "?" + q.toString() + location.hash) + '">' + (classView ? "Hide class working notes" : "Show class working notes") + "</a></div>";
     document.body.appendChild(footer);
     if (classView) {
       document.body.classList.add("class-view");
@@ -185,6 +185,10 @@ window.LEED = (function () {
           main.insertBefore(b, main.firstChild);
         }
         fn(res.credits);
+        // The page is drawn after load, so jump to #section links ourselves.
+        var id = decodeURIComponent(location.hash.slice(1));
+        var target = id && document.getElementById(id);
+        if (target && target.tagName !== "SECTION") target.scrollIntoView();
       });
     });
   }

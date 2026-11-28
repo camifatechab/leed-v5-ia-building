@@ -9,7 +9,7 @@ LEED.ready(function (credits) {
     html += "<h2>" + LEED.catBadge(k) + " " + e(P.categories[k].name) + '</h2><div class="grid cols-3">' +
       list.map(function (c) {
         var s = c.ia.score || {};
-        var result = (s.existing == null ? "–" : s.existing) + " → " + (s.proposed == null ? "–" : s.proposed) + " of " + (c.points.nc == null ? "?" : c.points.nc) + " pts";
+        var result = (s.existing == null ? "not assessed" : s.existing) + " → " + (s.proposed == null ? "–" : s.proposed) + " of " + (c.points.nc == null ? "?" : c.points.nc) + " pts";
         return '<a class="card credit-card" style="--cat:' + LEED.catColor(c.category) + '" href="credit.html?c=' + e(c.code) + '">' +
           '<div><span class="code">' + e(c.code) + "</span>" + (CV ? " " + LEED.statusBadge(c.status) : "") + "</div>" +
           '<div class="name">' + e(c.name) + "</div>" +

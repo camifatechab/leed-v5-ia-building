@@ -30,9 +30,9 @@ LEED.ready(function (credits) {
     "<li><code>learn</code> holds the plain-language part every visitor sees first: one-line summary, why it matters, how to earn points, key terms and the short IA story. Keep it short and jargon-free; detailed notes go in <code>requirements</code>, <code>options</code> and <code>ia</code>.</li>" +
     "<li>Update <code>openItems</code>: the list shown in the \"What's still needed\" box at the top of the page. Remove an item once it is resolved; an empty list shows \"Nothing open\". Update the date in <code>data/project.js → openItemsUpdated</code>.</li>" +
     "<li>Change <code>status</code> from <code>draft</code> to <code>reviewed</code> or <code>final</code>.</li>" +
-    "<li>Reload the page. If the file has a typo, a red banner names the file; press F12 → Console for the line number.</li></ol>" +
+    "<li>Reload the page. If the file has a typo, a red banner names the file; press F12 → Console for the line number.</li><li>After every edit, check three places: the credit page (both tabs), the IA scorecard row and totals, and the assessment tool with the IA sample.</li></ol>" +
 
-    "<h3>Class view</h3><p>Add <code>?class=1</code> to any address (or use the link in the footer) to see the team's working information: the \"What's still needed\" box, draft status and team notes. <code>?class=0</code> turns it off. Visitors never see these unless they turn class view on.</p>" +
+    "<h3>Class view</h3><p>Add <code>?class=1</code> to any address (or use \"Show class working notes\" in the footer) to see the team's working information: the \"What's still needed\" box, draft status and team notes. <code>?class=0</code> turns it off. Visitors never see these unless they turn class view on.</p>" +
     "<h2 id=\"add\">4. Add a new credit or category</h2><ol>" +
     "<li>Copy <code>data/credits/_TEMPLATE.js</code> to <code>data/credits/&lt;CODE&gt;.js</code> and fill it in.</li>" +
     "<li>Add <code>\"&lt;CODE&gt;\"</code> to the list in <code>data/manifest.js</code>.</li>" +

@@ -342,6 +342,29 @@ details.credit-fields .fields { padding: 0 20px 10px; }
 .needs .foot { font-size: .8rem; color: var(--muted); margin-top: 6px; }
 .open-count { font-size: .8125rem; color: var(--warn); margin-top: 6px; }
 
+/* 5g. Feedback round (29 Nov): jump links, legend, Platinum scenario, tool prompts ---------- */
+.jump { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 28px; }
+.jump a { padding: 6px 14px; border: 1px solid var(--accent-line); border-radius: 99px; background: var(--card); color: var(--accent); font-size: .875rem; font-weight: 600; text-decoration: none; }
+.jump a:hover { background: var(--accent-soft); }
+.legend { margin: 14px 0 10px; font-size: .9rem; color: var(--ink-2); }
+.saving { color: var(--accent); font-weight: 600; }
+.plat-stats { margin-top: 12px; }
+table.plat td:first-child { width: 30%; }
+.plat-st { display: inline-block; padding: 2px 10px; border-radius: 99px; font-size: .8125rem; font-weight: 600; white-space: nowrap; }
+.plat-st.met { background: #e3f1e8; color: #1f6b3d; }
+.plat-st.no { background: #fbeaea; color: #a12d2d; }
+.plat-st.open { background: #eef0ef; color: var(--muted); }
+tr.req-step td { background: var(--tint); }
+.step-tag { display: inline-block; margin-top: 4px; font-size: .75rem; font-weight: 600; color: var(--warn); }
+figure a { cursor: zoom-in; }
+.res-note { margin: 10px 0 0; font-size: .8125rem; color: var(--muted); }
+.rc-body .goto { margin: 6px 8px 6px 0; }
+details.credit-fields > summary { list-style: none; }
+details.credit-fields > summary::-webkit-details-marker { display: none; }
+details.credit-fields > summary::after { content: ""; flex: none; width: 8px; height: 8px; margin: 0 4px 3px 2px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); transition: transform .15s; }
+details.credit-fields[open] > summary::after { transform: rotate(-135deg); margin-bottom: -3px; }
+.res-dock.off { display: none !important; }
+
 /* 7. Tablet (≤900px) ---------------------------------------------------- */
 @media (max-width: 900px) {
   .grid.cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -385,6 +408,17 @@ details.credit-fields .fields { padding: 0 20px 10px; }
   .hero-ctas .btn { width: 100%; }
   .hero-img img { height: 200px; }
   .scorebar-legend { gap: 18px; }
+  table.scorecard { min-width: 0; }
+  table.scorecard, table.scorecard tbody { display: block; }
+  table.scorecard tr:first-child { display: none; }
+  table.scorecard tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 12px; padding: 14px 12px; border-bottom: 1px solid var(--line); }
+  table.scorecard td { display: block; padding: 0; border: 0; text-align: left; width: auto; }
+  table.scorecard td.nm { grid-column: 2 / -1; min-width: 0; }
+  table.scorecard td.note, table.scorecard tr.total td:first-child { grid-column: 1 / -1; min-width: 0; width: auto; }
+  table.scorecard td.cost { white-space: normal; }
+  table.scorecard td:empty { display: none; }
+  table.scorecard td[data-label]::before { content: attr(data-label); display: block; font-size: .75rem; font-weight: 600; color: var(--muted); }
+  table.plat td:first-child { width: auto; }
   .toc ol { columns: 1; }
   .tool-bar { padding: 12px; }
   .tool-bar .start { width: 100%; }

@@ -18,8 +18,9 @@ LEED.ready(function (credits) {
 
   /* ---------- Credit guide tab ---------- */
   var howTable = (L.howPoints || []).length
-    ? '<div class="table-scroll"><table class="how"><tr><th>Option</th><th>What you do</th><th class="num">Points</th></tr>' +
-      L.howPoints.map(function (o) { return "<tr><td><strong>" + e(o.name) + "</strong></td><td>" + e(o.what) + '</td><td class="num">' + e(o.points) + "</td></tr>"; }).join("") +
+    ? '<div class="table-scroll"><table class="how"><tr><th>Step or option</th><th>What you do</th><th class="num">Points</th></tr>' +
+      L.howPoints.map(function (o) { var req = /^\s*(—|-|–|0)?\s*$/.test(String(o.points == null ? "" : o.points));
+        return "<tr" + (req ? ' class="req-step"' : "") + "><td><strong>" + e(o.name) + "</strong>" + (req ? '<br><span class="step-tag">Required step, no points</span>' : "") + "</td><td>" + e(o.what) + '</td><td class="num">' + e(o.points) + "</td></tr>"; }).join("") +
       "</table></div>" + (L.cap ? '<p class="muted"><small>' + e(L.cap) + "</small></p>" : "")
     : "";
 
@@ -77,7 +78,7 @@ LEED.ready(function (credits) {
     section("Where it is on the building", LEED.list(ia.locations) +
       (figures ? '<div class="grid cols-2">' + figures + "</div>" : "") + boundaryHtml()) +
     section("Evidence", LEED.list(ia.evidence)) +
-    section("What we're unsure about", LEED.list(unsure, "Nothing listed.")) +
+    section("Assumptions and open questions", LEED.list(unsure, "Nothing listed.")) +
     (ia.boundary ? section("Boundary and TR link", "<p>" + LEED.fact(ia.boundary) + "</p>") : "");
 
   function boundaryHtml() {

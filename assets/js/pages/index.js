@@ -23,13 +23,13 @@ LEED.ready(function (credits) {
     '<section class="hero"><div class="hero-text">' +
     '<p class="kicker">Green Building Rating Systems · Taiwan Tech · Fall 2026</p>' +
     "<h1>IA Building scores " + ex + " LEED points today. Our proposals could take it to " + pr + ".</h1>" +
-    '<p class="lead">Ten students explain ' + credits.length + " LEED v5 credits in plain language and test each one on a real NTUST building.</p>" +
+    '<p class="lead">Ten students explain ' + credits.length + " LEED v5 credits in plain language and test each one on a real NTUST building. The scores cover only these " + credits.length + " credits (" + max + " of LEED's " + LEED.project.totalPoints + " points), not a full LEED rating.</p>" +
     '<div class="hero-ctas"><a class="btn lg" href="ia.html#scorecard">See the IA scorecard</a><a class="btn ghost lg" href="credits.html">Browse the ' + credits.length + " credits</a></div>" +
     '<div class="scorebar-wrap"><div class="scorebar" role="img" aria-label="IA Building: ' + ex + " points today, " + pr + " with the proposals, of " + max + ' available in these credits">' + segs + "</div>" +
     '<div class="scorebar-legend"><div><span class="v now-v" data-to="' + ex + '">' + ex + '</span><span class="l"><i class="dot now-dot"></i>today</span></div>' +
     '<div><span class="v gain-v" data-to="' + pr + '">' + pr + '</span><span class="l"><i class="dot gain-dot"></i>with our proposals</span></div>' +
     '<div><span class="v">' + max + '</span><span class="l">available in these ' + credits.length + " credits</span></div></div>" +
-    '<p class="scorebar-hint">Each block is one credit, sized by its points. Hover or tap a block to open it.</p></div></div>' +
+    '<p class="scorebar-hint">Each block is one credit, sized by its points. Select a block to open its credit.</p></div></div>' +
     '<figure class="hero-img"><img src="assets/img/EQc3/ia-entrance-ramp.jpg" alt="Entrance and ramp of the IA Building, NTUST"></figure></section>' +
 
     "<h2>Explore the site</h2>" +
