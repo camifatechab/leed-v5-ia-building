@@ -70,6 +70,7 @@ LEED.ready(function (credits) {
 
   var form = document.getElementById("form");
   var state = { start: "ia", edited: false, touched: {}, prev: null, lastChange: "", undo: null, deltas: {} };
+  var openRows = {}; // result rows that are open, by credit code
 
   function read(prefix, inputs) {
     var v = {};
@@ -140,9 +141,9 @@ LEED.ready(function (credits) {
       var still = missing.map(function (m) { return "Missing: " + m; }).concat(r.flags);
       function group(title, list, cls) { return list.length ? '<div class="rc-group ' + cls + '"><div class="rc-label">' + title + "</div><ul>" + list.map(function (x) { return "<li>" + e(x) + "</li>"; }).join("") + "</ul></div>" : ""; }
       var pct = cap ? Math.round(100 * (r.points || 0) / cap) : 0;
-      var formOpen = form.querySelector('details[data-code="' + c.code + '"]').open;
+      if (c.code === changedCode) openRows[c.code] = true;
       var delta = state.deltas[c.code];
-      return '<details class="rc" data-status="' + status + '" data-code="' + e(c.code) + '"' + (formOpen || c.code === changedCode ? " open" : "") + ">" +
+      return '<details class="rc" data-status="' + status + '" data-code="' + e(c.code) + '"' + (openRows[c.code] ? " open" : "") + ">" +
         '<summary><span class="badge cat" style="--cat:' + LEED.catColor(c.category) + '">' + e(c.code) + '</span><span class="rc-name">' + e(c.name) + "</span>" + chip(status) +
         (delta ? '<span class="delta ' + (delta > 0 ? "up" : "down") + '">' + (delta > 0 ? "+" : "−") + Math.abs(delta) + "</span>" : "") +
         '<span class="sc">' + scoreTxt + '</span><span class="rc-bar"><span class="' + status + '" style="width:' + pct + '%"></span></span></summary>' +
@@ -175,6 +176,7 @@ LEED.ready(function (credits) {
       (state.lastChange ? '<p class="res-change">' + e(state.lastChange) + "</p>" : "") + "</div>";
 
     var projMissing = PROJECT_INPUTS.filter(function (f) { return f.required && proj[f.id] == null; }).map(function (f) { return f.label; });
+    var keepY = window.scrollY;
     document.getElementById("results").innerHTML =
       '<h2 class="sec">3 · Estimate</h2>' + head +
       (nothing ? '<div class="res-empty"><strong>No estimate yet.</strong> Fill in The building, then open any credit. Or start from the IA Building sample.</div>' : "") +
@@ -187,6 +189,8 @@ LEED.ready(function (credits) {
       '<div class="res-bar"><span style="width:' + pctTotal + '%"></span></div>' +
       (state.lastChange ? '<div class="dock-change">' + e(state.lastChange) + "</div>" : "") +
       '<a href="#results">See details ↓</a>';
+    // Re-drawing the results must not move the page.
+    if (window.scrollY !== keepY) window.scrollTo(0, keepY);
 
     if (changedCode) {
       var row = document.querySelector('.rc[data-code="' + changedCode + '"]');
@@ -259,10 +263,16 @@ LEED.ready(function (credits) {
   // Opening a credit's questions also opens its result.
   form.querySelectorAll("details.credit-fields").forEach(function (d) {
     d.addEventListener("toggle", function () {
+      openRows[d.dataset.code] = d.open;
       var r = document.querySelector('.rc[data-code="' + d.dataset.code + '"]');
       if (r) r.open = d.open;
     });
   });
+  // Remember result rows the user opens or closes, so typing does not collapse them.
+  document.getElementById("results").addEventListener("toggle", function (ev) {
+    var r = ev.target;
+    if (r.classList && r.classList.contains("rc")) openRows[r.dataset.code] = r.open;
+  }, true);
 
   var stored = null;
   try { stored = JSON.parse(localStorage.getItem(STORE) || "null"); } catch (err) { stored = null; }
