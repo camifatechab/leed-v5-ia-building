@@ -14,7 +14,7 @@ LEED.ready(function (credits) {
           '<div><span class="code">' + e(c.code) + "</span>" + (CV ? " " + LEED.statusBadge(c.status) : "") + "</div>" +
           '<div class="name">' + e(c.name) + "</div>" +
           (c.learn && c.learn.oneLine ? '<div class="one">' + e(c.learn.oneLine) + "</div>" : "") +
-          '<div class="meta"><span>IA: ' + e(result) + "</span><span>" + e(c.owner) + "</span></div>" +
+          '<div class="meta"><span class="badge result" title="IA Building: points today → with the proposal">IA ' + e(result) + "</span><span>" + e(c.owner) + "</span></div>" +
           (CV && (c.openItems || []).length ? '<div class="open-count">' + c.openItems.length + " open item" + (c.openItems.length > 1 ? "s" : "") + "</div>" : "") + "</a>";
       }).join("") + "</div>";
   });

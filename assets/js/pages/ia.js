@@ -11,13 +11,13 @@ LEED.ready(function (credits) {
     if (s.proposed == null) tot.prUnknown++; else tot.pr += s.proposed;
     var all = c.ia.costs || [];
     var priced = all.filter(function (k) { return k.total; });
-    var totalRow = priced.filter(function (k) { return /total/i.test(k.item); })[0];
-    var costCell = !all.length ? '<span class="muted">not yet</span>'
-      : totalRow ? e(totalRow.total)
-      : priced.length === 1 ? e(priced[0].total)
-      : priced.length ? priced.map(function (k) { return e(k.total); }).join(" + ")
-      : '<span class="muted">no price yet</span>';
+    var totalRow = LEED.costTotal(all) || (priced.length === 1 ? priced[0] : null);
+    var costCell = !all.length ? '<span class="muted" title="No cost estimate yet">–</span>'
+      : totalRow ? e(costShort(totalRow.total))
+      : priced.length ? priced.map(function (k) { return e(costShort(k.total)); }).join(" + ")
+      : '<span class="muted" title="Items listed, no price yet">–</span>';
     if (totalRow && totalRow.avoided) costCell += '<br><small class="muted">avoided cost (saving)</small>';
+    else if (!totalRow && priced.length && priced.length < all.length) costCell += '<br><small class="muted">+ ' + (all.length - priced.length) + " unpriced</small>";
     if (all.length) tot.costs++;
     var pct = c.points.nc ? Math.round(100 * (s.proposed || 0) / c.points.nc) : 0;
     return '<tr><td class="cr"><a href="credit.html?c=' + e(c.code) + '#ia">' + LEED.catBadge(c.category) + " " + e(c.code) + "</a></td>" +
@@ -27,6 +27,13 @@ LEED.ready(function (credits) {
       '<td class="cost">' + costCell + "</td>" +
       '<td class="note">' + e(s.note || "") + "</td></tr>";
   }).join("");
+  /* One format for scorecard costs: "NT$2.4 M" style. Ranges and text are kept as written. */
+  function costShort(t) {
+    var m = String(t).replace(/^≈\s*/, "").match(/^NT\$\s*([\d,]+)$/);
+    if (!m) return String(t).replace(/^≈\s*/, "≈ ");
+    var n = +m[1].replace(/,/g, "");
+    return n >= 1e6 ? "≈ NT$" + (n / 1e6).toFixed(1).replace(/\.0$/, "") + " M" : n >= 1e3 ? "≈ NT$" + Math.round(n / 1e3) + " k" : "NT$" + n;
+  }
   function val(v) { return v == null ? '<span class="muted" title="Not assessed yet">–</span>' : v; }
   function unknown(n) { return n ? ' <small class="muted">(' + n + " not assessed)</small>" : ""; }
   function fig(f) {
@@ -40,7 +47,7 @@ LEED.ready(function (credits) {
     "<h1>IA Building case study</h1>" +
     '<p class="lead">How far could a renovation of NTUST\'s IA Building go on the ' + credits.length + " credits we studied? Points today, points with our proposals, and what it would cost.</p>" +
 
-    '<div class="grid cols-2">' +
+    '<div class="grid cols-2 top">' +
     '<div class="card"><h3 class="first">The building today</h3><ul class="facts">' +
     "<li><strong>" + e(B.name) + "</strong>, " + e(B.campus) + "</li>" +
     "<li>Gross floor area ≈ " + LEED.fmt(B.gfa, 0) + " m²; footprint ≈ " + LEED.fmt(B.footprint, 0) + " m²</li>" +

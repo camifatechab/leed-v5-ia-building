@@ -14,7 +14,7 @@ LEED.ready(function (credits) {
   var max = c.points.nc == null ? "?" : c.points.nc;
 
   function val(v) { return v == null ? '<span class="todo" title="Not assessed yet">?</span>' : v; }
-  function section(title, body, cls) { return '<section class="block' + (cls ? " " + cls : "") + '"><h3>' + e(title) + "</h3>" + body + "</section>"; }
+  function section(title, body, cls) { return '<section class="block' + (cls ? " " + cls : "") + '"><h2 class="sec">' + e(title) + "</h2>" + body + "</section>"; }
 
   /* ---------- Credit guide tab ---------- */
   var howTable = (L.howPoints || []).length
@@ -47,14 +47,14 @@ LEED.ready(function (credits) {
 
   /* ---------- IA Building assessment tab ---------- */
   var costRows = ia.costs || [];
-  var totalRow = costRows.filter(function (k) { return k.total && /total/i.test(k.item); })[0];
+  var totalRow = LEED.costTotal(costRows);
   var costs = costRows.length
     ? (totalRow ? '<p class="cost-total">' + (totalRow.avoided ? "Avoided cost (a saving, not an extra cost): " : "Estimated cost: ") + "<strong>" + e(totalRow.total) + "</strong></p>" : "") +
       (ia.costNote ? '<div class="banner scope">' + e(ia.costNote) + "</div>" : "") +
       '<div class="table-scroll"><table><tr><th>Item</th><th>Quantity</th><th>Unit rate</th><th class="num">Total (NTD)</th><th>Source</th></tr>' +
       costRows.map(function (k) {
         var isTotal = k === totalRow;
-        return "<tr" + (isTotal ? ' class="total"' : "") + "><td>" + e(k.item) + "</td><td>" + e(k.quantity || "") + "</td><td>" + e(k.unit_rate || "") + '</td><td class="num">' + (k.total ? e(k.total) : '<span class="muted">no reliable estimate</span>') + "</td><td><small>" + e(k.source || "") + "</small>" + LEED.src(k.src) + "</td></tr>";
+        return "<tr" + (isTotal ? ' class="total"' : k.subtotal ? ' class="subtotal"' : "") + "><td>" + e(k.item) + "</td><td>" + e(k.quantity || "") + "</td><td>" + e(k.unit_rate || "") + '</td><td class="num">' + (k.total ? e(k.total) : '<span class="muted">no reliable estimate</span>') + "</td><td><small>" + e(k.source || "") + "</small>" + LEED.src(k.src) + "</td></tr>";
       }).join("") + "</table></div>"
     : '<p class="empty">No cost estimate yet.</p>';
 
@@ -114,24 +114,25 @@ LEED.ready(function (credits) {
     (c.points.cs != null && c.points.cs !== c.points.nc ? '<small class="cs">Core &amp; Shell max: ' + c.points.cs + "</small>" : "") + "</div>";
 
   app.innerHTML =
-    '<div class="crumbs"><a class="btn-back" href="credits.html">← All credits</a>' +
-    '<a class="btn-link" href="ia.html#scorecard" title="See this credit next to the others in the IA Building scorecard">View in IA scorecard →</a></div>' +
+    '<div class="crumbs"><a class="btn ghost sm" href="credits.html">← All credits</a>' +
+    '<a class="btn link sm" href="ia.html#scorecard" title="See this credit next to the others in the IA Building scorecard">View in IA scorecard →</a></div>' +
     '<div class="credit-head"><div>' +
     "<div>" + LEED.catBadge(c.category) + ' <span class="muted">' + e(cat.name || "") + "</span></div>" +
     "<h1>" + e(c.code) + " " + e(c.name) + "</h1>" +
     '<div class="muted">Prepared by ' + e(c.owner) + (CV ? " · " + LEED.statusBadge(c.status) : "") + "</div></div>" + pts + "</div>" +
     needsHtml() +
-    '<div class="tabs" role="tablist">' + tabs.map(function (x, k) { return '<button role="tab" data-tab="' + x[0] + '"' + (k ? "" : ' class="active"') + ">" + x[1] + "</button>"; }).join("") + "</div>" +
-    '<section class="panel" id="tab-guide">' + guide + "</section>" +
-    '<section class="panel" id="tab-ia" hidden>' + iaHtml + "</section>" +
+    '<div class="tabs" role="tablist">' + tabs.map(function (x, k) { return '<button role="tab" id="t-' + x[0] + '" aria-controls="tab-' + x[0] + '" data-tab="' + x[0] + '"' + (k ? ' aria-selected="false"' : ' class="active" aria-selected="true"') + ">" + x[1] + "</button>"; }).join("") + "</div>" +
+    '<section class="panel" role="tabpanel" aria-labelledby="t-guide" id="tab-guide">' + guide + "</section>" +
+    '<section class="panel" role="tabpanel" aria-labelledby="t-ia" id="tab-ia" hidden>' + iaHtml + "</section>" +
     (CV ? '<section class="panel" id="tab-team" hidden>' + teamHtml + "</section>" : "") +
     LEED.refList() +
-    '<nav class="pager"><span>' + (prev ? '<a data-pager href="credit.html?c=' + e(prev.code) + '">← ' + e(prev.code) + " " + e(prev.name) + "</a>" : "") + "</span>" +
-    "<span>" + (next ? '<a data-pager href="credit.html?c=' + e(next.code) + '">' + e(next.code) + " " + e(next.name) + " →</a>" : "") + "</span></nav>";
+    '<nav class="pager"><span>' + (prev ? '<a class="btn ghost sm" data-pager href="credit.html?c=' + e(prev.code) + '">← ' + e(prev.code) + " " + e(prev.name) + "</a>" : "") + "</span>" +
+    "<span>" + (next ? '<a class="btn ghost sm" data-pager href="credit.html?c=' + e(next.code) + '">' + e(next.code) + " " + e(next.name) + " →</a>" : "") + "</span></nav>";
 
   function show(tab) {
     if (!document.getElementById("tab-" + tab)) tab = "guide";
-    app.querySelectorAll(".tabs button").forEach(function (b) { b.classList.toggle("active", b.dataset.tab === tab); });
+    app.querySelectorAll(".tabs button").forEach(function (b) { b.classList.toggle("active", b.dataset.tab === tab); b.setAttribute("aria-selected", b.dataset.tab === tab ? "true" : "false"); });
+    app.classList.toggle("on-ia", tab === "ia");
     app.querySelectorAll(".panel").forEach(function (p) { p.hidden = p.id !== "tab-" + tab; });
     app.querySelectorAll("[data-pager]").forEach(function (a) { a.href = a.href.split("#")[0] + (tab === "guide" ? "" : "#" + tab); });
   }

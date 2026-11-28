@@ -12,13 +12,24 @@ window.LEED = (function () {
   })();
   var P = window.LEED_PROJECT;
 
+  /* [page, full label, short label used on phones] */
   var NAV = [
-    ["index.html", "LEED v5 Guide"],
-    ["credits.html", "Credits"],
-    ["ia.html", "IA Case Study"],
-    ["tool.html", "Assessment Tool"],
-    ["maintain.html", "Maintain & Expand"]
+    ["index.html", "Home", "Home"],
+    ["credits.html", "Credits", "Credits"],
+    ["ia.html", "IA Case Study", "Case study"],
+    ["tool.html", "Assessment Tool", "Tool"],
+    ["maintain.html", "Maintain & Expand", "Maintain"]
   ];
+
+  /* The cost total of a credit: a row marked isTotal wins; otherwise the last priced row named
+     "Total…" (never "Subtotal"); otherwise null. Used by the credit page and the IA scorecard. */
+  function costTotal(rows) {
+    rows = rows || [];
+    var marked = rows.filter(function (k) { return k.isTotal && k.total; });
+    if (marked.length) return marked[marked.length - 1];
+    var named = rows.filter(function (k) { return k.total && /^\s*(estimated |grand )?total\b/i.test(k.item || ""); });
+    return named.length ? named[named.length - 1] : null;
+  }
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
@@ -113,11 +124,11 @@ window.LEED = (function () {
     var here = location.pathname.split("/").pop() || "index.html";
     if (here === "credit.html") here = "credits.html";
     var nav = NAV.map(function (n) {
-      return '<a href="' + n[0] + '"' + (n[0] === here ? ' class="active"' : "") + ">" + n[1] + "</a>";
+      return '<a href="' + n[0] + '"' + (n[0] === here ? ' class="active" aria-current="page"' : "") + '><span class="nav-full">' + n[1] + '</span><span class="nav-short">' + n[2] + "</span></a>";
     }).join("");
     var header = document.createElement("header");
     header.className = "site-header";
-    header.innerHTML = '<div class="wrap"><a class="brand" href="index.html">LEED v5 · IA Building<span>GBRS Fall 2026</span></a><nav class="nav">' + nav + "</nav></div>";
+    header.innerHTML = '<a class="skip" href="#app">Skip to content</a><div class="wrap"><a class="brand" href="index.html">LEED v5 · IA Building<span>GBRS Fall 2026</span></a><nav class="nav" aria-label="Main">' + nav + "</nav></div>";
     document.body.insertBefore(header, document.body.firstChild);
     var footer = document.createElement("footer");
     footer.className = "site-footer";
@@ -187,6 +198,6 @@ window.LEED = (function () {
     registerCredit: registerCredit, ready: ready, get: function (code) { return registry[code]; },
     classView: classView, refList: refList, prettySource: prettySource,
     esc: esc, fmt: fmt, src: src, fact: fact, list: list, catColor: catColor, catBadge: catBadge,
-    statusBadge: statusBadge, param: param, project: P
+    statusBadge: statusBadge, param: param, project: P, costTotal: costTotal
   };
 })();

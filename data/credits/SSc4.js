@@ -277,7 +277,8 @@ LEED.registerCredit({
         "quantity": "",
         "unit_rate": "",
         "total": "NT$8.3–26.2 M",
-        "source": "Yelly_SSc4_Cost_QtyxRate.xlsx"
+        "source": "Yelly_SSc4_Cost_QtyxRate.xlsx",
+        "subtotal": true
       },
       {
         "item": "Wind works (roof/facade anchors, windbreaks)",
@@ -291,7 +292,8 @@ LEED.registerCredit({
         "quantity": "",
         "unit_rate": "",
         "total": "NT$10.1–34.4 M",
-        "source": "Sum of flood + backup power (NT$8.3–26.2 M) and wind works (NT$1.8–8.2 M)"
+        "source": "Sum of flood + backup power (NT$8.3–26.2 M) and wind works (NT$1.8–8.2 M)",
+        "isTotal": true
       }
     ],
     "assumptions": [
@@ -425,7 +427,7 @@ LEED.registerCredit({
         "def": "Sealing rooms and openings so water cannot get in."
       }
     ],
-    "story": "IA keeps its electrical, pump and IT rooms two floors underground, so flooding is its biggest risk, followed by typhoon winds. The proposal seals those rooms, adds flood barriers and a protected backup generator, for 2 points. It costs about NT$8–26 million plus wind works, and depends on a climate risk assessment that has not been done yet.",
+    "story": "IA keeps its electrical, pump and IT rooms two floors underground, so flooding is its biggest risk, followed by typhoon winds. The proposal seals those rooms, adds flood barriers and a protected backup generator, for 2 points. It costs about NT$10–34 million including the wind works, and depends on a climate risk assessment that has not been done yet.",
     "status": "draft by coordinators, owner to approve"
   },
   "tool": {

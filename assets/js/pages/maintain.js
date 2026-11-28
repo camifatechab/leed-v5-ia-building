@@ -3,12 +3,13 @@ LEED.ready(function (credits) {
   var P = LEED.project, e = LEED.esc;
   document.getElementById("app").innerHTML =
     "<h1>Maintain &amp; expand this website</h1>" +
-    '<p class="muted">For future GBRS classes. Always review the latest official USGBC requirements before updating content or adding credits.</p>' +
+    '<p class="lead">For future GBRS classes. Always review the latest official USGBC requirements before updating content or adding credits.</p>' +
+    '<nav class="toc" aria-label="On this page"><ol><li><a href="#open">Open the site</a></li><li><a href="#files">How the files are organised</a></li><li><a href="#edit">Edit a credit</a></li><li><a href="#add">Add a credit or category</a></li><li><a href="#revise">When USGBC releases a revision</a></li><li><a href="#model">The 3D model</a></li><li><a href="#tool">Assessment tool rules</a></li><li><a href="#credits">Credits on the site now</a></li><li><a href="#team">Team</a></li></ol></nav>' +
 
-    "<h2>1. Open the site</h2>" +
+    "<h2 id=\"open\">1. Open the site</h2>" +
     "<p>Double-click <code>index.html</code>. No installation and no internet connection are needed (only the 3D model viewer needs one, see section 6). It works in Chrome, Edge, Firefox and Safari.</p>" +
 
-    "<h2>2. How the files are organised</h2>" +
+    "<h2 id=\"files\">2. How the files are organised</h2>" +
     "<pre>website/\n" +
     "  index.html  credits.html  credit.html  ia.html  tool.html  maintain.html   ← pages (rarely edited)\n" +
     "  assets/css/style.css        ← colours, fonts, layout for every page\n" +
@@ -22,7 +23,7 @@ LEED.ready(function (credits) {
     "  data/credits/_TEMPLATE.js   ← copy this to add a credit</pre>" +
     "<p>All content lives in <code>data/</code>. Pages never contain credit text, so one template draws every credit the same way.</p>" +
 
-    "<h2>3. Edit a credit</h2><ol>" +
+    "<h2 id=\"edit\">3. Edit a credit</h2><ol>" +
     "<li>Open <code>data/credits/&lt;CODE&gt;.js</code> in any text editor (VS Code recommended: it highlights mistakes).</li>" +
     "<li>Each fact is <code>{ \"t\": \"text\", \"src\": \"source\" }</code>. Add <code>\"low\": true</code> when a value is uncertain.</li>" +
     "<li>Update <code>ia.score</code> (existing / proposed points) and <code>ia.costs</code> (quantity, unit rate, total, source).</li>" +
@@ -32,13 +33,13 @@ LEED.ready(function (credits) {
     "<li>Reload the page. If the file has a typo, a red banner names the file; press F12 → Console for the line number.</li></ol>" +
 
     "<h3>Class view</h3><p>Add <code>?class=1</code> to any address (or use the link in the footer) to see the team's working information: the \"What's still needed\" box, draft status and team notes. <code>?class=0</code> turns it off. Visitors never see these unless they turn class view on.</p>" +
-    "<h2>4. Add a new credit or category</h2><ol>" +
+    "<h2 id=\"add\">4. Add a new credit or category</h2><ol>" +
     "<li>Copy <code>data/credits/_TEMPLATE.js</code> to <code>data/credits/&lt;CODE&gt;.js</code> and fill it in.</li>" +
     "<li>Add <code>\"&lt;CODE&gt;\"</code> to the list in <code>data/manifest.js</code>.</li>" +
     "<li>A new category only needs one line in <code>data/project.js → categories</code> (and a colour in <code>style.css</code>).</li>" +
     "<li>The credit list, IA scorecard and assessment tool pick it up automatically.</li></ol>" +
 
-    "<h2>5. When USGBC releases a revision</h2><ol>" +
+    "<h2 id=\"revise\">5. When USGBC releases a revision</h2><ol>" +
     "<li>Update <code>data/project.js → edition</code> (name, link, date checked).</li>" +
     "<li>For each credit, compare intent, requirements, options and points with the new text; update the credit file and its <code>source.section</code>.</li>" +
     "<li>Update the tool rules in <code>tool.evaluate</code> if thresholds changed. Test with the IA sample.</li>" +
@@ -51,17 +52,17 @@ LEED.ready(function (credits) {
     "<p>To host a model inside this site in a future semester: export it as glTF binary (<code>.glb</code>) into <code>assets/models/</code> (this folder does not exist yet), keep the layer names (for example <code>LTc5_PR_EVSE</code>) so they become named parts, and add a viewer to the IA page. " +
     "Browsers block loading model files from a folder opened by double-click, so a hosted model only shows when the site is served: publish it (for example on GitHub Pages) or run <code>python -m http.server</code> in the <code>website</code> folder and open <code>http://localhost:8000</code>.</p>" +
 
-    "<h2>7. Assessment tool rules</h2>" +
+    "<h2 id=\"tool\">7. Assessment tool rules</h2>" +
     "<p>Each credit file has a <code>tool</code> block: <code>inputs</code> (questions with labels and units), <code>sample</code> (IA values for the sample button) and <code>evaluate(v, ctx)</code>, which returns <code>{ points, notes, flags }</code>. " +
     "Return <code>points: null</code> when there is not enough information. Use <code>flags</code> for uncertainty and assumptions, so users can see why a result is provisional.</p>" +
 
-    "<h2>8. Credits on the site now</h2>" +
+    "<h2 id=\"credits\">8. Credits on the site now</h2>" +
     '<div class="table-scroll"><table><tr><th>Credit</th><th>Owner</th><th>Status</th><th>File</th></tr>' +
     credits.map(function (c) {
       return '<tr><td><a href="credit.html?c=' + e(c.code) + '">' + e(c.code) + " " + e(c.name) + "</a></td><td>" + e(c.owner) + "</td><td>" + LEED.statusBadge(c.status) + "</td><td><code>data/credits/" + e(c.code) + ".js</code></td></tr>";
     }).join("") + "</table></div>" +
 
-    "<h2>9. Team (Fall 2026)</h2>" +
+    "<h2 id=\"team\">9. Team (Fall 2026)</h2>" +
     '<div class="table-scroll"><table><tr><th>Role</th><th>Who</th></tr>' +
     P.team.map(function (t) { return "<tr><td>" + e(t.role) + "</td><td>" + e(t.who) + "</td></tr>"; }).join("") + "</table></div>";
 });

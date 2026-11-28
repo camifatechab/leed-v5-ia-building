@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-11-29 — UI round 3 (Fable reviews: tool, hero, all pages)
+- Home: full-width scoreboard as the centrepiece (8 → 33 of 47, one block per credit sorted by category, one cell per point, Today / With proposals switch, readout on hover); photo as a smaller inset.
+- Assessment tool redesigned: Start from switcher (IA / TR / Blank) with Reset and Undo, three steps, stacked fields with units, required markers, status chips (Estimated / Provisional / Needs data), collapsible results with mini bars, a what-changed flash and +/- badge, sticky result bar on phones.
+- Fixes: cost total no longer picks a Subtotal (SSc4 now NT$10.1–34.4 M); one cost format in the scorecard; phone headline size; hidden buttons stay hidden.
+- Pages: credit cards show the IA result as a badge; credit pages use h2 sections, aligned tab widths, button-style pager and accessible tabs; IA page cards align to the top; Maintain has a contents list.
+- Navigation: Home label, short labels on phones, skip-to-content link.
+- Stylesheet consolidated into one ordered file with shared tokens, one button and one card system.
+
 ## 2026-11-28 (night) — home hero and navigation
 - Home: new hero with the main finding as the headline (8 points today, 33 with the proposals), two buttons (IA scorecard, credits), entrance photo re-cropped, and an animated score bar with one clickable block per credit.
 - Section cards restyled as navigation under "Explore the site".
