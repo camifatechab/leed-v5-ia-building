@@ -288,7 +288,18 @@ LEED.registerCredit({
       "t": "The study treats IA alone as the project. Boundary BND01-B (about 1,010 m²) excludes the court; the link to TR is not part of this credit.",
       "src": "deck:IA_Presentation.pdf s2"
     },
-    "figures": []
+    "figures": [
+      {
+        "img": "assets/img/LTc3/entrances-ground-floor.jpg",
+        "caption": "Ground floor: E01 core lobby (the assumed starting door for walking distances) and the shop doors E04 and E06.",
+        "src": "deck:IA_Presentation.pdf s5"
+      },
+      {
+        "img": "assets/img/LTc3/density-400m-map.jpg",
+        "caption": "Density check: the 400 m ring around boundary BND01-B and the surrounding buildings counted (green), omitted (grey) or unmatched (orange).",
+        "src": "deck:IA_Presentation.pdf s6"
+      }
+    ]
   },
   "team": {
     "floorPlan": [
@@ -329,7 +340,7 @@ LEED.registerCredit({
     },
     {
       "kind": "missing",
-      "t": "A plan or photo marking the entrance used for walking routes (E01) and the bus stop, to replace the presentation slides."
+      "t": "Mark the bus stop and the walking route from E01 on a plan (it is not on the entrance plan yet)."
     }
   ],
   "learn": {
