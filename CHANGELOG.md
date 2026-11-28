@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-11-28 (evening) — class uploads, round 4
+- LTc5 (Marc): parking is IA's share of the shared TR Building garage; 30-space baseline method stated (campus inventory still to verify); proposal located in the TR garage.
+- MRc1 (Mary): five colour-coded markups (north elevation, B1–B2, 6F–11F); cost revised to NT$2.21–2.92 M and labelled as avoided cost (a saving), on the credit page and the scorecard.
+- EQc3 (Jenifer): updated strategy check (visual contrast absent, multi-sensory guidance present; still 9) and 8 annotated site photos.
+- EQc2 (Vincent): scope stated as one 6F room by design, in the story and score note.
+- SSc6 (Jens): costs announced in LINE but not found in the Drive; flagged in class view.
+
 ## 2026-11-28 — a plan for every credit
 - Floor plans added to the 8 credits that had no figure (LTc5, SSc6, WEc2, EAc3, EAc4, EAc6, EQc2, MRc1), each with a caption saying what to look at. Exact spots still to be marked by each owner.
 - Drawings named by floor (B2/B1, ground and site, 2F–11F, roof).

@@ -84,34 +84,29 @@ LEED.registerCredit({
     ],
     "locations": [
       {
-        "t": "Foundation & basement slabs (100% retained)",
-        "where": "B1-B2",
-        "src": "deck:Su Myat_MRc1.pdf s15"
+        "t": "Foundations, basement walls and slabs (100% kept)",
+        "src": "Mary, MRc1 plan and elevation note",
+        "where": "B1–B2"
       },
       {
-        "t": "Superstructure columns/beams/slabs (90%)",
-        "where": "all floors",
-        "src": "deck:Su Myat_MRc1.pdf s15"
+        "t": "Columns, beams, floor and roof slabs (90% kept)",
+        "src": "Mary, MRc1 plan and elevation note",
+        "where": "All floors, grid lines 1–6"
       },
       {
-        "t": "Exterior enclosure: mullions, aluminium framing, solid wall panels (75%)",
-        "where": "all facades",
-        "src": "deck:Su Myat_MRc1.pdf s15"
+        "t": "Opaque cladding panels MT1–MT4 (75% kept; windows excluded)",
+        "src": "Mary, MRc1 plan and elevation note",
+        "where": "All facades"
       },
       {
-        "t": "Interior walls -> salvaged demountable partitions (1,600 m2)",
-        "where": "6F–10F",
-        "src": "deck:Su Myat_MRc1.pdf s16"
+        "t": "Reused partitions, about 320 m² per floor (1,600 m² total); wet cores and fire-rated stairs excluded",
+        "src": "Mary, MRc1 plan and elevation note",
+        "where": "6F–10F, grid lines 2–5"
       },
       {
-        "t": "Ceilings -> salvaged modular ceiling panels (950 m2)",
-        "where": "above-ground floors, excl. basement",
-        "src": "deck:Su Myat_MRc1.pdf s16"
-      },
-      {
-        "t": "Reused interior walls 1,600 m² on 6F–10F; reused ceilings 950 m² on 6F–9F",
-        "src": "IA_Model_Credit_Brief.xlsx (Mary)",
-        "where": "6F–10F"
+        "t": "Reused modular ceilings, about 237 m² per floor (950 m² total)",
+        "src": "Mary, MRc1 plan and elevation note",
+        "where": "6F–9F offices, incubation rooms and corridors"
       }
     ],
     "proposals": [
@@ -148,22 +143,25 @@ LEED.registerCredit({
         "item": "Reused interior partitions",
         "quantity": "1,600 m²",
         "unit_rate": "",
-        "total": "NT$1.36–2.18 M",
-        "source": "Preliminary benchmark (Mary); to be verified"
+        "total": "",
+        "source": "Included in the total below",
+        "avoided": true
       },
       {
-        "item": "Reused ceiling systems",
+        "item": "Reused modular ceilings",
         "quantity": "950 m²",
         "unit_rate": "",
-        "total": "NT$0.52–0.81 M",
-        "source": "Preliminary benchmark (Mary); to be verified"
+        "total": "",
+        "source": "Included in the total below",
+        "avoided": true
       },
       {
-        "item": "Total",
+        "item": "Total avoided cost (new materials and installation not needed)",
         "quantity": "",
         "unit_rate": "",
-        "total": "NT$1.87–2.98 M",
-        "source": "IA_Model_Credit_Brief.xlsx (Mary)"
+        "total": "NT$2.21–2.92 M",
+        "source": "Taiwan public-construction price references (Mary, 3D model brief)",
+        "avoided": true
       }
     ],
     "assumptions": [
@@ -197,16 +195,32 @@ LEED.registerCredit({
     "boundary": null,
     "figures": [
       {
-        "img": "assets/img/MRc1/7F-plan.jpg",
-        "caption": "7F plan (typical upper floor): the columns, cores and slabs to keep, and the partitions and ceilings proposed for reuse on 6F–10F.",
-        "src": "Completion drawings (Hsiao Li-Jen Architect & Associates, 2019)"
+        "img": "assets/img/MRc1/markup-north-elevation.jpg",
+        "caption": "North elevation: foundation (blue, 100% kept), structure (green, 90%) and opaque cladding (orange, 75%); windows are excluded from the calculation.",
+        "src": "Mary, MRc1 plan and elevation note"
       },
       {
-        "img": "assets/img/IA/elev-1.jpg",
-        "caption": "Elevation: the facade enclosure (wall panels and framing) proposed to stay.",
-        "src": "Completion drawings (Hsiao Li-Jen Architect & Associates, 2019)"
+        "img": "assets/img/MRc1/markup-6F-7F.jpg",
+        "caption": "6F and 7F: structure kept (green), enclosure kept (orange), reused partitions (purple) and reused modular ceilings (blue hatch).",
+        "src": "Mary, MRc1 plan and elevation note"
+      },
+      {
+        "img": "assets/img/MRc1/markup-8F-9F.jpg",
+        "caption": "8F and 9F: reused partitions and ceilings in the incubation and research offices.",
+        "src": "Mary, MRc1 plan and elevation note"
+      },
+      {
+        "img": "assets/img/MRc1/markup-10F-11F.jpg",
+        "caption": "10F: reused partitions only (no ceilings); 11F structure kept.",
+        "src": "Mary, MRc1 plan and elevation note"
+      },
+      {
+        "img": "assets/img/MRc1/markup-B1-B2.jpg",
+        "caption": "B1 and B2: foundations, retaining walls and slabs kept in full; columns and cores kept.",
+        "src": "Mary, MRc1 plan and elevation note"
       }
-    ]
+    ],
+    "costNote": "For MRc1 the figures are avoided costs: the value of new materials and installation that reuse makes unnecessary. They are savings, not an extra cost like the other credits, so they are not added to the project cost."
   },
   "team": {
     "floorPlan": [
@@ -224,15 +238,7 @@ LEED.registerCredit({
   "openItems": [
     {
       "kind": "conflict",
-      "t": "88% retention is a simple average of three percentages and counts windows, which the credit excludes. Recalculate by area, without windows."
-    },
-    {
-      "kind": "missing",
-      "t": "Unit rates and sources for the partition and ceiling costs (only totals so far)."
-    },
-    {
-      "kind": "missing",
-      "t": "Plan marking the retained structure and the reused walls and ceilings."
+      "t": "88% retention is a simple average of three percentages. Recalculate it by area (windows already excluded in the markups)."
     },
     {
       "kind": "check",

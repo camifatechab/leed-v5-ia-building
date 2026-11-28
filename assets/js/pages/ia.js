@@ -17,6 +17,7 @@ LEED.ready(function (credits) {
       : priced.length === 1 ? e(priced[0].total)
       : priced.length ? priced.map(function (k) { return e(k.total); }).join(" + ")
       : '<span class="muted">no price yet</span>';
+    if (totalRow && totalRow.avoided) costCell += '<br><small class="muted">avoided cost (saving)</small>';
     if (all.length) tot.costs++;
     var pct = c.points.nc ? Math.round(100 * (s.proposed || 0) / c.points.nc) : 0;
     return '<tr><td class="cr"><a href="credit.html?c=' + e(c.code) + '#ia">' + LEED.catBadge(c.category) + " " + e(c.code) + "</a></td>" +

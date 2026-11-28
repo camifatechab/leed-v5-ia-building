@@ -160,7 +160,7 @@ LEED.registerCredit({
     "score": {
       "existing": 2,
       "proposed": 6,
-      "note": "Room RA0601 only (293 m²), not the whole building: existing 2 (adaptable 1 + lighting 1), proposed 6 (biophilic 1, adaptable 1, thermal 1, sound 1, lighting 2). Mostly assumed conditions; no simulations yet."
+      "note": "Scope: one 6F room (RA0601, AI Game Research Center, 293 m²), chosen because EQc2 is about the indoor environment and a whole-building study was too large for the course. Room result: 2 today → 6 proposed. A whole-building score would need the same check on all regularly occupied floors."
     },
     "evidence": [
       {
@@ -266,8 +266,8 @@ LEED.registerCredit({
   },
   "openItems": [
     {
-      "kind": "conflict",
-      "t": "One room (RA0601, 293 m², about 4% of the building) is used to claim 6 of 7 points for the whole building. Extend to the regularly occupied areas or state the scope clearly."
+      "kind": "check",
+      "t": "Scope is one 6F room by design; the site labels it clearly. A whole-building score would need the other occupied floors."
     },
     {
       "kind": "check",
@@ -279,7 +279,7 @@ LEED.registerCredit({
     },
     {
       "kind": "check",
-      "t": "A floor plan is now shown; mark the exact locations on it, or add a site photo."
+      "t": "A floor plan is now shown; mark the room and views on it."
     }
   ],
   "learn": {
@@ -327,7 +327,7 @@ LEED.registerCredit({
         "def": "Sound transmission class: how well a wall blocks sound."
       }
     ],
-    "story": "The study looked at one 6th-floor room, the AI Game Research Center. Today it earns about 2 points; opening the blocked windows, adding plants, better partitions and solar film would raise it to 6. Results for one room can't yet be claimed for the whole building, and the NT$3.9 million estimate is likely high.",
+    "story": "This study looks at one 6th-floor room, the AI Game Research Center (293 m²), as a sample of IA's indoor spaces. Today it earns about 2 points; opening the blocked windows, adding plants, better partitions and solar film would raise it to 6. The result applies to that room; the whole building would need the same check on every occupied floor, and the NT$3.9 million estimate is likely high.",
     "status": "draft by coordinators, owner to approve"
   },
   "tool": {

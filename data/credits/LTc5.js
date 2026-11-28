@@ -75,8 +75,8 @@ LEED.registerCredit({
         "src": "deck:Marc_LTC7 IA.pptx s4"
       },
       {
-        "t": "B2 entirely mechanical, electrical and pump rooms; no underground garage; commuters/visitors rely on surface stalls and perimeter driveways.",
-        "src": "deck:Marc_LTC7 IA.pptx s4"
+        "t": "IA has no parking of its own: occupants and visitors use the shared campus garage in the neighbouring TR Building.",
+        "src": "Marc, LTc5 summary v1.0 (Nov 2026) ch. 3–4"
       },
       {
         "t": "No chargers at the loading zones or surface parking next to IA.",
@@ -114,9 +114,13 @@ LEED.registerCredit({
     ],
     "proposals": [
       {
-        "t": "Campus baseline allocation: prorated 30-space parking baseline from IA GFA and occupant load",
+        "t": "Parking baseline: IA's share of campus parking by floor area (campus spaces × IA floor area ÷ campus floor area) = 30 spaces. The campus parking inventory still has to be verified.",
         "addresses": "Sets the parking count that the thresholds are based on",
         "src": "deck:Marc_LTC7 IA.pptx s5"
+      },
+      {
+        "t": "Place the charging and EV-ready spaces in the TR Building's shared garage: 1 dual-port Level 2 charger serving 2 spaces (1 accessible), 10 EV-ready spaces, 17 standard spaces.",
+        "src": "Marc, LTc5 summary v1.0 (Nov 2026) ch. 7"
       },
       {
         "t": "1 dual-port Level 2 AC charger (7 kW/port, 220V/32A) serving 2 dedicated bays",
@@ -142,9 +146,13 @@ LEED.registerCredit({
     "score": {
       "existing": 0,
       "proposed": 2,
-      "note": "Existing 0/2: fails the accessible-charger requirement. Proposed 2/2: 1 dual-port charger at 2 of 30 spaces (5%, min 2 → 1 pt) + 10 EV-ready spaces (≥10% → 1 pt). The 30-space prorated baseline still has to be calculated under LEED Campus Guidance."
+      "note": "Today 0/2: no charger at an accessible space. Proposed 2/2: 2 of 30 spaces with chargers (5%, at least 2 → 1 pt) + 10 EV-ready spaces (≥ 10% → 1 pt), located in the shared TR garage. The 30-space baseline depends on the campus parking inventory."
     },
     "evidence": [
+      {
+        "t": "Shared-parking justification, baseline method, EV layout concept and a compliance checklist.",
+        "src": "Marc, LTc5 summary v1.0 (Nov 2026)"
+      },
       {
         "t": "Summary (25 Nov 2026): IA has no underground parking (B2 is all MEP); parking is on perimeter driveways, north loading zones and shared campus lots. Existing 0/2: no accessible EV charger, no EVSE, no EV-ready conduit, parking denominator not yet prorated under LEED Campus Guidance. Plan: 30-space prorated baseline, 1 accessible stall + 1 dual-port Level 2 charger (2 of 30 = 5% → 1 pt), 10 EV-ready stalls (→ 1 pt).",
         "src": "Marc LTc7/LEEDv5 credit of Ev_261125_145513.pdf p1–4"
@@ -180,22 +188,22 @@ LEED.registerCredit({
         "low": true
       },
       {
-        "t": "Exact location of the proposed charger bays and the accessible stall on the site plan",
+        "t": "Name/source of the precedent case study and its figures",
         "low": true
       },
       {
-        "t": "Name/source of the precedent case study and its figures",
-        "low": true
+        "t": "Campus parking inventory, TR garage floor plan, electrical single-line diagram and charger specifications.",
+        "src": "Marc, LTc5 summary v1.0 (Nov 2026) ch. 12"
       }
     ],
     "boundary": {
-      "t": "IA shares campus surface parking with its neighbours, so the parking count used for LEED is IA's share of the campus total. A separate study looked at the TR Building garage.",
+      "t": "IA has no on-site parking. LTc5 is assessed on IA's share of the shared garage in the TR Building, which serves several campus buildings.",
       "src": "deck:Marc_LTC7 IA.pptx s4; deck:Marc_LTC7 IA.pptx s5"
     },
     "figures": [
       {
         "img": "assets/img/LTc5/site-plan.jpg",
-        "caption": "Ground floor and site plan: the driveways and surface parking around IA, where the chargers and EV-ready stalls would go (exact stalls still to be marked).",
+        "caption": "Ground floor and site plan of IA. The parking used for this credit is in the neighbouring TR Building's shared garage (TR garage plan still to be added).",
         "src": "Completion drawings (Hsiao Li-Jen Architect & Associates, 2019)"
       }
     ]
@@ -221,23 +229,15 @@ LEED.registerCredit({
   "openItems": [
     {
       "kind": "missing",
-      "t": "Cost in NTD: charger, conduits and junction boxes, accessible stall and ramp (quantity × unit rate, source)."
+      "t": "Cost in NTD: charger, conduits and junction boxes, accessible stall (quantity × unit rate, source)."
     },
     {
       "kind": "missing",
-      "t": "How the 30-space parking baseline is calculated (LEED Campus Guidance proration)."
+      "t": "Campus parking inventory (to confirm the 30-space baseline) and a plan of the TR garage marking the chosen spaces."
     },
     {
       "kind": "check",
-      "t": "A floor plan is now shown; mark the exact locations on it, or add a site photo."
-    },
-    {
-      "kind": "conflict",
-      "t": "Stalls are placed on the 'north perimeter', where the site plans show the court. Confirm where parking actually is."
-    },
-    {
-      "kind": "check",
-      "t": "10 EV-ready stalls proposed where 10% of 30 = 3 would meet the threshold; explain the choice or adjust."
+      "t": "10 EV-ready spaces proposed where 10% of 30 = 3 would meet the threshold; explain the choice or adjust."
     }
   ],
   "learn": {

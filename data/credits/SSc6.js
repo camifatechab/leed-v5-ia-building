@@ -223,7 +223,7 @@ LEED.registerCredit({
     },
     {
       "kind": "missing",
-      "t": "Cost in NTD: number and type of exterior lights × shielded fixture price, plus any night-time retrofit."
+      "t": "Cost in NTD: Jens says his estimated costs are in 'the doc file', but they were not found in the class Drive (28 Nov). Please upload them to the Jens SSc6 folder."
     },
     {
       "kind": "missing",

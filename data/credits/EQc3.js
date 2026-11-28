@@ -76,12 +76,12 @@ LEED.registerCredit({
   "ia": {
     "existing": [
       {
-        "t": "Site check counts 9 strategies present: alternate accessible route, accessible entrance, non-slip flooring, safety at full-height glazing, emergency alerts, closed stair risers, visual contrast, multilingual signage, biophilic environments. Ramp and door widths over 86 cm are present too, but are not counted (code-minimum items).",
-        "src": "Jenifer, IA Building Accessibility & Inclusion Analysis.xlsx"
+        "t": "Site check counts 9 strategies present: alternate accessible route, accessible entrance, non-slip flooring, safety at full-height glazing, emergency alerts, closed stair risers, multi-sensory guidance (audible lift announcements, tactile buttons), multilingual signage, biophilic spaces (9F balcony, 11F terrace). Ramp and door widths over 86 cm are present too, but are not counted (code-minimum items).",
+        "src": "Jenifer, IA Building Accessibility & Inclusion Analysis.xlsx (28 Nov)"
       },
       {
-        "t": "Missing: reception with wheelchair front approach, inclusive fitness, warnings at floor-level changes, lactation room, all-gender restroom, adult changing station, clear wayfinding, multi-sensory guidance, colour blocking, tactile maps.",
-        "src": "Jenifer, IA Building Accessibility & Inclusion Analysis.xlsx"
+        "t": "Missing: reception with wheelchair front approach, inclusive fitness, visual contrast, warnings at floor-level changes, lactation room, all-gender restroom, adult changing station, clear wayfinding, colour blocking, tactile maps.",
+        "src": "Jenifer, IA Building Accessibility & Inclusion Analysis.xlsx (28 Nov)"
       },
       {
         "t": "Fewer than 10 strategies, so EQc3 is not met today.",
@@ -129,11 +129,11 @@ LEED.registerCredit({
     },
     "evidence": [
       {
-        "t": "Strategy-by-strategy site check (present / absent).",
-        "src": "Jenifer, IA Building Accessibility & Inclusion Analysis.xlsx"
+        "t": "Strategy-by-strategy site check (present / absent), updated 28 Nov.",
+        "src": "Jenifer, IA Building Accessibility & Inclusion Analysis.xlsx (28 Nov)"
       },
       {
-        "t": "Photos of the lift lobby and the entrance ramp.",
+        "t": "About 25 site photos grouped by strategy.",
         "src": "Jenifer, IMAGES folder"
       }
     ],
@@ -205,13 +205,43 @@ LEED.registerCredit({
     "boundary": null,
     "figures": [
       {
-        "img": "assets/img/EQc3/ia-entrance-ramp.jpg",
-        "caption": "Entrance with ramp and accessible sign (existing)",
+        "img": "assets/img/EQc3/ramp.jpg",
+        "caption": "Accessible ramp at the ground-floor entrance",
         "src": "photo, Jenifer"
       },
       {
-        "img": "assets/img/EQc3/ia-elevators.jpg",
-        "caption": "Lift lobby (existing)",
+        "img": "assets/img/EQc3/elevator.jpg",
+        "caption": "Accessible lift",
+        "src": "photo, Jenifer"
+      },
+      {
+        "img": "assets/img/EQc3/tactile-buttons.jpg",
+        "caption": "Multi-sensory guidance: tactile lift buttons (with audible floor announcements)",
+        "src": "photo, Jenifer"
+      },
+      {
+        "img": "assets/img/EQc3/alarm.jpg",
+        "caption": "Emergency features: audio-visual alarm",
+        "src": "photo, Jenifer"
+      },
+      {
+        "img": "assets/img/EQc3/signage.jpg",
+        "caption": "Multilingual signage",
+        "src": "photo, Jenifer"
+      },
+      {
+        "img": "assets/img/EQc3/non-slip-ramp.jpg",
+        "caption": "Non-slip flooring at the ramp",
+        "src": "photo, Jenifer"
+      },
+      {
+        "img": "assets/img/EQc3/closed-risers.jpg",
+        "caption": "Closed risers in the stairwell",
+        "src": "photo, Jenifer"
+      },
+      {
+        "img": "assets/img/EQc3/terrace-11F.jpg",
+        "caption": "Biophilic outdoor terrace, 11F",
         "src": "photo, Jenifer"
       }
     ]
@@ -233,10 +263,6 @@ LEED.registerCredit({
     {
       "kind": "check",
       "t": "Verify the quantities on site: 11 restroom conversions and 300 m of stair strips."
-    },
-    {
-      "kind": "check",
-      "t": "Confirm each counted strategy matches the exact LEED v5 EQc3 criteria."
     }
   ],
   "learn": {

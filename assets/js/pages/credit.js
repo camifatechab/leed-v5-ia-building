@@ -49,7 +49,8 @@ LEED.ready(function (credits) {
   var costRows = ia.costs || [];
   var totalRow = costRows.filter(function (k) { return k.total && /total/i.test(k.item); })[0];
   var costs = costRows.length
-    ? (totalRow ? '<p class="cost-total">Estimated cost: <strong>' + e(totalRow.total) + "</strong></p>" : "") +
+    ? (totalRow ? '<p class="cost-total">' + (totalRow.avoided ? "Avoided cost (a saving, not an extra cost): " : "Estimated cost: ") + "<strong>" + e(totalRow.total) + "</strong></p>" : "") +
+      (ia.costNote ? '<div class="banner scope">' + e(ia.costNote) + "</div>" : "") +
       '<div class="table-scroll"><table><tr><th>Item</th><th>Quantity</th><th>Unit rate</th><th class="num">Total (NTD)</th><th>Source</th></tr>' +
       costRows.map(function (k) {
         var isTotal = k === totalRow;
