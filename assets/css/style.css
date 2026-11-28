@@ -300,3 +300,14 @@ figure img { aspect-ratio: 4 / 3; object-fit: contain; background: #fff; }
   .wrap { padding: 0 16px; }
   main.wrap { padding-top: 24px; }
 }
+
+/* ===== Header and back links (28 Nov) ===== */
+.site-header .wrap { justify-content: space-between; }
+.nav { margin-left: auto; }
+.crumbs { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 0 0 28px; }
+.btn-back, .btn-link { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 99px; font-size: .9rem; font-weight: 600; text-decoration: none; transition: background .15s, border-color .15s; }
+.btn-back { background: var(--card); border: 1px solid #c8d2cc; color: var(--ink); }
+.btn-back:hover { border-color: var(--accent); background: var(--accent-soft); }
+.btn-link { color: var(--accent); border: 1px solid transparent; }
+.btn-link:hover { border-color: #c9ddd0; background: var(--accent-soft); }
+@media (max-width: 640px) { .nav { margin-left: 0; } }

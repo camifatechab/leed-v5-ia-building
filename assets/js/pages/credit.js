@@ -114,7 +114,8 @@ LEED.ready(function (credits) {
     (c.points.cs != null && c.points.cs !== c.points.nc ? '<small class="cs">Core &amp; Shell max: ' + c.points.cs + "</small>" : "") + "</div>";
 
   app.innerHTML =
-    '<p class="crumbs"><a href="credits.html">← All credits</a> · <a href="ia.html#scorecard">Scorecard</a></p>' +
+    '<div class="crumbs"><a class="btn-back" href="credits.html">← All credits</a>' +
+    '<a class="btn-link" href="ia.html#scorecard" title="See this credit next to the others in the IA Building scorecard">View in IA scorecard →</a></div>' +
     '<div class="credit-head"><div>' +
     "<div>" + LEED.catBadge(c.category) + ' <span class="muted">' + e(cat.name || "") + "</span></div>" +
     "<h1>" + e(c.code) + " " + e(c.name) + "</h1>" +
