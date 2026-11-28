@@ -288,33 +288,7 @@ LEED.registerCredit({
       "t": "The study treats IA alone as the project. Boundary BND01-B (about 1,010 m²) excludes the court; the link to TR is not part of this credit.",
       "src": "deck:IA_Presentation.pdf s2"
     },
-    "figures": [
-      {
-        "img": "assets/img/LTc3/ltc3-s2.jpg",
-        "caption": "IA street frontage (photo) and model of the entrance and shops",
-        "src": "deck:IA_Presentation.pdf s2"
-      },
-      {
-        "img": "assets/img/LTc3/ltc3-s5.jpg",
-        "caption": "IA ground floor with entrances E01, E04 and E06",
-        "src": "deck:IA_Presentation.pdf s5"
-      },
-      {
-        "img": "assets/img/LTc3/ltc3-s6.jpg",
-        "caption": "Assessment boundary BND01-B and the 400 m density offset",
-        "src": "deck:IA_Presentation.pdf s6"
-      },
-      {
-        "img": "assets/img/LTc3/ltc3-s12.jpg",
-        "caption": "Six counted destinations with walk distances",
-        "src": "deck:IA_Presentation.pdf s12"
-      },
-      {
-        "img": "assets/img/LTc3/ltc3-s17.jpg",
-        "caption": "Three LTc3 scenarios: 2/6, 5/6, 6/6",
-        "src": "deck:IA_Presentation.pdf s17"
-      }
-    ]
+    "figures": []
   },
   "team": {
     "floorPlan": [
@@ -352,6 +326,10 @@ LEED.registerCredit({
     {
       "kind": "conflict",
       "t": "This study uses boundary BND01-B; Howard's site plan uses a different site boundary. Agree one boundary for the whole site."
+    },
+    {
+      "kind": "missing",
+      "t": "A plan or photo marking the entrance used for walking routes (E01) and the bus stop, to replace the presentation slides."
     }
   ],
   "learn": {
