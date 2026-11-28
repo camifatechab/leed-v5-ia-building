@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-11-28 (night) — home hero and navigation
+- Home: new hero with the main finding as the headline (8 points today, 33 with the proposals), two buttons (IA scorecard, credits), entrance photo re-cropped, and an animated score bar with one clickable block per credit.
+- Section cards restyled as navigation under "Explore the site".
+- Header menu moved to the right; credit pages have a "← All credits" button and a "View in IA scorecard" link.
+
 ## 2026-11-28 (night) — interface pass
 - Typography: larger body text (17 px), clearer heading sizes, small text reduced to two sizes and darker grey; Traditional Chinese fonts added (Microsoft JhengHei, PingFang TC).
 - Layout: credit guide text and tables share one width; more space between sections; wider page on large screens; evenly sized figures.

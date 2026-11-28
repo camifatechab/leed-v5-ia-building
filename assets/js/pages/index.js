@@ -7,24 +7,37 @@ LEED.ready(function (credits) {
   var ex = 0, pr = 0, max = 0;
   credits.forEach(function (c) { var s = c.ia.score || {}; ex += s.existing || 0; pr += s.proposed || 0; max += c.points.nc || 0; });
 
-  function card(href, icon, title, text) {
-    return '<a class="card part-card" href="' + href + '"><div class="part-icon" aria-hidden="true">' + icon + '</div><div class="name">' + e(title) + '</div><div class="muted">' + e(text) + "</div></a>";
+  function card(href, title, text) {
+    return '<a class="card part-card" href="' + href + '"><div class="name">' + e(title) + ' <span aria-hidden="true">→</span></div><div class="muted">' + e(text) + "</div></a>";
   }
+
+  /* Score bar: one segment per credit, sized by its maximum points. Dark = points today, green = added by the proposal. */
+  var segs = credits.map(function (c) {
+    var s = c.ia.score || {}, m = c.points.nc || 0, a = s.existing || 0, b = Math.max(s.proposed || 0, a);
+    return '<a class="seg" href="credit.html?c=' + e(c.code) + '#ia" style="flex-grow:' + m + '" title="' + e(c.code + " " + c.name + ": " + (s.existing == null ? "–" : s.existing) + " → " + (s.proposed == null ? "–" : s.proposed) + " of " + m + " points (" + c.owner + ")") + '">' +
+      '<span class="gain" data-w="' + (m ? 100 * b / m : 0) + '"></span><span class="now" data-w="' + (m ? 100 * a / m : 0) + '"></span>' +
+      '<span class="sr-only">' + e(c.code + " " + c.name + ": " + a + " to " + b + " of " + m) + "</span></a>";
+  }).join("");
 
   document.getElementById("app").innerHTML =
     '<section class="hero"><div class="hero-text">' +
-    "<h1>Learn LEED v5 through one real building</h1>" +
-    '<p class="lead">LEED is the world\'s most used green building rating system. Our class took ' + credits.length + " of its credits, explained each one in plain language, and tested them on NTUST's IA Building.</p>" +
-    '<div class="stats"><div class="stat"><div class="v">' + credits.length + '</div><div class="l">credits explained</div></div>' +
-    '<div class="stat"><div class="v">' + ex + " → " + pr + '</div><div class="l">IA points today → with our proposals (of ' + max + ")</div></div>" +
-    '<div class="stat"><div class="v">10</div><div class="l">students, Fall 2026</div></div></div></div>' +
-    '<figure class="hero-img"><img src="assets/img/EQc3/ia-entrance-ramp.jpg" alt="Entrance of the IA Building, NTUST"><figcaption>IA Building entrance, NTUST campus</figcaption></figure></section>' +
+    '<p class="kicker">Green Building Rating Systems · Taiwan Tech · Fall 2026</p>' +
+    "<h1>IA Building scores " + ex + " LEED points today. Our proposals could take it to " + pr + ".</h1>" +
+    '<p class="lead">Ten students explain ' + credits.length + " LEED v5 credits in plain language and test each one on a real NTUST building.</p>" +
+    '<div class="hero-ctas"><a class="btn btn-lg" href="ia.html#scorecard">See the IA scorecard</a><a class="btn ghost btn-lg" href="credits.html">Browse the ' + credits.length + " credits</a></div>" +
+    '<div class="scorebar-wrap"><div class="scorebar" role="img" aria-label="IA Building: ' + ex + " points today, " + pr + " with the proposals, of " + max + ' available in these credits">' + segs + "</div>" +
+    '<div class="scorebar-legend"><div><span class="v now-v" data-to="' + ex + '">' + ex + '</span><span class="l"><i class="dot now-dot"></i>today</span></div>' +
+    '<div><span class="v gain-v" data-to="' + pr + '">' + pr + '</span><span class="l"><i class="dot gain-dot"></i>with our proposals</span></div>' +
+    '<div><span class="v">' + max + '</span><span class="l">available in these ' + credits.length + " credits</span></div></div>" +
+    '<p class="scorebar-hint">Each block is one credit, sized by its points. Hover or tap a block to open it.</p></div></div>' +
+    '<figure class="hero-img"><img src="assets/img/EQc3/ia-entrance-ramp.jpg" alt="Entrance and ramp of the IA Building, NTUST"></figure></section>' +
 
+    "<h2>Explore the site</h2>" +
     '<div class="grid cols-4 parts">' +
-    card("credits.html", "1", "Credit guide", "What each credit asks for and why it matters.") +
-    card("ia.html", "2", "IA case study", "Points today and with our proposals, with evidence and cost.") +
-    card("tool.html", "3", "Assessment tool", "Enter another building and get an estimate.") +
-    card("maintain.html", "4", "Maintain & expand", "How future classes update and add credits.") +
+    card("credits.html", "Credit guide", "What each credit asks for and why it matters.") +
+    card("ia.html", "IA case study", "Points today and with our proposals, with evidence and cost.") +
+    card("tool.html", "Assessment tool", "Enter another building and get an estimate.") +
+    card("maintain.html", "Maintain & expand", "How future classes update and add credits.") +
     "</div>" +
 
     "<h2>How LEED works</h2>" +
@@ -49,4 +62,27 @@ LEED.ready(function (credits) {
     }).join("") + "</table></div>" +
 
     '<p class="muted"><small>Every page uses <a href="' + e(P.edition.url) + '" target="_blank" rel="noopener">' + e(P.edition.name) + "</a>. " + e(P.edition.note) + "</small></p>";
+
+  /* Grow the score bar from 0 and count the numbers up (skipped if the visitor prefers reduced motion).
+     Timers, not animation frames, so the final values always appear even in a background tab. */
+  var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var bars = document.querySelectorAll(".scorebar .seg span[data-w]");
+  var nums = document.querySelectorAll(".scorebar-legend [data-to]");
+  function finish() {
+    bars.forEach(function (b) { b.style.width = b.dataset.w + "%"; });
+    nums.forEach(function (el) { el.textContent = el.dataset.to; });
+  }
+  if (still) { finish(); }
+  else {
+    bars.forEach(function (b) { b.style.width = "0%"; });
+    nums.forEach(function (el) { el.textContent = "0"; });
+    setTimeout(function () { bars.forEach(function (b) { b.style.width = b.dataset.w + "%"; }); }, 80);
+    var start = Date.now();
+    var timer = setInterval(function () {
+      var k = Math.min(1, (Date.now() - start) / 1200);
+      nums.forEach(function (el) { el.textContent = Math.round(+el.dataset.to * k); });
+      if (k >= 1) clearInterval(timer);
+    }, 40);
+    setTimeout(finish, 1400);
+  }
 });
