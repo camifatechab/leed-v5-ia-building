@@ -64,7 +64,7 @@ LEED.ready(function (credits) {
       '<h3>Platinum conditions</h3><div class="table-scroll"><table class="plat"><tr><th>Condition</th><th>Where the IA Building stands</th><th>Status</th></tr>' +
       conds.map(function (r) { return "<tr><td><strong>" + e(r[0]) + "</strong></td><td>" + e(r[1]) + "</td><td>" + r[2] + "</td></tr>"; }).join("") +
       "</table></div>" +
-      "<p><strong>What it would take:</strong> raise the energy-efficiency proposal from about 12% to about 24% better than the LEED target, keep the 100% renewable supply, and assess the prerequisites, EAc1, MRc2 and the other credits we did not study.</p>";
+      '<p class="plat-take"><strong>What it would take:</strong> raise the energy-efficiency proposal from about 12% to about 24% better than the LEED target, keep the 100% renewable supply, and assess the prerequisites, EAc1, MRc2 and the other credits we did not study.</p>';
   }
   function unknown(n) { return n ? ' <small class="muted">(' + n + " not assessed)</small>" : ""; }
   function fig(f) {

@@ -23,7 +23,7 @@ LEED.ready(function (credits) {
     '<section class="hero"><div class="hero-text">' +
     '<p class="kicker">Green Building Rating Systems · Taiwan Tech · Fall 2026</p>' +
     "<h1>IA Building scores " + ex + " LEED points today. Our proposals could take it to " + pr + ".</h1>" +
-    '<p class="lead">Ten students explain ' + credits.length + " LEED v5 credits in plain language and test each one on a real NTUST building. The scores cover only these " + credits.length + " credits (" + max + " of LEED's " + LEED.project.totalPoints + " points), not a full LEED rating.</p>" +
+    '<p class="lead">' + credits.length + " LEED v5 credits, explained simply and tested on a real NTUST building. Scores cover these credits only (" + max + " of " + LEED.project.totalPoints + " points).</p>" +
     '<div class="hero-ctas"><a class="btn lg" href="ia.html#scorecard">See the IA scorecard</a><a class="btn ghost lg" href="credits.html">Browse the ' + credits.length + " credits</a></div>" +
     '<div class="scorebar-wrap"><div class="scorebar" role="img" aria-label="IA Building: ' + ex + " points today, " + pr + " with the proposals, of " + max + ' available in these credits">' + segs + "</div>" +
     '<div class="scorebar-legend"><div><span class="v now-v" data-to="' + ex + '">' + ex + '</span><span class="l"><i class="dot now-dot"></i>today</span></div>' +
