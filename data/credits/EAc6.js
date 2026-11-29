@@ -126,7 +126,8 @@ LEED.registerCredit({
     "score": {
       "existing": 0,
       "proposed": 2,
-      "note": "≥ 75 kWh battery + Taipower DR already reaches the 2-point cap; ≈150 kWh battery and automated controls add margin. Islanding (Option 4) is not needed."
+      "note": "≥ 75 kWh battery + Taipower DR already reaches the 2-point cap; ≈150 kWh battery and automated controls add margin. Islanding (Option 4) is not needed.",
+      "change": "A battery of about 150 kWh and Taipower demand response."
     },
     "evidence": [
       {

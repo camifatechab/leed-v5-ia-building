@@ -155,7 +155,8 @@ LEED.registerCredit({
     "score": {
       "existing": 0,
       "proposed": 1,
-      "note": "Worked example saves 24.7% (Option 2 needs 30% for 1 point). Proposed 1 point is a target."
+      "note": "Worked example saves 24.7% (Option 2 needs 30% for 1 point). Proposed 1 point is a target.",
+      "change": "Lower-flow toilets and taps, plus planting that needs no irrigation."
     },
     "evidence": [
       {

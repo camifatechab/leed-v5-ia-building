@@ -139,7 +139,8 @@ LEED.registerCredit({
     "score": {
       "existing": 1,
       "proposed": 1,
-      "note": "Outdoor fixtures point down, which meets the uplight limit. Office lights and a lit shop sign after hours may exceed the limits at night; if so, scheduling and dimming them would secure the point."
+      "note": "Outdoor fixtures point down, which meets the uplight limit. Office lights and a lit shop sign after hours may exceed the limits at night; if so, scheduling and dimming them would secure the point.",
+      "change": "Fully shielded outdoor lights, and signs that dim after the night-time curfew."
     },
     "evidence": [
       {

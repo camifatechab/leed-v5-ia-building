@@ -23,9 +23,10 @@ LEED.ready(function (credits) {
     return '<tr><td class="cr"><a href="credit.html?c=' + e(c.code) + '#ia">' + LEED.catBadge(c.category) + " " + e(c.code) + "</a></td>" +
       '<td class="nm">' + e(c.name) + '<br><small class="muted">' + e(c.owner) + "</small></td>" +
       '<td class="num" data-label="Today">' + val(s.existing) + "</td>" +
-      '<td class="num" data-label="Proposed"><strong>' + val(s.proposed) + '</strong> <span class="muted">/ ' + (c.points.nc == null ? "?" : c.points.nc) + '</span><div class="meter" aria-hidden="true"><span style="width:' + pct + '%"></span></div></td>' +
+      '<td class="num" data-label="With proposals"><strong>' + val(s.proposed) + '</strong> <span class="muted">/ ' + (c.points.nc == null ? "?" : c.points.nc) + '</span><div class="meter" aria-hidden="true"><span style="width:' + pct + '%"></span></div></td>' +
       '<td class="cost" data-label="Cost (NTD)">' + costCell + "</td>" +
-      '<td class="note" data-label="How it was estimated">' + e(s.note || "") + "</td></tr>";
+      '<td class="note" data-label="What changes">' + (s.change ? '<span class="sc-change">' + e(s.change) + "</span>" : "") +
+      (s.note ? (s.change ? '<details><summary>How it was estimated</summary>' + e(s.note) + "</details>" : e(s.note)) : "") + "</td></tr>";
   }).join("");
   /* One format for scorecard costs: "NT$2.4 M" style. Ranges and text are kept as written. */
   function costShort(t) {
@@ -103,7 +104,7 @@ LEED.ready(function (credits) {
   document.getElementById("app").innerHTML =
     "<h1>IA Building case study</h1>" +
     '<p class="lead">How far could a renovation of NTUST\'s IA Building go on the ' + credits.length + " credits we studied? Points today, points with our proposals, and what it would cost.</p>" +
-    '<nav class="jump" aria-label="On this page"><a href="#scorecard">Scorecard</a><a href="#platinum">Platinum scenario</a><a href="#boundaries">Boundaries</a></nav>' +
+    '<nav class="jump" aria-label="On this page"><a href="#scorecard">Scorecard</a><a href="#platinum">Platinum scenario</a><a href="#boundaries">Boundaries</a><a href="index.html#model-h">3D model ↗</a></nav>' +
 
     '<div class="grid cols-2 top">' +
     '<div class="card"><h3 class="first">The building today</h3><ul class="facts">' +
@@ -119,17 +120,19 @@ LEED.ready(function (credits) {
     '<div class="stat accent"><div class="v">' + tot.pr + '</div><div class="l">points with our proposals' + unknown(tot.prUnknown) + "</div></div>" +
     '<div class="stat"><div class="v">' + tot.max + '</div><div class="l">points available in these credits</div></div>' +
     '<div class="stat"><div class="v">' + tot.costs + " / " + credits.length + '</div><div class="l">credits with a cost estimate</div></div></div>' +
-    '<p class="legend"><strong>Today</strong> and <strong>Proposed</strong> are the students\' estimates for these ' + credits.length + ' credits only. <span class="muted">–</span> = not assessed yet. <span class="saving">Saving</span> = cost avoided, not money spent.</p>' +
-    '<div class="table-scroll"><table class="scorecard"><tr><th>Credit</th><th>Name</th><th class="num">Today</th><th class="num">Proposed</th><th>Cost (NTD)</th><th>How it was estimated</th></tr>' +
+    '<p class="legend"><strong>Today</strong> and <strong>With proposals</strong> are the students\' estimates for these ' + credits.length + ' credits only. <span class="muted">–</span> = not assessed yet. <span class="saving">Saving</span> = cost avoided, not money spent.</p>' +
+    '<div class="table-scroll"><table class="scorecard"><tr><th>Credit</th><th>Name</th><th class="num">Today</th><th class="num">With proposals</th><th>Cost (NTD)</th><th>What changes</th></tr>' +
     rows +
-    '<tr class="total"><td colspan="2">Total</td><td class="num" data-label="Today">' + tot.ex + '</td><td class="num" data-label="Proposed">' + tot.pr + " / " + tot.max + "</td><td colspan=\"2\"></td></tr>" +
+    '<tr class="total"><td colspan="2">Total</td><td class="num" data-label="Today">' + tot.ex + '</td><td class="num" data-label="With proposals">' + tot.pr + " / " + tot.max + "</td><td colspan=\"2\"></td></tr>" +
     "</table></div>" +
     '<p class="muted"><small>Points are the students\' estimates; maximum points are checked against ' + e(P.edition.name) + '. "–" = not assessed yet. ' +
     "This is a partial course scorecard: the selected credits are worth " + tot.max + " of " + P.totalPoints + " points, so it cannot show a certification level.</small></p>" +
     platinumHtml() +
 
     '<h2 id="boundaries">Assessment boundaries</h2>' +
-    '<div class="grid cols-2"><div>' + numbered(B.boundary) + "<h3>Link to the TR Building</h3><p>" + e(B.trLink) + "</p></div>" +
+    '<div class="grid cols-2"><div>' + numbered(B.boundary) + "<h3>Link to the TR Building</h3>" +
+    "<p><strong>How we treat it for now:</strong> not decided yet. No credit counts the link inside its boundary. SSc4 adds flood isolation at both ends of the link, and LTc5 uses the shared TR garage. A site check must confirm the link&rsquo;s level and ownership.</p>" +
+    '<p class="muted">' + e(B.trLink) + "</p></div>" +
     ((B.boundaryImages || [])[0] ? fig(B.boundaryImages[0]) : "") + "</div>" +
     ((B.boundaryImages || [])[1] ? '<details class="more"><summary>Which credits use which boundary (Howard)</summary>' + fig(B.boundaryImages[1]) + "</details>" : "") +
     ((B.boundaryImages || [])[2] ? '<details class="more"><summary>IA–TR link drawing (Yelly, SSc4 flood review)</summary>' + fig(B.boundaryImages[2]) + "</details>" : "") +

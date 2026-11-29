@@ -1,10 +1,11 @@
 /* Page 4: maintenance and expansion guide for future classes. */
 LEED.ready(function (credits) {
+  var CV = LEED.classView;
   var P = LEED.project, e = LEED.esc;
   document.getElementById("app").innerHTML =
     "<h1>Maintain &amp; expand this website</h1>" +
     '<p class="lead">For future GBRS classes. Always review the latest official USGBC requirements before updating content or adding credits.</p>' +
-    '<nav class="toc" aria-label="On this page"><ol><li><a href="#open">Open the site</a></li><li><a href="#files">How the files are organised</a></li><li><a href="#edit">Edit a credit</a></li><li><a href="#add">Add a credit or category</a></li><li><a href="#revise">When USGBC releases a revision</a></li><li><a href="#model">The 3D model</a></li><li><a href="#tool">Assessment tool rules</a></li><li><a href="#credits">Credits on the site now</a></li><li><a href="#team">Team</a></li></ol></nav>' +
+    '<nav class="toc" aria-label="On this page"><ol><li><a href="#open">Open the site</a></li><li><a href="#files">How the files are organised</a></li><li><a href="#edit">Edit a credit</a></li><li><a href="#add">Add a credit or category</a></li><li><a href="#revise">When USGBC releases a revision</a></li><li><a href="#model">The 3D model</a></li><li><a href="#tool">Assessment tool rules</a></li><li><a href="#credits">Credits on the site now</a></li><li><a href="#team">Team</a></li><li><a href="#refs">References</a></li></ol></nav>' +
 
     "<h2 id=\"open\">1. Open the site</h2>" +
     "<p>Double-click <code>index.html</code>. No installation and no internet connection are needed. It works in Chrome, Edge, Firefox and Safari.</p>" +
@@ -23,6 +24,7 @@ LEED.ready(function (credits) {
     "  data/credits/_TEMPLATE.js   ← copy this to add a credit</pre>" +
     "<p>All content lives in <code>data/</code>. Pages never contain credit text, so one template draws every credit the same way.</p>" +
 
+    "<p>Also in the folder: <code>README.md</code> (what the site is), <code>HOW TO OPEN.txt</code> (opening it by double-click) and <code>CHANGELOG.md</code> (what changed, by date).</p>" +
     "<h2 id=\"edit\">3. Edit a credit</h2><ol>" +
     "<li>Open <code>data/credits/&lt;CODE&gt;.js</code> in any text editor (VS Code recommended: it highlights mistakes).</li>" +
     "<li>Each fact is <code>{ \"t\": \"text\", \"src\": \"source\" }</code>. Add <code>\"low\": true</code> when a value is uncertain.</li>" +
@@ -56,12 +58,20 @@ LEED.ready(function (credits) {
     "Return <code>points: null</code> when there is not enough information. Use <code>flags</code> for uncertainty and assumptions, so users can see why a result is provisional.</p>" +
 
     "<h2 id=\"credits\">8. Credits on the site now</h2>" +
-    '<div class="table-scroll"><table><tr><th>Credit</th><th>Owner</th><th>Status</th><th>File</th></tr>' +
+    '<div class="table-scroll"><table><tr><th>Credit</th><th>Owner</th>' + (CV ? "<th>Status</th>" : "") + "<th>File</th></tr>" +
     credits.map(function (c) {
-      return '<tr><td><a href="credit.html?c=' + e(c.code) + '">' + e(c.code) + " " + e(c.name) + "</a></td><td>" + e(c.owner) + "</td><td>" + LEED.statusBadge(c.status) + "</td><td><code>data/credits/" + e(c.code) + ".js</code></td></tr>";
+      return '<tr><td><a href="credit.html?c=' + e(c.code) + '">' + e(c.code) + " " + e(c.name) + "</a></td><td>" + e(c.owner) + "</td>" + (CV ? "<td>" + LEED.statusBadge(c.status) + "</td>" : "") + "<td><code>data/credits/" + e(c.code) + ".js</code></td></tr>";
     }).join("") + "</table></div>" +
 
     "<h2 id=\"team\">9. Team (Fall 2026)</h2>" +
     '<div class="table-scroll"><table><tr><th>Role</th><th>Who</th></tr>' +
-    P.team.map(function (t) { return "<tr><td>" + e(t.role) + "</td><td>" + e(t.who) + "</td></tr>"; }).join("") + "</table></div>";
+    P.team.filter(function (t) { return t.who && t.who !== "(open)"; }).map(function (t) { return "<tr><td>" + e(t.role) + "</td><td>" + e(t.who) + "</td></tr>"; }).join("") + "</table></div>" +
+
+    "<h2 id=\"refs\">10. References</h2>" +
+    '<p>Rating system used on every page: <a href="' + e(P.edition.url) + '" target="_blank" rel="noopener">' + e(P.edition.name) + "</a>. " + e(P.edition.note) + "</p>" +
+    '<ul class="facts refs">' + credits.map(function (c) {
+      var src = c.source || {};
+      return "<li><strong>" + e(c.code) + " " + e(c.name) + "</strong>: " + e(src.edition || "") + (src.section ? ", " + e(String(src.section).replace(/\.+$/, "")) : "") +
+        ((src.references || []).length ? ". Also: " + src.references.map(e).join("; ") : "") + "</li>";
+    }).join("") + "</ul>";
 });

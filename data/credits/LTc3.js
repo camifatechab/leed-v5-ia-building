@@ -198,7 +198,8 @@ LEED.registerCredit({
     "score": {
       "existing": 5,
       "proposed": 6,
-      "note": "Estimate: transit 4 + walkable places 1 + density 0 = 5. Using published timetables only, the score would be 2. Two more qualifying places nearby would raise it to 6."
+      "note": "Estimate: transit 4 + walkable places 1 + density 0 = 5. Using published timetables only, the score would be 2. Two more qualifying places nearby would raise it to 6.",
+      "change": "No building work: the score comes from location. Two more nearby places could add a point."
     },
     "evidence": [
       {

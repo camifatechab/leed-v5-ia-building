@@ -124,7 +124,8 @@ LEED.registerCredit({
     "score": {
       "existing": 0,
       "proposed": 3,
-      "note": "88% retention (needs area-weighted recalculation, windows excluded) + 15% reuse of walls and ceilings; capped at 3 (NC)."
+      "note": "88% retention (needs area-weighted recalculation, windows excluded) + 15% reuse of walls and ceilings; capped at 3 (NC).",
+      "change": "Keep 88% of the structure and facade, and reuse 15% of interior walls and ceilings."
     },
     "evidence": [
       {

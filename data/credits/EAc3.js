@@ -179,7 +179,8 @@ LEED.registerCredit({
     "score": {
       "existing": null,
       "proposed": 4,
-      "note": "Illustrative estimate: 12.4% better than the LEED target gives 4 points. LEED v5 Platinum needs at least 8 (about 24% better). No energy model of IA exists yet."
+      "note": "Illustrative estimate: 12.4% better than the LEED target gives 4 points. LEED v5 Platinum needs at least 8 (about 24% better). No energy model of IA exists yet.",
+      "change": "Cut energy use about 12% below the LEED target with efficient equipment and plug-load control."
     },
     "evidence": [
       {

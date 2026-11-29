@@ -136,7 +136,8 @@ LEED.registerCredit({
     "score": {
       "existing": 0,
       "proposed": 5,
-      "note": "Recommended strategy B: ≈40 kWp PV + new-plant PPA for 100% = 5/5 and meets the LEED v5 Platinum 100% renewable requirement. On-site PV alone = 2/5. Estimates use assumed energy use."
+      "note": "Recommended strategy B: ≈40 kWp PV + new-plant PPA for 100% = 5/5 and meets the LEED v5 Platinum 100% renewable requirement. On-site PV alone = 2/5. Estimates use assumed energy use.",
+      "change": "About 40 kWp of rooftop solar, plus a renewable power contract for the rest."
     },
     "evidence": [
       {

@@ -125,7 +125,8 @@ LEED.registerCredit({
     "score": {
       "existing": 0,
       "proposed": 1,
-      "note": "9 strategies today (fewer than 10). The two proposals bring it to 11, which meets the 10-strategy threshold if the strategies go beyond local code. Not yet confirmed against the exact LEED v5 criteria."
+      "note": "9 strategies today (fewer than 10). The two proposals bring it to 11, which meets the 10-strategy threshold if the strategies go beyond local code. Not yet confirmed against the exact LEED v5 criteria.",
+      "change": "An all-gender restroom on each floor and contrast strips at stairs."
     },
     "evidence": [
       {

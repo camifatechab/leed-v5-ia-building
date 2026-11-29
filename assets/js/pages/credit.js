@@ -6,7 +6,7 @@ LEED.ready(function (credits) {
   var code = LEED.param("c") || (credits[0] && credits[0].code);
   var c = LEED.get(code);
   if (!c) { app.innerHTML = '<div class="banner error">No credit called "' + e(code) + '". <a href="credits.html">Back to the list</a>.</div>'; return; }
-  document.title = c.code + " " + c.name + " · LEED v5 IA Building";
+  document.title = c.code + " " + c.name + " · LEED v5 on the IA Building";
 
   var i = credits.indexOf(c), prev = credits[i - 1], next = credits[i + 1];
   var ia = c.ia || {}, sc = ia.score || {}, L = c.learn || {};
@@ -36,7 +36,7 @@ LEED.ready(function (credits) {
     (c.v4v5 ? "<h4>What changed from LEED v4</h4><p>" + LEED.fact(c.v4v5) + "</p>" : "");
 
   var guide =
-    (L.oneLine ? '<p class="lead">' + e(L.oneLine) + "</p>" : "") +
+    (L.oneLine ? '<p class="lead"><span class="lead-label">Intent, in plain English:</span> ' + e(L.oneLine) + "</p>" : "") +
     (L.why ? section("Why it matters", "<p>" + e(L.why) + "</p>") : "") +
     (howTable ? section("How you earn points", howTable) : "") +
     ((L.terms || []).length ? section("Key terms", '<dl class="terms">' + L.terms.map(function (t) { return "<dt>" + e(t.term) + "</dt><dd>" + e(t.def) + "</dd>"; }).join("") + "</dl>") : "") +
@@ -57,7 +57,7 @@ LEED.ready(function (credits) {
         var isTotal = k === totalRow;
         return "<tr" + (isTotal ? ' class="total"' : k.subtotal ? ' class="subtotal"' : "") + "><td>" + e(k.item) + "</td><td>" + e(k.quantity || "") + "</td><td>" + e(k.unit_rate || "") + '</td><td class="num">' + (k.total ? e(k.total) : '<span class="muted">no reliable estimate</span>') + "</td><td><small>" + e(k.source || "") + "</small>" + LEED.src(k.src) + "</td></tr>";
       }).join("") + "</table></div>"
-    : '<p class="empty">No cost estimate yet.</p>';
+    : '<p class="empty">No reliable cost estimate yet (flagged as missing).</p>';
 
   var figures = (ia.figures || []).map(function (f) {
     return '<figure><a href="' + e(f.img) + '" target="_blank"><img src="' + e(f.img) + '" alt="' + e(f.caption) + '" loading="lazy"></a><figcaption>' + e(f.caption) + LEED.src(f.src) + "</figcaption></figure>";
@@ -70,7 +70,7 @@ LEED.ready(function (credits) {
     '<div class="score-row">' +
     '<div class="score"><small>Today</small><div class="big">' + val(sc.existing) + ' <span class="of">/ ' + max + "</span></div></div>" +
     '<div class="arrow" aria-hidden="true">→</div>' +
-    '<div class="score proposed"><small>With the proposal</small><div class="big">' + val(sc.proposed) + ' <span class="of">/ ' + max + "</span></div></div>" +
+    '<div class="score proposed"><small>With our proposals</small><div class="big">' + val(sc.proposed) + ' <span class="of">/ ' + max + "</span></div></div>" +
     '<p class="score-note">' + e(sc.note || "") + "</p></div>" +
     '<div class="compare"><div class="card"><h3>Today (existing condition)</h3>' + LEED.list(ia.existing) + "</div>" +
     '<div class="card"><h3>What we propose</h3>' + LEED.list(ia.proposals, "No improvement proposed yet.") + "</div></div>" +
@@ -109,9 +109,9 @@ LEED.ready(function (credits) {
     section("Notes", t.notes ? "<p>" + e(t.notes) + "</p>" : '<p class="empty">None.</p>');
 
   /* ---------- Page ---------- */
-  var tabs = [["guide", "What the credit is"], ["ia", "IA Building assessment"]];
+  var tabs = [["guide", "What the credit is"], ["ia", "On the IA Building"]];
   if (CV) tabs.push(["team", "Team notes"]);
-  var pts = '<div class="points-box"><div class="big">' + val(sc.existing) + ' → <span class="prop">' + val(sc.proposed) + '</span></div><small>points today → proposed, of ' + max + "</small>" +
+  var pts = '<div class="points-box"><div class="big">' + max + '</div><small>points available (NC)</small>' +
     (c.points.cs != null && c.points.cs !== c.points.nc ? '<small class="cs">Core &amp; Shell max: ' + c.points.cs + "</small>" : "") + "</div>";
 
   app.innerHTML =
@@ -141,4 +141,6 @@ LEED.ready(function (credits) {
     b.addEventListener("click", function () { show(b.dataset.tab); history.replaceState(null, "", "?c=" + c.code + "#" + b.dataset.tab); });
   });
   show(location.hash ? location.hash.slice(1) : "guide");
+  // Links such as "#ia" on the same page switch the tab too.
+  window.addEventListener("hashchange", function () { show(location.hash ? location.hash.slice(1) : "guide"); });
 });

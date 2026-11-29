@@ -16,7 +16,7 @@ LEED.ready(function (credits) {
   var IA_PROJECT = { name: "IA Building, NTUST (class sample)", use: "Mixed use", scope: "Major renovation", gfa: 7158.31, floors: 11, windowArea: null };
 
   /* Starting points: the IA sample (built from each credit's tool.sample), extra samples, and a blank form. */
-  var STARTS = [{ id: "ia", label: "IA sample", note: "IA Building as it is today, using values from the class studies. The tool gives 6 points while the IA scorecard says 8: the 2 points EQc2 earns today come from options the tool does not model yet." }]
+  var STARTS = [{ id: "ia", label: "IA sample", note: "IA Building as it is today, from the class studies. Change any value and watch the estimate." }]
     .concat((window.LEED_SAMPLES || []).map(function (s) { return { id: s.id, label: s.label.replace(" (partial data)", " (partial)"), note: s.note + (s.source ? " Source: " + s.source + "." : ""), sample: s }; }))
     .concat([{ id: "blank", label: "Another building", note: "Assess another building: an empty form. Fill in The building first, then open any credit." }]);
 
@@ -90,7 +90,7 @@ LEED.ready(function (credits) {
   function hasAny(v) { return Object.keys(v).some(function (k) { return v[k] != null; }); }
 
   function chip(status) {
-    return { ok: '<span class="chip ok">Estimated</span>', prov: '<span class="chip prov">Provisional</span>', none: '<span class="chip none">Needs data</span>' }[status];
+    return { ok: '<span class="chip ok">Estimated</span>', prov: '<span class="chip prov">Rough</span>', none: '<span class="chip none">Needs data</span>' }[status];
   }
 
   function compute(changedCode) {
@@ -138,7 +138,8 @@ LEED.ready(function (credits) {
         ? (c.ia.proposals || []).filter(function (p) { return !/^No construction|^No physical/i.test(p.t); }).slice(0, 2)
             .map(function (p) { return p.t.split(/(?<=\.)\s/)[0]; })
         : [];
-      var still = missing.map(function (m) { return "Missing: " + m; }).concat(r.flags);
+      // A credit with no answers at all gets one line, not a list of every missing answer.
+      var still = (status === "none" && missing.length > 2 ? [missing.length + " answers needed. Open the questions to see which."] : missing.map(function (m) { return "Missing: " + m; })).concat(r.flags);
       function group(title, list, cls) { return list.length ? '<div class="rc-group ' + cls + '"><div class="rc-label">' + title + "</div><ul>" + list.map(function (x) { return "<li>" + e(x) + "</li>"; }).join("") + "</ul></div>" : ""; }
       var pct = cap ? Math.round(100 * (r.points || 0) / cap) : 0;
       if (c.code === changedCode) openRows[c.code] = true;
@@ -173,9 +174,9 @@ LEED.ready(function (credits) {
     var head =
       '<div class="res-head"><div class="res-total" aria-live="polite"><span class="v">' + total + '</span><span class="of">/ ' + max + " points</span></div>" +
       '<div class="res-bar"><span style="width:' + pctTotal + '%"></span></div>' +
-      '<div class="res-counts"><span class="chip ok">Estimated ' + counts.ok + '</span><span class="chip prov">Provisional ' + counts.prov + '</span><span class="chip none">Needs data ' + counts.none + "</span></div>" +
+      '<div class="res-counts"><span class="chip ok">Estimated ' + counts.ok + '</span><span class="chip prov">Rough (inputs missing) ' + counts.prov + '</span><span class="chip none">Needs data ' + counts.none + "</span></div>" +
       (state.lastChange ? '<p class="res-change">' + e(state.lastChange) + "</p>" : "") +
-      (state.start === "ia" && !state.edited ? '<p class="res-note">The IA scorecard says 8 points today. The tool gives ' + total + ' because the 2 points EQc2 earns today come from options it does not model yet.</p>' : "") + "</div>";
+      (state.start === "ia" && !state.edited ? '<p class="res-note"><strong>Why not 8, like the scorecard?</strong> EQc2&rsquo;s 2 points today come from options the tool does not model yet.</p>' : "") + "</div>";
 
     var projMissing = PROJECT_INPUTS.filter(function (f) { return f.required && proj[f.id] == null; }).map(function (f) { return f.label; });
     var keepY = window.scrollY;
@@ -187,7 +188,7 @@ LEED.ready(function (credits) {
       '<p class="res-foot">Class estimate from simplified rules for ' + credits.length + " credits (" + (ctx.projectType === "CS" ? "Core and Shell" : "New Construction") + " caps). Not a LEED certification result.</p>";
 
     document.getElementById("dock").innerHTML =
-      '<div class="dock-total"><b>' + total + "</b> / " + max + ' pts <span class="muted">· ' + counts.ok + " estimated, " + counts.prov + " provisional</span></div>" +
+      '<div class="dock-total"><b>' + total + "</b> / " + max + ' pts <span class="muted">· ' + counts.ok + " estimated, " + counts.prov + " rough</span></div>" +
       '<div class="res-bar"><span style="width:' + pctTotal + '%"></span></div>' +
       (state.lastChange ? '<div class="dock-change">' + e(state.lastChange) + "</div>" : "") +
       '<a href="#results">Jump to the estimate ↓</a>';

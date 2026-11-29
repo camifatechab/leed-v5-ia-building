@@ -196,7 +196,8 @@ LEED.registerCredit({
     "score": {
       "existing": 0,
       "proposed": 2,
-      "note": "All-or-nothing: 2 points only if IPp1 confirms Flooding + High Wind and every criterion is met."
+      "note": "All-or-nothing: 2 points only if IPp1 confirms Flooding + High Wind and every criterion is met.",
+      "change": "After the climate risk check, floodproof the basement plant rooms and anchor services against typhoon winds."
     },
     "evidence": [
       {

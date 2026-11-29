@@ -160,7 +160,8 @@ LEED.registerCredit({
     "score": {
       "existing": 2,
       "proposed": 6,
-      "note": "Scope: one 6F room (RA0601, AI Game Research Center, 293 m²), chosen because EQc2 is about the indoor environment and a whole-building study was too large for the course. Room result: 2 today → 6 proposed. A whole-building score would need the same check on all regularly occupied floors."
+      "note": "Scope: one 6F room (RA0601, AI Game Research Center, 293 m²), chosen because EQc2 is about the indoor environment and a whole-building study was too large for the course. Room result: 2 today → 6 proposed. A whole-building score would need the same check on all regularly occupied floors.",
+      "change": "Operable shades and plants, a radiant slab for comfort, and quieter partitions (6F room studied)."
     },
     "evidence": [
       {

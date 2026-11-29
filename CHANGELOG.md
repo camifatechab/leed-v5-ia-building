@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-11-29 — Fable UI audit applied
+- Home: new headline "How green could the IA Building get?" with the 8 / 33 / 47 scope in the subline; "LEED in 60 seconds" (LEED spelled out) moved right under the hero; clearer score bar (lighter gain green, outlined track, taller), phone hint points to the scorecard.
+- Wording: "today" / "with our proposals" everywhere; credit tab "On the IA Building"; menu "Credit guide"; page titles "LEED v5 on the IA Building"; Taiwan Tech instead of NTUST.
+- Credit pages: points box shows the points available (hidden on the IA tab); "Intent, in plain English" label; "Credit requirement:" instead of "Meets:"; "estimated" badge; #ia links switch tabs.
+- IA scorecard: "What changes" column with one plain line per credit (stored as ia.score.change), the calculation in "How it was estimated"; TR link opens with how it is treated for now; 3D model link.
+- Tool: shorter start note, one "Why not 8?" line, "Rough (inputs missing)" instead of "Provisional", one summary line for credits with no answers.
+- Maintain: status column only in class view, open role hidden, new References section, README / HOW TO OPEN / CHANGELOG mentioned.
+- Type and colour: minimum text 14 px, bigger stat numbers, larger hero headline, 68-character lines, dark focus ring, stronger form borders, EA and MR colours separated, solid button hover.
+
 ## 2026-11-29 — photo gallery, 3D model section
 - Home: the entrance photo is back on the right of the hero. Minh's 3D model now has its own large section under the hero ("Explore the IA Building in 3D") with a "What to look for" panel linking roof PV (EAc4), facade reuse (MRc1), the TR link (SSc4) and the entrance ramp (EQc3). Scroll-to-zoom starts only after clicking the model, so the page scrolls normally.
 - IA Case Study: the single photo is replaced by a photo gallery (arrows, thumbnails, keyboard arrows). It collects every site photo in the credit files automatically, each captioned with its credit.

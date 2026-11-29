@@ -146,7 +146,8 @@ LEED.registerCredit({
     "score": {
       "existing": 0,
       "proposed": 2,
-      "note": "Today 0/2: no charger at an accessible space. Proposed 2/2: 2 of 30 spaces with chargers (5%, at least 2 → 1 pt) + 10 EV-ready spaces (≥ 10% → 1 pt), located in the shared TR garage. The 30-space baseline depends on the campus parking inventory."
+      "note": "Today 0/2: no charger at an accessible space. Proposed 2/2: 2 of 30 spaces with chargers (5%, at least 2 → 1 pt) + 10 EV-ready spaces (≥ 10% → 1 pt), located in the shared TR garage. The 30-space baseline depends on the campus parking inventory.",
+      "change": "EV charging in the shared TR garage: 2 charging bays and 10 EV-ready spaces."
     },
     "evidence": [
       {

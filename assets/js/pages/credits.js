@@ -1,7 +1,7 @@
 /* Credit catalogue, grouped by category. Each card: what the credit is about in one line, and the IA result. */
 LEED.ready(function (credits) {
   var P = LEED.project, e = LEED.esc, CV = LEED.classView;
-  var html = "<h1>The credits</h1>" +
+  var html = "<h1>Credit guide: " + credits.length + " LEED v5 credits</h1>" +
     '<p class="lead">' + credits.length + " LEED v5 credits, each explained in plain language and applied to the IA Building. Pick one to learn how it works.</p>";
   Object.keys(P.categories).forEach(function (k) {
     var list = credits.filter(function (c) { return c.category === k; });

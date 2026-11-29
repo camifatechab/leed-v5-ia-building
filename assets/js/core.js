@@ -15,7 +15,7 @@ window.LEED = (function () {
   /* [page, full label, short label used on phones] */
   var NAV = [
     ["index.html", "Home", "Home"],
-    ["credits.html", "Credits", "Credits"],
+    ["credits.html", "Credit guide", "Credits"],
     ["ia.html", "IA Case Study", "Case study"],
     ["tool.html", "Assessment Tool", "Tool"],
     ["maintain.html", "Maintain & Expand", "Maintain"]
@@ -105,8 +105,8 @@ window.LEED = (function () {
     if (typeof f === "string") return esc(f);
     var h = esc(f.t);
     if (f.where) h += ' <span class="muted">— ' + esc(f.where) + "</span>";
-    if (f.addresses) h += '<br><small class="muted">Meets: ' + esc(f.addresses) + "</small>";
-    if (f.low) h += ' <span class="badge low" title="Estimated, assumed or read off an image">estimate</span>';
+    if (f.addresses) h += '<br><small class="muted">Credit requirement: ' + esc(f.addresses) + "</small>";
+    if (f.low) h += ' <span class="badge low" title="Estimated, assumed or read off an image">estimated</span>';
     return h + src(f.src);
   }
   function list(items, emptyText) {
