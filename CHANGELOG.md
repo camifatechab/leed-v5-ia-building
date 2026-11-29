@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-11-29 — photo gallery, 3D model section
+- Home: the entrance photo is back on the right of the hero. Minh's 3D model now has its own large section under the hero ("Explore the IA Building in 3D") with a "What to look for" panel linking roof PV (EAc4), facade reuse (MRc1), the TR link (SSc4) and the entrance ramp (EQc3). Scroll-to-zoom starts only after clicking the model, so the page scrolls normally.
+- IA Case Study: the single photo is replaced by a photo gallery (arrows, thumbnails, keyboard arrows). It collects every site photo in the credit files automatically, each captioned with its credit.
+- IA Case Study: Howard's boundary plan sits in the boundaries section; Yelly's IA–TR drawing is in a collapsed, credited box.
+
+## 2026-11-29 — 3D model in the home hero
+- Home: the hero photo is replaced by Minh's IA Building model (Rhino, 28 Nov), which turns slowly and can be dragged and zoomed; Pause and Reset view buttons. The photo stays if a browser has no 3D support.
+- Exterior layers only (site, facade, cladding, roof, bridge), exported to a 3.3 MB glTF and embedded in `assets/models/ia-building.glb.js` so it works offline by double-click. Source files in `model-source/` (not in the website zip).
+- IA Case Study: the separate 3D model section and its link to the hosted model are removed; the model is now on the home page.
+- three.js r128, OrbitControls and GLTFLoader copied into `assets/vendor/` (MIT licence).
+
 ## 2026-11-29 — UI round 3 (Fable reviews: tool, hero, all pages)
 - Home: full-width scoreboard as the centrepiece (8 → 33 of 47, one block per credit sorted by category, one cell per point, Today / With proposals switch, readout on hover); photo as a smaller inset.
 - Assessment tool redesigned: Start from switcher (IA / TR / Blank) with Reset and Undo, three steps, stacked fields with units, required markers, status chips (Estimated / Provisional / Needs data), collapsible results with mini bars, a what-changed flash and +/- badge, sticky result bar on phones.

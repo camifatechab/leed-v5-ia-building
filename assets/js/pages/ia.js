@@ -1,5 +1,5 @@
 /* Page 2: IA Building case study. Order: the building, the scorecard (the main answer),
-   boundaries and TR link, 3D model, drawings (collapsed). */
+   boundaries and TR link, drawings (collapsed). The 3D model is in the home page hero. */
 LEED.ready(function (credits) {
   var P = LEED.project, B = P.building, e = LEED.esc;
 
@@ -80,13 +80,30 @@ LEED.ready(function (credits) {
     parts.push(cut > -1 ? last.slice(0, cut) : last);
     return "<p>" + e(intro) + '</p><ol class="facts">' + parts.map(function (x) { return "<li>" + e(x.replace(/[;,.]\s*$/, "")) + "</li>"; }).join("") + "</ol>" + (after ? "<p>" + e(after) + "</p>" : "");
   }
-  var photoFig = { img: "assets/img/EQc3/ia-entrance-ramp.jpg", caption: "The IA Building today: main entrance and ramp", src: "Jenifer, EQc3 site photos" };
-  var M = B.model3d;
+  /* Photo gallery: the building photo first, then every site photo in the credit files
+     (figures whose source starts with "photo"), so photos a future class adds appear here too. */
+  var photos = [{ img: "assets/img/EQc3/ia-entrance-ramp.jpg", caption: "The IA Building today: main entrance and ramp", src: "photo, Jenifer", code: "" }];
+  credits.forEach(function (c) {
+    ((c.ia && c.ia.figures) || []).forEach(function (f) {
+      if (/^photo/i.test(f.src || "") && f.img !== photos[0].img) photos.push({ img: f.img, caption: f.caption, src: f.src, code: c.code, cat: c.category });
+    });
+  });
+  photos.forEach(function (p) { p.ref = LEED.src(p.src); });
+  function galleryHtml() {
+    return '<figure class="gallery" aria-roledescription="carousel" aria-label="Photos of the IA Building">' +
+      '<div class="g-main"><a id="g-link" href="' + e(photos[0].img) + '" target="_blank"><img id="g-img" src="' + e(photos[0].img) + '" alt=""></a>' +
+      (photos.length > 1 ? '<button type="button" class="g-btn g-prev" aria-label="Previous photo">‹</button><button type="button" class="g-btn g-next" aria-label="Next photo">›</button>' : "") +
+      '<span class="g-count" id="g-count"></span></div>' +
+      '<figcaption id="g-cap" aria-live="polite"></figcaption>' +
+      (photos.length > 1 ? '<div class="g-thumbs">' + photos.map(function (p, i) {
+        return '<button type="button" class="g-thumb" data-i="' + i + '" aria-label="Photo ' + (i + 1) + ": " + e(p.caption) + '"><img src="' + e(p.img) + '" alt="" loading="lazy"></button>';
+      }).join("") + "</div>" : "") + "</figure>";
+  }
 
   document.getElementById("app").innerHTML =
     "<h1>IA Building case study</h1>" +
     '<p class="lead">How far could a renovation of NTUST\'s IA Building go on the ' + credits.length + " credits we studied? Points today, points with our proposals, and what it would cost.</p>" +
-    '<nav class="jump" aria-label="On this page"><a href="#scorecard">Scorecard</a><a href="#platinum">Platinum scenario</a><a href="#boundaries">Boundaries</a><a href="#model3d">3D model</a></nav>' +
+    '<nav class="jump" aria-label="On this page"><a href="#scorecard">Scorecard</a><a href="#platinum">Platinum scenario</a><a href="#boundaries">Boundaries</a></nav>' +
 
     '<div class="grid cols-2 top">' +
     '<div class="card"><h3 class="first">The building today</h3><ul class="facts">' +
@@ -95,7 +112,7 @@ LEED.ready(function (credits) {
     "<li>" + B.floorsAbove + " floors above ground, " + B.floorsBelow + " basement levels</li>" +
     "<li>" + e(B.uses) + "</li>" +
     "<li>Assessed with " + e(B.framework) + "</li></ul></div>" +
-    (photoFig ? fig(photoFig) : "") + "</div>" +
+    galleryHtml() + "</div>" +
 
     '<h2 id="scorecard">Partial course scorecard</h2>' +
     '<div class="stats"><div class="stat"><div class="v">' + tot.ex + '</div><div class="l">points today' + unknown(tot.exUnknown) + "</div></div>" +
@@ -117,14 +134,39 @@ LEED.ready(function (credits) {
     ((B.boundaryImages || [])[1] ? '<details class="more"><summary>Which credits use which boundary (Howard)</summary>' + fig(B.boundaryImages[1]) + "</details>" : "") +
     ((B.boundaryImages || [])[2] ? '<details class="more"><summary>IA–TR link drawing (Yelly, SSc4 flood review)</summary>' + fig(B.boundaryImages[2]) + "</details>" : "") +
 
-    '<h2 id="model3d">3D model</h2>' +
-    (M ? '<div class="card"><p>' + e(M.note) + '</p><p><a class="btn" href="' + e(M.url) + '" target="_blank" rel="noopener">Open the interactive 3D model</a> <small class="muted">by ' + e(M.by) + " · opens in a new tab, needs internet</small></p></div>"
-       : '<div class="placeholder">Rotatable 3D model goes here.</div>') +
-
     '<details class="more"><summary>Drawings (' + (B.drawings || []).length + " sheets)</summary>" +
     '<p class="muted"><small>' + e(B.drawingsSource || "") + ". Click a sheet to open it full size.</small></p>" +
     '<div class="grid cols-3">' + (B.drawings || []).map(function (d) {
       return '<figure><a href="' + e(d.img) + '" target="_blank"><img src="' + e(d.img) + '" alt="' + e(d.caption) + '" loading="lazy"></a><figcaption>' + e(d.caption) + "</figcaption></figure>";
     }).join("") + "</div></details>" +
     LEED.refList();
+
+  /* ---------- Gallery behaviour: arrows, thumbnails, keyboard ---------- */
+  var cur = 0, gal = document.querySelector(".gallery");
+  function show(i) {
+    cur = (i + photos.length) % photos.length;
+    var p = photos[cur];
+    var img = document.getElementById("g-img");
+    img.src = p.img; img.alt = p.caption;
+    document.getElementById("g-link").href = p.img;
+    document.getElementById("g-count").textContent = (cur + 1) + " / " + photos.length;
+    document.getElementById("g-cap").innerHTML = (p.code ? '<a class="badge cat" style="--cat:' + LEED.catColor(p.cat) + '" href="credit.html?c=' + e(p.code) + '#ia">' + e(p.code) + "</a> " : "") + e(p.caption) + p.ref;
+    gal.querySelectorAll(".g-thumb").forEach(function (t) {
+      var on = +t.dataset.i === cur;
+      t.classList.toggle("on", on); t.setAttribute("aria-current", on ? "true" : "false");
+      if (on && t.parentNode.scrollWidth > t.parentNode.clientWidth) t.parentNode.scrollLeft = t.offsetLeft - t.parentNode.clientWidth / 2 + t.clientWidth / 2;
+    });
+  }
+  if (gal) {
+    gal.addEventListener("click", function (ev) {
+      if (ev.target.closest(".g-prev")) show(cur - 1);
+      else if (ev.target.closest(".g-next")) show(cur + 1);
+      else { var t = ev.target.closest(".g-thumb"); if (t) show(+t.dataset.i); }
+    });
+    gal.addEventListener("keydown", function (ev) {
+      if (ev.key === "ArrowLeft") { show(cur - 1); ev.preventDefault(); }
+      if (ev.key === "ArrowRight") { show(cur + 1); ev.preventDefault(); }
+    });
+    show(0);
+  }
 });

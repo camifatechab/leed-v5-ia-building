@@ -7,7 +7,7 @@ LEED.ready(function (credits) {
     '<nav class="toc" aria-label="On this page"><ol><li><a href="#open">Open the site</a></li><li><a href="#files">How the files are organised</a></li><li><a href="#edit">Edit a credit</a></li><li><a href="#add">Add a credit or category</a></li><li><a href="#revise">When USGBC releases a revision</a></li><li><a href="#model">The 3D model</a></li><li><a href="#tool">Assessment tool rules</a></li><li><a href="#credits">Credits on the site now</a></li><li><a href="#team">Team</a></li></ol></nav>' +
 
     "<h2 id=\"open\">1. Open the site</h2>" +
-    "<p>Double-click <code>index.html</code>. No installation and no internet connection are needed (only the 3D model viewer needs one, see section 6). It works in Chrome, Edge, Firefox and Safari.</p>" +
+    "<p>Double-click <code>index.html</code>. No installation and no internet connection are needed. It works in Chrome, Edge, Firefox and Safari.</p>" +
 
     "<h2 id=\"files\">2. How the files are organised</h2>" +
     "<pre>website/\n" +
@@ -48,9 +48,8 @@ LEED.ready(function (credits) {
     "<p>Current edition: <strong>" + e(P.edition.name) + "</strong> (checked " + e(P.edition.checked) + ").</p>" +
 
     '<h2 id="model">6. The 3D model</h2>' +
-    "<p>Fall 2026: the interactive 3D model is hosted separately by Minh and linked from the IA Case Study page. Its address is set in <code>data/project.js → building.model3d.url</code>; change it there if the model moves.</p>" +
-    "<p>To host a model inside this site in a future semester: export it as glTF binary (<code>.glb</code>) into <code>assets/models/</code> (this folder does not exist yet), keep the layer names (for example <code>LTc5_PR_EVSE</code>) so they become named parts, and add a viewer to the IA page. " +
-    "Browsers block loading model files from a folder opened by double-click, so a hosted model only shows when the site is served: publish it (for example on GitHub Pages) or run <code>python -m http.server</code> in the <code>website</code> folder and open <code>http://localhost:8000</code>.</p>" +
+    "<p>The home page shows Minh's Rhino model (<code>20261128 IA Building model.3dm</code>), exterior layers only. It is stored as text in <code>assets/models/ia-building.glb.js</code> because browsers block loading a separate <code>.glb</code> file from a folder opened by double-click; the viewer is <code>assets/js/hero3d.js</code> with three.js in <code>assets/vendor/</code>. " +
+    "To update it: export the new model from Rhino as glTF binary (<code>.glb</code>, exterior layers only, under about 5 MB), then save it in the same form: one line <code>window.IA_MODEL_GLB=\"…\";</code> where … is the <code>.glb</code> file encoded as base64 (any base64 tool or a short Python script can do this).</p>" +
 
     "<h2 id=\"tool\">7. Assessment tool rules</h2>" +
     "<p>Each credit file has a <code>tool</code> block: <code>inputs</code> (questions with labels and units), <code>sample</code> (IA values for the sample button) and <code>evaluate(v, ctx)</code>, which returns <code>{ points, notes, flags }</code>. " +

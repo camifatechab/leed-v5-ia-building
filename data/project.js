@@ -65,12 +65,7 @@ window.LEED_PROJECT = {
       1: "Site / LEED project boundary", 2: "Building boundary (all floors)", 3: "Lighting boundary (property line, may extend)",
       4: "Roof area", 5: "Off plan: parking, bicycle, transit stops", 6: "Bridge to TR (assumed route and level)"
     },
-    boundaryByCredit: { LTc3: 1, LTc5: 5, SSc4: 1, SSc6: 3, WEc2: 2, EAc3: 2, EAc4: 4, EAc6: 2, MRc1: 2, EQc2: 2, EQc3: 2 },
-    model3d: {
-      url: "https://lycongminh197.github.io/ia-energy-model",
-      by: "Minh",
-      note: "Interactive 3D model of the IA Building (currently showing EAc4 / EAc6: rooftop PV layouts, battery, demand response). Other credits are being added through the IA Model Credit Brief sheet."
-    }
+    boundaryByCredit: { LTc3: 1, LTc5: 5, SSc4: 1, SSc6: 3, WEc2: 2, EAc3: 2, EAc4: 4, EAc6: 2, MRc1: 2, EQc2: 2, EQc3: 2 }
   },
 
   team: [
