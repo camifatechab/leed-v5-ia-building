@@ -3,7 +3,7 @@
 ## 2026-11-29 — photo gallery, 3D model section
 - Home: the entrance photo is back on the right of the hero. Minh's 3D model now has its own large section under the hero ("Explore the IA Building in 3D") with a "What to look for" panel linking roof PV (EAc4), facade reuse (MRc1), the TR link (SSc4) and the entrance ramp (EQc3). Scroll-to-zoom starts only after clicking the model, so the page scrolls normally.
 - IA Case Study: the single photo is replaced by a photo gallery (arrows, thumbnails, keyboard arrows). It collects every site photo in the credit files automatically, each captioned with its credit.
-- IA Case Study: Howard's boundary plan sits in the boundaries section; Yelly's IA–TR drawing is in a collapsed, credited box.
+- IA Case Study: new Assessment boundaries section: Howard's plan large (stays in view while scrolling), a legend with the same colours as the drawing listing the credits that use each boundary (linked), then How to read it and the TR link (Yelly's drawing collapsed, credited). Colours and notes are in data/project.js (boundaryStyle, boundaryNotes).
 
 ## 2026-11-29 — 3D model in the home hero
 - Home: the hero photo is replaced by Minh's IA Building model (Rhino, 28 Nov), which turns slowly and can be dragged and zoomed; Pause and Reset view buttons. The photo stays if a browser has no 3D support.

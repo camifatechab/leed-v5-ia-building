@@ -65,6 +65,15 @@ window.LEED_PROJECT = {
       1: "Site / LEED project boundary", 2: "Building boundary (all floors)", 3: "Lighting boundary (property line, may extend)",
       4: "Roof area", 5: "Off plan: parking, bicycle, transit stops", 6: "Bridge to TR (assumed route and level)"
     },
+    /* Colours and line styles match Howard's plan (assets/img/IA/ia-boundaries.jpg). */
+    boundaryStyle: {
+      1: { color: "#1b6b45", line: "dashed" }, 2: { color: "#c8641e", line: "area" }, 3: { color: "#c8205a", line: "dashed" },
+      4: { color: "#11798a", line: "dotted" }, 5: { color: "#666666", line: "none" }, 6: { color: "#1f5fc8", line: "solid" }
+    },
+    boundaryNotes: {
+      5: "Not on this plan: parking, bicycle and transit stops are off site.",
+      6: "Assumed route and level; included only if the link is shared with TR."
+    },
     boundaryByCredit: { LTc3: 1, LTc5: 5, SSc4: 1, SSc6: 3, WEc2: 2, EAc3: 2, EAc4: 4, EAc6: 2, MRc1: 2, EQc2: 2, EQc3: 2 }
   },
 

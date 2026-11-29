@@ -174,6 +174,26 @@ section.block { margin-top: 28px; }
 .model-notes li:last-child { border-bottom: 0; }
 .model-notes li > a { text-decoration: none; font-weight: 700; margin-right: 4px; }
 
+/* IA page: boundaries section */
+.bnd-sec .lead-sm { color: var(--ink-2); margin: 0 0 16px; }
+.bnd-grid { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(280px, 1fr); gap: 24px; align-items: start; }
+.bnd-plan { margin: 0; position: sticky; top: 16px; }
+.bnd-plan img { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); background: #fff; }
+.bnd-list { list-style: none; margin: 0; padding: 0; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+.bnd { display: grid; grid-template-columns: 28px 34px minmax(0, 1fr); gap: 10px; align-items: start; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+.bnd:last-child { border-bottom: 0; }
+.bnd-num { width: 26px; height: 26px; border-radius: 50%; background: var(--bc); color: #fff; font-weight: 700; font-size: .875rem; display: flex; align-items: center; justify-content: center; }
+.bnd-line { margin-top: 12px; height: 0; border-top: 3px solid var(--bc); }
+.bnd-line.dashed { border-top-style: dashed; }
+.bnd-line.dotted { border-top-style: dotted; }
+.bnd-line.area { height: 14px; margin-top: 6px; border: 0; border-radius: 3px; background: var(--bc); opacity: .55; }
+.bnd-line.none { border-top-color: transparent; }
+.bnd-name { font-weight: 700; line-height: 1.3; }
+.bnd-note { font-size: .875rem; color: var(--ink-2); margin-top: 2px; }
+.bnd-credits { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; font-size: .875rem; }
+.bnd-credits .badge { text-decoration: none; }
+.bnd-more { margin-top: 24px; }
+
 /* IA page: photo gallery */
 .gallery { margin: 0; }
 .g-main { position: relative; border-radius: 12px; overflow: hidden; background: var(--ink); }
@@ -410,6 +430,8 @@ details.credit-fields[open] > summary::after { transform: rotate(-135deg); margi
   .hero { grid-template-columns: 1fr; gap: 28px; padding: 32px; }
   .hero-img img { height: 320px; }
   .model-grid { grid-template-columns: 1fr; }
+  .bnd-grid { grid-template-columns: 1fr; }
+  .bnd-plan { position: static; }
   .model-fig img, .hero-img.model-fig.is-3d { height: 440px; }
   .tool-layout { grid-template-columns: 1fr; }
   .tool-results { align-self: auto; }

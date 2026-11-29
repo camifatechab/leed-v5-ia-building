@@ -100,6 +100,41 @@ LEED.ready(function (credits) {
       }).join("") + "</div>" : "") + "</figure>";
   }
 
+  /* Boundaries section: Howard's plan, a colour-matched legend with the credits that use each boundary,
+     then how to read it and the TR link. */
+  /* "Intro: (1) a; (2) b. After." → "Intro. After." (the list itself is shown as the legend). */
+  function readNote(t) {
+    t = String(t || "");
+    var i = t.search(/:\s*\(1\)/); if (i < 0) return t;
+    var rest = t.slice(i), cut = rest.lastIndexOf(". ");
+    return t.slice(0, i) + "." + (cut > -1 ? " " + rest.slice(cut + 2) : "");
+  }
+  function boundariesHtml() {
+    var names = B.boundaryNames || {}, style = B.boundaryStyle || {}, notes = B.boundaryNotes || {}, by = B.boundaryByCredit || {};
+    var plan = (B.boundaryImages || [])[0], legendImg = (B.boundaryImages || [])[1], trImg = (B.boundaryImages || [])[2];
+    var rows = Object.keys(names).map(function (n) {
+      var st = style[n] || { color: "#666", line: "none" };
+      var users = credits.filter(function (c) { return String(by[c.code]) === n; });
+      return '<li class="bnd" style="--bc:' + st.color + '"><span class="bnd-num">' + n + '</span><span class="bnd-line ' + st.line + '" aria-hidden="true"></span>' +
+        '<div class="bnd-body"><div class="bnd-name">' + e(names[n]) + "</div>" +
+        (notes[n] ? '<div class="bnd-note">' + e(notes[n]) + "</div>" : "") +
+        '<div class="bnd-credits">' + (users.length ? users.map(function (c) {
+          return '<a class="badge cat" style="--cat:' + LEED.catColor(c.category) + '" href="credit.html?c=' + e(c.code) + '#ia" title="' + e(c.name) + '">' + e(c.code) + "</a>";
+        }).join("") : '<span class="muted">No credit uses it yet</span>') + "</div></div></li>";
+    }).join("");
+    return '<section class="bnd-sec" aria-labelledby="boundaries"><h2 id="boundaries">Assessment boundaries</h2>' +
+      '<p class="lead-sm">Every credit is assessed inside one boundary. Howard marked six on the ground-floor plan; the colours below match the drawing.</p>' +
+      '<div class="bnd-grid">' +
+      (plan ? '<figure class="bnd-plan"><a href="' + e(plan.img) + '" target="_blank"><img src="' + e(plan.img) + '" alt="' + e(plan.caption) + '"></a><figcaption>' + e(plan.caption) + LEED.src(plan.src) + " · click to open full size</figcaption></figure>" : "") +
+      '<ol class="bnd-list" aria-label="Boundaries and the credits that use them">' + rows + "</ol></div>" +
+      '<div class="grid cols-2 top bnd-more">' +
+      '<div class="card"><h3 class="first">How to read it</h3><p>' + e(readNote(B.boundary)) + "</p><p>Each credit page shows its own boundary on the IA Building assessment tab.</p></div>" +
+      '<div class="card"><h3 class="first">Link to the TR Building</h3><p>' + e(B.trLink) + "</p>" +
+      (trImg ? '<details class="more"><summary>IA–TR link drawing (Yelly, SSc4 flood review)</summary>' + fig(trImg) + "</details>" : "") + "</div></div>" +
+      (legendImg ? '<details class="more"><summary>Howard&rsquo;s original legend: which credits use which boundary</summary>' + fig(legendImg) + "</details>" : "") +
+      "</section>";
+  }
+
   document.getElementById("app").innerHTML =
     "<h1>IA Building case study</h1>" +
     '<p class="lead">How far could a renovation of NTUST\'s IA Building go on the ' + credits.length + " credits we studied? Points today, points with our proposals, and what it would cost.</p>" +
@@ -128,11 +163,7 @@ LEED.ready(function (credits) {
     "This is a partial course scorecard: the selected credits are worth " + tot.max + " of " + P.totalPoints + " points, so it cannot show a certification level.</small></p>" +
     platinumHtml() +
 
-    '<h2 id="boundaries">Assessment boundaries</h2>' +
-    '<div class="grid cols-2"><div>' + numbered(B.boundary) + "<h3>Link to the TR Building</h3><p>" + e(B.trLink) + "</p></div>" +
-    ((B.boundaryImages || [])[0] ? fig(B.boundaryImages[0]) : "") + "</div>" +
-    ((B.boundaryImages || [])[1] ? '<details class="more"><summary>Which credits use which boundary (Howard)</summary>' + fig(B.boundaryImages[1]) + "</details>" : "") +
-    ((B.boundaryImages || [])[2] ? '<details class="more"><summary>IA–TR link drawing (Yelly, SSc4 flood review)</summary>' + fig(B.boundaryImages[2]) + "</details>" : "") +
+    boundariesHtml() +
 
     '<details class="more"><summary>Drawings (' + (B.drawings || []).length + " sheets)</summary>" +
     '<p class="muted"><small>' + e(B.drawingsSource || "") + ". Click a sheet to open it full size.</small></p>" +
