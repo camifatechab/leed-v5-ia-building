@@ -16,7 +16,7 @@
 
 ## 2026-11-29 — 3D model in the home hero
 - Home: the hero photo is replaced by Minh's IA Building model (Rhino, 28 Nov), which turns slowly and can be dragged and zoomed; Pause and Reset view buttons. The photo stays if a browser has no 3D support.
-- Exterior layers only (site, facade, cladding, roof, bridge), exported to a 3.3 MB glTF and embedded in `assets/models/ia-building.glb.js` so it works offline by double-click. Source files in `model-source/` (not in the website zip).
+- Exterior layers only (site, facade, cladding, roof, bridge), exported to a 3.3 MB glTF and embedded in `assets/models/ia-building.glb.js` so it works offline by double-click. Source files in `02 Class material (from Drive)/3D model source (Minh)/` next to the website folder (not in the website zip).
 - IA Case Study: the separate 3D model section and its link to the hosted model are removed; the model is now on the home page.
 - three.js r128, OrbitControls and GLTFLoader copied into `assets/vendor/` (MIT licence).
 

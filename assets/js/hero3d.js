@@ -1,5 +1,5 @@
 /* Home hero: rotatable 3D model of the IA Building.
-   Model: Minh's Rhino model (model-source/20261128 IA Building model.3dm), exterior layers only,
+   Model: Minh's Rhino model (02 Class material (from Drive)/3D model source (Minh)/20261128 IA Building model.3dm, outside this folder), exterior layers only,
    exported to glTF and embedded in assets/models/ia-building.glb.js so it works offline (file://).
    Libraries: three.js r128, OrbitControls and GLTFLoader in assets/vendor/.
    LEED.hero3d(figure): the photo stays until the model is ready; if WebGL or loading fails, the photo stays. */
