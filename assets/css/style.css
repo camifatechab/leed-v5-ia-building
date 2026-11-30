@@ -193,7 +193,8 @@ table.scorecard td.note details[open] summary { margin-bottom: 4px; }
 /* IA page: photo gallery */
 .gallery { margin: 0; }
 .g-main { position: relative; border-radius: 12px; overflow: hidden; background: var(--ink); }
-.g-main img { display: block; width: 100%; height: 380px; object-fit: cover; border: 0; border-radius: 0; }
+/* contain, not cover: the whole photo shows, so the feature the caption names is never cropped out */
+.g-main img { display: block; width: 100%; height: 440px; object-fit: contain; background: #1d2a24; border: 0; border-radius: 0; }
 .g-btn { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, .9); color: var(--ink); font-size: 1.6rem; line-height: 1; cursor: pointer; box-shadow: 0 2px 8px rgba(0, 0, 0, .2); }
 .g-btn:hover { background: #fff; }
 .g-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }

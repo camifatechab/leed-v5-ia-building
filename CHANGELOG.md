@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-11-30 — photo gallery shows whole photos, accurate captions
+- IA Case Study gallery: photos are shown whole (letterboxed) instead of cropped, so the alarm, the sign and the ramp paving are no longer cut off.
+- EQc3 photo captions rewritten to describe only what each photo shows (e.g. "Bilingual sign (Chinese and English)" instead of "Multilingual signage"; Braille lift buttons without the audible-announcement claim).
+
 ## 2026-11-30 — EQc2 Revision 2 (Vincent)
 - EQc2 thermal proposal: personal desk fans (30 × ≈ NT$600 = NT$18,000) replace the hydronic slab (NT$2,637,000). Total cost ≈ NT$1,242,120 (was ≈ NT$3,861,120, flagged as overpriced). Points unchanged: 2 today → 6 with proposals.
 - All EQc2 citations now point to Vincent_EQc2 Revision 2.pdf (same page numbers). The "cheaper thermal option" open item and to-verify line are removed.

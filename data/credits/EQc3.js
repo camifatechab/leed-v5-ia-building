@@ -207,42 +207,42 @@ LEED.registerCredit({
     "figures": [
       {
         "img": "assets/img/EQc3/ramp.jpg",
-        "caption": "Accessible ramp at the ground-floor entrance",
+        "caption": "Accessible ramp at the ground-floor entrance (arrow shows the slope)",
         "src": "photo, Jenifer"
       },
       {
         "img": "assets/img/EQc3/elevator.jpg",
-        "caption": "Accessible lift",
+        "caption": "Accessible lift: the right-hand lift, marked with the wheelchair sign",
         "src": "photo, Jenifer"
       },
       {
         "img": "assets/img/EQc3/tactile-buttons.jpg",
-        "caption": "Multi-sensory guidance: tactile lift buttons (with audible floor announcements)",
+        "caption": "Lift buttons with Braille labels and an emergency call button",
         "src": "photo, Jenifer"
       },
       {
         "img": "assets/img/EQc3/alarm.jpg",
-        "caption": "Emergency features: audio-visual alarm",
+        "caption": "Emergency alarm with a flashing light, next to the accessible restroom",
         "src": "photo, Jenifer"
       },
       {
         "img": "assets/img/EQc3/signage.jpg",
-        "caption": "Multilingual signage",
+        "caption": "Bilingual sign (Chinese and English) with pictograms for the accessible lift and stairs",
         "src": "photo, Jenifer"
       },
       {
         "img": "assets/img/EQc3/non-slip-ramp.jpg",
-        "caption": "Non-slip flooring at the ramp",
+        "caption": "Textured stone paving with contrast strips on the entrance ramp (non-slip surface)",
         "src": "photo, Jenifer"
       },
       {
         "img": "assets/img/EQc3/closed-risers.jpg",
-        "caption": "Closed risers in the stairwell",
+        "caption": "Stairwell with closed risers and grooved treads",
         "src": "photo, Jenifer"
       },
       {
         "img": "assets/img/EQc3/terrace-11F.jpg",
-        "caption": "Biophilic outdoor terrace, 11F",
+        "caption": "11F terrace with planting (biophilic outdoor space)",
         "src": "photo, Jenifer"
       }
     ]

@@ -83,7 +83,7 @@ LEED.ready(function (credits) {
   }
   /* Photo gallery: the building photo first, then every site photo in the credit files
      (figures whose source starts with "photo"), so photos a future class adds appear here too. */
-  var photos = [{ img: "assets/img/EQc3/ia-entrance-ramp.jpg", caption: "The IA Building today: main entrance and ramp", src: "photo, Jenifer", code: "" }];
+  var photos = [{ img: "assets/img/EQc3/ia-entrance-ramp.jpg", caption: "The IA Building today, with the entrance ramp and railings at street level", src: "photo, Jenifer", code: "" }];
   credits.forEach(function (c) {
     ((c.ia && c.ia.figures) || []).forEach(function (f) {
       if (/^photo/i.test(f.src || "") && f.img !== photos[0].img) photos.push({ img: f.img, caption: f.caption, src: f.src, code: c.code, cat: c.category });
