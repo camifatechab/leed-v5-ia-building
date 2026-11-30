@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-11-30 — EQc2 Revision 2 (Vincent)
+- EQc2 thermal proposal: personal desk fans (30 × ≈ NT$600 = NT$18,000) replace the hydronic slab (NT$2,637,000). Total cost ≈ NT$1,242,120 (was ≈ NT$3,861,120, flagged as overpriced). Points unchanged: 2 today → 6 with proposals.
+- All EQc2 citations now point to Vincent_EQc2 Revision 2.pdf (same page numbers). The "cheaper thermal option" open item and to-verify line are removed.
+- New 3D file from Vincent (20261130 - IGS & NTUST AI Game Research Center.skp) saved in the class material folder; the home-page model is unchanged until Minh exports a new version.
+
 ## 2026-11-29 — Fable UI audit applied
 - Home: new headline "How green could the IA Building get?" with the 8 / 33 / 47 scope in the subline; "LEED in 60 seconds" (LEED spelled out) moved right under the hero; clearer score bar (lighter gain green, outlined track, taller), phone hint points to the scorecard.
 - Wording: "today" / "with our proposals" everywhere; credit tab "On the IA Building"; menu "Credit guide"; page titles "LEED v5 on the IA Building"; Taiwan Tech instead of NTUST.

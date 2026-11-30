@@ -68,6 +68,7 @@ window.LEED = (function () {
     [/LEED v5 Energy Efficiency EAp2 and EAc3\.pdf/, "EAc3 class presentation (Howard)"],
     [/Minh EAc4\+6/, "EAc4 and EAc6 class presentation (Minh)"],
     [/Su Myat_MRc1\.pdf/, "MRc1 class presentation (Mary)"],
+    [/Vincent_EQc2 Revision 2\.pdf/, "EQc2 presentation, revision 2 (Vincent)"],
     [/Vincent_EQc2 Revision 1\.pdf/, "EQc2 presentation, revision 1 (Vincent)"],
     [/Vincent_EQc2\.pdf/, "EQc2 class presentation (Vincent)"],
     [/Vincent, Notes for Minh\.txt/, "EQc2 model notes (Vincent)"],

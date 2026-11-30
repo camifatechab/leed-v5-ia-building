@@ -96,64 +96,64 @@ LEED.registerCredit({
     "existing": [
       {
         "t": "Scope: Room RA0601, IGS & NTUST AI Game Research Center, 6F, 293 m².",
-        "src": "Vincent_EQc2 Revision 1.pdf p33"
+        "src": "Vincent_EQc2 Revision 2.pdf p33"
       },
       {
         "t": "Biophilic 0 pt: semi-permanent window closures block views and daylight; no plants or natural elements.",
-        "src": "Vincent_EQc2 Revision 1.pdf p37",
+        "src": "Vincent_EQc2 Revision 2.pdf p37",
         "low": true
       },
       {
         "t": "Adaptable 1 pt: some desks are ergonomically adjustable (no dedicated quiet space).",
-        "src": "Vincent_EQc2 Revision 1.pdf p37"
+        "src": "Vincent_EQc2 Revision 2.pdf p37"
       },
       {
         "t": "Thermal 0 pt: no personal fans; probably no hydronic floor.",
-        "src": "Vincent_EQc2 Revision 1.pdf p37",
+        "src": "Vincent_EQc2 Revision 2.pdf p37",
         "low": true
       },
       {
         "t": "Sound 0 pt: exposed HVAC about 48 dBA, drywall about STC 38, steel door about STC 30 (assumed).",
-        "src": "Vincent_EQc2 Revision 1.pdf p37",
+        "src": "Vincent_EQc2 Revision 2.pdf p37",
         "low": true
       },
       {
         "t": "Lighting 1 pt: translucent roller shades diffuse glare; LED 4000K, CRI ≥ 80, 350–500 lux (assumed).",
-        "src": "Vincent_EQc2 Revision 1.pdf p38",
+        "src": "Vincent_EQc2 Revision 2.pdf p38",
         "low": true
       }
     ],
     "locations": [
       {
         "t": "Room RA0601 and meeting rooms",
-        "src": "Vincent_EQc2 Revision 1.pdf p33",
+        "src": "Vincent_EQc2 Revision 2.pdf p33",
         "where": "6F, north bay"
       },
       {
         "t": "View A toward the Shimizu-designed building, view B toward NTU Hospital",
-        "src": "Vincent_EQc2 Revision 1.pdf p34",
+        "src": "Vincent_EQc2 Revision 2.pdf p34",
         "where": "6F windows"
       }
     ],
     "proposals": [
       {
         "t": "Remove window closures, use manually operable roller shades; add indoor plants.",
-        "src": "Vincent_EQc2 Revision 1.pdf p39",
+        "src": "Vincent_EQc2 Revision 2.pdf p39",
         "addresses": "Option 1 Biophilic, 1 pt"
       },
       {
-        "t": "Hydronic slab for thermal comfort.",
-        "src": "Vincent_EQc2 Revision 1.pdf p39",
+        "t": "Personal desk fans for thermal comfort (one per user, 30 users).",
+        "src": "Vincent_EQc2 Revision 2.pdf p39",
         "addresses": "Option 3 Thermal, 1 pt"
       },
       {
         "t": "Replace indoor drywall with STC 48 partitions.",
-        "src": "Vincent_EQc2 Revision 1.pdf p39",
+        "src": "Vincent_EQc2 Revision 2.pdf p39",
         "addresses": "Option 4 Sound, 1 pt"
       },
       {
         "t": "Solar control film to 45% VLT so shades can stay open.",
-        "src": "Vincent_EQc2 Revision 1.pdf p40",
+        "src": "Vincent_EQc2 Revision 2.pdf p40",
         "addresses": "Option 5 Lighting, 2 pts"
       }
     ],
@@ -161,16 +161,16 @@ LEED.registerCredit({
       "existing": 2,
       "proposed": 6,
       "note": "Scope: one 6F room (RA0601, AI Game Research Center, 293 m²), chosen because EQc2 is about the indoor environment and a whole-building study was too large for the course. Room result: 2 today → 6 proposed. A whole-building score would need the same check on all regularly occupied floors.",
-      "change": "Operable shades and plants, a radiant slab for comfort, and quieter partitions (6F room studied)."
+      "change": "Operable shades and plants, personal desk fans for comfort, and quieter partitions (6F room studied)."
     },
     "evidence": [
       {
         "t": "6F plan, site photos and view analysis.",
-        "src": "Vincent_EQc2 Revision 1.pdf p33-36"
+        "src": "Vincent_EQc2 Revision 2.pdf p33-36"
       },
       {
         "t": "Option-by-option comparison table.",
-        "src": "Vincent_EQc2 Revision 1.pdf p41"
+        "src": "Vincent_EQc2 Revision 2.pdf p41"
       }
     ],
     "costs": [
@@ -182,10 +182,10 @@ LEED.registerCredit({
         "source": "Vincent, assumed"
       },
       {
-        "item": "Hydronic slab",
-        "quantity": "293 m²",
-        "unit_rate": "≈ NT$9,000 / m²",
-        "total": "NT$2,637,000",
+        "item": "Personal desk fans",
+        "quantity": "30 users",
+        "unit_rate": "≈ NT$600 / unit",
+        "total": "NT$18,000",
         "source": "Vincent, assumed"
       },
       {
@@ -206,14 +206,14 @@ LEED.registerCredit({
         "item": "Total",
         "quantity": "",
         "unit_rate": "",
-        "total": "≈ NT$3,861,120",
-        "source": "Flagged by Vincent as probably overpriced; to be corrected"
+        "total": "≈ NT$1,242,120",
+        "source": "Vincent, Revision 2 p41 (assumed unit costs; desk fans replace the NT$2.64 M hydronic slab of Revision 1)"
       }
     ],
     "assumptions": [
       {
         "t": "Most existing conditions are assumed, not measured (HVAC noise, STC values, lighting specs).",
-        "src": "Vincent_EQc2 Revision 1.pdf p37-38",
+        "src": "Vincent_EQc2 Revision 2.pdf p37-38",
         "low": true
       },
       {
@@ -224,18 +224,14 @@ LEED.registerCredit({
     "toVerify": [
       {
         "t": "Daylight simulation (sDA/ASE) and quality-view area.",
-        "src": "Vincent_EQc2 Revision 1.pdf"
+        "src": "Vincent_EQc2 Revision 2.pdf"
       },
       {
         "t": "Acoustic measurements (HVAC dBA, partition STC).",
-        "src": "Vincent_EQc2 Revision 1.pdf"
+        "src": "Vincent_EQc2 Revision 2.pdf"
       },
       {
         "t": "Whether one room can represent the building's regularly occupied area.",
-        "src": "TODO"
-      },
-      {
-        "t": "A cheaper thermal option than a hydronic slab (for example personal fans).",
         "src": "TODO"
       }
     ],
@@ -269,10 +265,6 @@ LEED.registerCredit({
     {
       "kind": "check",
       "t": "Scope is one 6F room by design; the site labels it clearly. A whole-building score would need the other occupied floors."
-    },
-    {
-      "kind": "check",
-      "t": "Cost likely overpriced: a NT$2.6 M hydronic slab for 1 thermal point; consider a cheaper option such as personal fans."
     },
     {
       "kind": "missing",
@@ -328,7 +320,7 @@ LEED.registerCredit({
         "def": "Sound transmission class: how well a wall blocks sound."
       }
     ],
-    "story": "This study looks at one 6th-floor room, the AI Game Research Center (293 m²), as a sample of IA's indoor spaces. Today it earns about 2 points; opening the blocked windows, adding plants, better partitions and solar film would raise it to 6. The result applies to that room; the whole building would need the same check on every occupied floor, and the NT$3.9 million estimate is likely high.",
+    "story": "This study looks at one 6th-floor room, the AI Game Research Center (293 m²), as a sample of IA's indoor spaces. Today it earns about 2 points; opening the blocked windows, adding plants and desk fans, better partitions and solar film would raise it to 6. The result applies to that room; the whole building would need the same check on every occupied floor, and the proposals cost about NT$1.24 million.",
     "status": "draft by coordinators, owner to approve"
   },
   "tool": {
