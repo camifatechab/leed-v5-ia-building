@@ -493,3 +493,76 @@ details.credit-fields[open] > summary::after { transform: rotate(-135deg); margi
   .field .ctl { max-width: none; }
   .field input, .field select { min-height: 44px; }
 }
+
+/* Credit intro (official text, 2 Dec review): intent box and impact areas */
+.intent-box { background: var(--accent-soft); border: 1px solid var(--accent-line); border-radius: var(--radius); padding: 18px 22px; margin: .4em 0 1.2em; }
+.intent-box p { margin: 0; }
+.intent-label { font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.intent-text { font-size: 1.08rem; color: var(--ink); margin: .3em 0 .6em !important; }
+.intent-range { font-size: .9rem; font-weight: 600; color: var(--ink-2); }
+.intent-plat { font-size: .88rem; color: var(--ink-2); margin-top: .3em !important; }
+ul.impacts { list-style: none; padding: 0; margin: .4em 0 .8em; }
+ul.impacts li { padding: 8px 0; border-bottom: 1px solid var(--line); }
+ul.impacts li:last-child { border-bottom: 0; }
+.impact-tag { display: inline-block; font-size: .78rem; font-weight: 600; background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-line); border-radius: 999px; padding: 1px 10px; margin-right: 6px; }
+figcaption .fig-label { display: block; color: var(--ink); font-size: .95rem; margin-bottom: 2px; }
+.today-img { margin: 0 0 12px; }
+.today-img img { aspect-ratio: auto; }
+/* IA case study: known facts vs missing data */
+ul.gaps { list-style: none; padding: 0; margin: .5em 0; }
+ul.gaps li { padding: 7px 0; border-bottom: 1px solid var(--line); line-height: 1.4; }
+ul.gaps li:last-child { border-bottom: 0; }
+.gap-tag { display: inline-block; font-size: .72rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; background: #fbeaea; color: #9b2c2c; border-radius: 4px; padding: 1px 6px; }
+
+/* ---------- Documentation box (Stage 2, 3 Dec 2026) ---------- */
+.docbox { border: 1px solid var(--accent-line); border-radius: 12px; padding: 18px 20px; background: #fbfdfc; }
+.docbox .sec { margin-top: 0; }
+.doc-route { margin: 0 0 10px; }
+.doc-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 14px; }
+.doc-chip { border-radius: 999px; padding: 3px 12px; font-size: .9rem; border: 1px solid var(--line); }
+.doc-chip.available { background: #e3f1e8; border-color: #b9d9c4; color: #1f5a3d; }
+.doc-chip.partial { background: #fdf3df; border-color: #ecd39e; color: #7a5410; }
+.doc-chip.missing { background: #fbe6e3; border-color: #efbdb5; color: #8a2b1f; }
+.doc-group { border-left: 4px solid var(--line); padding: 2px 0 2px 14px; margin: 12px 0; }
+.doc-group.available { border-color: #5fa57d; }
+.doc-group.partial { border-color: #d9a640; }
+.doc-group.missing { border-color: #cf6a5a; }
+.doc-group h4 { margin: 0 0 6px; }
+.doc-group ul { list-style: none; margin: 0; padding: 0; }
+.doc-group li { padding: 7px 0; border-top: 1px dashed var(--line); }
+.doc-group li:first-child { border-top: 0; }
+.doc-name { font-weight: 600; }
+.doc-meta { font-size: .92rem; color: #4a5a52; margin-top: 2px; }
+.doc-opt { display: inline-block; font-size: .78rem; background: var(--accent-soft); color: var(--accent); border-radius: 4px; padding: 0 6px; margin-right: 4px; }
+.doc-need { font-size: .75rem; font-weight: 500; border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; color: #5b6b63; }
+.doc-na, .doc-foot { font-size: .9rem; }
+
+/* ---------- Shared project facts ---------- */
+.facts-table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+.facts-table th, .facts-table td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.fact-status { white-space: nowrap; font-size: .8rem; border-radius: 999px; padding: 2px 9px; background: #eef1ef; }
+.fact-status.project-data, .fact-status.from-drawings { background: #e3f1e8; color: #1f5a3d; }
+.fact-status.assumed { background: #fdf3df; color: #7a5410; }
+.fact-status.estimate { background: #eef0f8; color: #3a4a7a; }
+
+/* ---------- Site search ---------- */
+.search-btn { display: inline-flex; align-items: center; gap: 6px; margin-left: 6px; padding: 5px 12px; border: 1px solid rgba(255,255,255,.35); border-radius: 999px; background: transparent; color: #dbe6e0; font: inherit; font-size: .92rem; cursor: pointer; }
+.search-btn:hover, .search-btn:focus-visible { background: rgba(255,255,255,.12); color: #fff; border-color: #fff; }
+.search-overlay { position: fixed; inset: 0; background: rgba(29, 42, 36, .45); z-index: 1000; display: flex; justify-content: center; align-items: flex-start; padding: 8vh 16px 16px; }
+.search-overlay[hidden] { display: none; }
+body.search-open { overflow: hidden; }
+.search-panel { background: #fff; width: min(760px, 100%); max-height: 80vh; display: flex; flex-direction: column; border-radius: 14px; box-shadow: 0 18px 50px rgba(0,0,0,.25); padding: 16px; }
+.search-top { display: flex; gap: 8px; }
+.search-top input { flex: 1; font: inherit; font-size: 1.05rem; padding: 10px 12px; border: 2px solid var(--accent-line); border-radius: 10px; }
+.search-top input:focus { outline: none; border-color: var(--accent); }
+.search-results { overflow-y: auto; margin-top: 12px; }
+.search-group { padding: 8px 0; border-top: 1px solid var(--line); }
+.search-head { font-weight: 600; text-decoration: none; color: var(--ink); }
+.search-group ul { list-style: none; margin: 4px 0 0; padding: 0; }
+.search-group li a { display: block; padding: 5px 8px; border-radius: 6px; text-decoration: none; color: #34443c; font-size: .92rem; }
+.search-group li a:hover, .search-group li a:focus { background: var(--accent-soft); }
+.search-where { font-size: .75rem; font-weight: 600; color: var(--accent); text-transform: uppercase; letter-spacing: .03em; margin-right: 4px; }
+.search-results mark { background: #fbe7a6; padding: 0 1px; border-radius: 2px; }
+.search-help { font-size: .85rem; margin: 10px 0 0; }
+.site-header .wrap { position: relative; }
+@media (max-width: 700px) { .search-btn .nav-full { display: none; } .search-btn { position: absolute; top: 10px; right: 16px; margin: 0; padding: 6px 9px; } }

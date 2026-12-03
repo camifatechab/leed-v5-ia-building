@@ -11,6 +11,93 @@ LEED.registerCredit({
     "nc": 7,
     "cs": 7
   },
+  "documentation": {
+    "route": "Options 1–5, assessed for one 6F room (RA0601)",
+    "page": 479,
+    "rows": [
+      {
+        "option": "Option 1 · Integrated biophilic",
+        "doc": "Narrative of the five biophilic design principles",
+        "status": "Missing",
+        "have": "Proposal (operable shades, plants) described in the class study; no narrative in the USGBC template.",
+        "need": "Required"
+      },
+      {
+        "option": "Option 1 · Integrated biophilic",
+        "doc": "Evidence of indoor biophilic features",
+        "status": "Partial",
+        "have": "6F site photos and view analysis.",
+        "need": "Required"
+      },
+      {
+        "option": "Option 1 · Quality views",
+        "doc": "View percentage, calculator or simulation, and drawings",
+        "status": "Missing",
+        "have": "Quality-view area not calculated.",
+        "need": "Required"
+      },
+      {
+        "option": "Option 2 · Adaptable",
+        "doc": "Narrative of variability and optionality strategies, and a quiet space",
+        "status": "Partial",
+        "have": "Some adjustable desks; no dedicated quiet space.",
+        "need": "Required"
+      },
+      {
+        "option": "Option 3 · Thermal",
+        "doc": "Design documentation per ASHRAE 55-2023",
+        "status": "Missing",
+        "have": "Personal desk fans proposed; no comfort design documents.",
+        "need": "Required"
+      },
+      {
+        "option": "Option 4 · Sound",
+        "doc": "USGBC calculator and acoustic strategies or measurements",
+        "status": "Missing",
+        "have": "HVAC 48 dBA and partition STC values are assumed, not measured.",
+        "need": "Required"
+      },
+      {
+        "option": "Option 5 · Solar glare",
+        "doc": "Contract documents for glare-control devices and plans of occupied spaces",
+        "status": "Partial",
+        "have": "Translucent roller shades seen on site; 6F plan available.",
+        "need": "Required"
+      },
+      {
+        "option": "Option 5 · Electric lighting",
+        "doc": "Lighting specs (luminance, UGR, colour rendering)",
+        "status": "Missing",
+        "have": "LED 4000 K, CRI ≥ 80 assumed, not from specifications.",
+        "need": "Required"
+      },
+      {
+        "option": "Option 5 · Daylight",
+        "doc": "Daylight simulation report (sDA, ASE)",
+        "status": "Missing",
+        "have": "No daylight simulation yet.",
+        "need": "Required"
+      }
+    ],
+    "src": "LEED v5 BD+C Reference Guide, July 2026, Documentation section; status read from the class files (3 Dec 2026)",
+    "notCounted": "A whole-building result would need the same documents for all regularly occupied floors."
+  },
+  "official": {
+    "range": "New Construction (1–7 points)",
+    "intent": "To move beyond neutral or sufficient spaces toward human-centered design that supports customization, enjoyment, and emotional connections between people and the building, thus increasing the likelihood of consistent satisfaction and ongoing stewardship.",
+    "impactLead": "EQc2 directly supports two LEED v5 impact areas:",
+    "impacts": [
+      {
+        "area": "Quality of Life",
+        "t": "Enhances occupant health, comfort, and well-being through improved indoor environmental quality and a positive indoor experience."
+      },
+      {
+        "area": "Ecological Conservation and Restoration",
+        "t": "Encourages healthier relationships between occupants and the natural environment through strategies such as access to nature, daylight, and biophilic design."
+      }
+    ],
+    "src": "Credit Explanation for \"What the credit is\" (class doc, 2 Dec 2026), from the LEED v5 BD+C Reference Guide, July 2026"
+  },
   "source": {
     "edition": "LEED v5 BD+C Rating System, July 2026 Edition",
     "url": "https://www.usgbc.org/sites/default/files/2026-07/LEED%20v5%20BD+C%20Rating%20System_July%202026.pdf",

@@ -24,26 +24,32 @@ LEED.ready(function (credits) {
       "</table></div>" + (L.cap ? '<p class="muted"><small>' + e(L.cap) + "</small></p>" : "")
     : "";
 
+  /* Extra detail, collapsed: the requirement notes and the official options table. (The class-presentation
+     summaries and "Key terms" were removed after the 2 Dec review; the data stays in the credit files.) */
   var detail =
-    (c.intent ? "<h4>Intent (as presented)</h4><p>" + LEED.fact(c.intent) + "</p>" : "") +
     ((c.requirements || []).length ? "<h4>Requirement notes</h4>" + LEED.list(c.requirements) : "") +
     ((c.officialOptions || []).length ? "<h4>Official options (" + e(LEED.project.edition.name) + ")</h4>" +
       '<div class="table-scroll"><table><tr><th>Option</th><th class="num">Points</th></tr>' +
       c.officialOptions.map(function (o) { return "<tr><td>" + e(o.name) + '</td><td class="num">' + e(o.points || "") + "</td></tr>"; }).join("") + "</table></div>" : "") +
-    ((c.options || []).length ? "<h4>How the options work (class presentation)</h4>" + LEED.list(c.options.map(function (o) {
-      return { t: o.name + (o.points ? " (" + o.points + " pts)" : "") + (o.t ? ": " + o.t : ""), src: o.src };
-    })) : "") +
     (c.v4v5 ? "<h4>What changed from LEED v4</h4><p>" + LEED.fact(c.v4v5) + "</p>" : "");
 
+  /* Official intro: intent and impact areas as written in the Reference Guide, then the short explanation. */
+  var O = c.official;
+  var intro = O
+    ? '<div class="intent-box"><p class="intent-label">Intent</p><p class="intent-text">' + e(O.intent) + LEED.src(O.src) + "</p>" +
+      '<p class="intent-range">' + e(O.range) + "</p>" + (O.platinum ? '<p class="intent-plat">' + e(O.platinum) + "</p>" : "") + "</div>" +
+      section("Why it matters", "<p>" + e(O.impactLead) + '</p><ul class="impacts">' + O.impacts.map(function (m) {
+        return '<li><span class="impact-tag">' + e(m.area) + "</span> " + e(m.t) + "</li>"; }).join("") + "</ul>" +
+        (L.why ? '<p class="muted">' + e(L.why) + "</p>" : ""))
+    : (L.oneLine ? '<p class="lead">' + e(L.oneLine) + "</p>" : "") + (L.why ? section("Why it matters", "<p>" + e(L.why) + "</p>") : "");
+
   var guide =
-    (L.oneLine ? '<p class="lead"><span class="lead-label">Intent, in plain English:</span> ' + e(L.oneLine) + "</p>" : "") +
-    (L.why ? section("Why it matters", "<p>" + e(L.why) + "</p>") : "") +
+    intro +
     (howTable ? section("How you earn points", howTable) : "") +
-    ((L.terms || []).length ? section("Key terms", '<dl class="terms">' + L.terms.map(function (t) { return "<dt>" + e(t.term) + "</dt><dd>" + e(t.def) + "</dd>"; }).join("") + "</dl>") : "") +
     section("Source", '<p><a href="' + e(c.source.url) + '" target="_blank" rel="noopener">' + e(c.source.edition) + "</a>" +
       (c.source.section ? " — " + e(c.source.section) : "") + "</p>" +
       ((c.source.references || []).length ? '<ul class="facts">' + c.source.references.map(function (r) { return "<li>" + e(r) + "</li>"; }).join("") + "</ul>" : "")) +
-    (detail ? '<details class="more"><summary>More detail from the class presentation</summary>' + detail + "</details>" : "") +
+    (detail ? '<details class="more"><summary>More detail: requirement notes and official options</summary>' + detail + "</details>" : "") +
     (CV && L.status ? '<p class="class-note">Plain-language text: ' + e(L.status) + ".</p>" : "");
 
   /* ---------- IA Building assessment tab ---------- */
@@ -60,8 +66,12 @@ LEED.ready(function (credits) {
     : '<p class="empty">No reliable cost estimate yet (flagged as missing).</p>';
 
   var figures = (ia.figures || []).map(function (f) {
-    return '<figure><a href="' + e(f.img) + '" target="_blank"><img src="' + e(f.img) + '" alt="' + e(f.caption) + '" loading="lazy"></a><figcaption>' + e(f.caption) + LEED.src(f.src) + "</figcaption></figure>";
+    return '<figure><a href="' + e(f.img) + '" target="_blank"><img src="' + e(f.img) + '" alt="' + e(f.caption) + '" loading="lazy"></a><figcaption>' +
+      (f.label ? '<strong class="fig-label">' + e(f.label) + "</strong>" : "") + e(f.caption) + LEED.src(f.src) + "</figcaption></figure>";
   }).join("");
+  /* When photos are shown, places already pictured (source "photo…") are named under their photo instead of in the list. */
+  var locs = (ia.locations || []).filter(function (l) { return !(figures && /^photo/i.test(l.src || "")); });
+  var todayImg = ia.existingImg ? '<figure class="today-img"><a href="' + e(ia.existingImg.img) + '" target="_blank"><img src="' + e(ia.existingImg.img) + '" alt="' + e(ia.existingImg.caption) + '" loading="lazy"></a><figcaption>' + e(ia.existingImg.caption) + LEED.src(ia.existingImg.src) + "</figcaption></figure>" : "";
 
   var unsure = (ia.assumptions || []).concat(ia.toVerify || []);
 
@@ -72,14 +82,40 @@ LEED.ready(function (credits) {
     '<div class="arrow" aria-hidden="true">→</div>' +
     '<div class="score proposed"><small>With our proposals</small><div class="big">' + val(sc.proposed) + ' <span class="of">/ ' + max + "</span></div></div>" +
     '<p class="score-note">' + e(sc.note || "") + "</p></div>" +
-    '<div class="compare"><div class="card"><h3>Today (existing condition)</h3>' + LEED.list(ia.existing) + "</div>" +
+    '<div class="compare"><div class="card"><h3>Today (existing condition)</h3>' + todayImg + LEED.list(ia.existing) + "</div>" +
     '<div class="card"><h3>What we propose</h3>' + LEED.list(ia.proposals, "No improvement proposed yet.") + "</div></div>" +
+    docHtml() +
     section("Cost estimate (NTD)", costs) +
-    section("Where it is on the building", LEED.list(ia.locations) +
-      (figures ? '<div class="grid cols-2">' + figures + "</div>" : "") + boundaryHtml()) +
+    section("Where it is on the building", (figures ? '<div class="grid cols-2">' + figures + "</div>" : "") +
+      (locs.length ? (figures ? "<h4>Also on the building</h4>" : "") + LEED.list(locs) : "") + boundaryHtml()) +
     section("Evidence", LEED.list(ia.evidence)) +
     section("Assumptions and open questions", LEED.list(unsure, "Nothing listed.")) +
     (ia.boundary ? section("Boundary and TR link", "<p>" + LEED.fact(ia.boundary) + "</p>") : "");
+
+  /* Required / Available / Missing documentation (data: c.documentation, from the Reference Guide's Documentation table) */
+  function docHtml() {
+    var D = c.documentation;
+    if (!D || !D.rows || !D.rows.length) return "";
+    var groups = [["Available", "Available", "In hand"], ["Partial", "Partly available", "Some of it is in hand; the rest is missing or assumed"], ["Missing", "Missing", "Not in the class files yet"]];
+    var count = function (s) { return D.rows.filter(function (r) { return r.status === s; }).length; };
+    var chips = groups.map(function (g) { return '<span class="doc-chip ' + g[0].toLowerCase() + '"><b>' + count(g[0]) + "</b> " + e(g[1].toLowerCase()) + "</span>"; }).join("");
+    var body = groups.map(function (g) {
+      var rows = D.rows.filter(function (r) { return r.status === g[0]; });
+      if (!rows.length) return "";
+      return '<div class="doc-group ' + g[0].toLowerCase() + '"><h4>' + e(g[1]) + ' <span class="muted">· ' + e(g[2]) + "</span></h4><ul>" +
+        rows.map(function (r) {
+          return '<li><div class="doc-name">' + e(r.doc) + (r.need && r.need !== "Required" ? ' <span class="doc-need">' + e(r.need) + "</span>" : "") +
+            '</div><div class="doc-meta"><span class="doc-opt">' + e(r.option) + "</span> " + e(r.have || "") + "</div></li>";
+        }).join("") + "</ul></div>";
+    }).join("");
+    var lib = "https://www.usgbc.org/credits?Version=%22v5%22&Rating+System=%22New+Construction%22";
+    return '<section class="block docbox" id="documentation"><h2 class="sec">Documentation: required, available, missing</h2>' +
+      '<p class="doc-route"><strong>Required for our route:</strong> ' + e(D.route) + ". " + D.rows.length + " documents from the Documentation table of the LEED v5 BD+C Reference Guide (July 2026), p. " + e(D.page) + ".</p>" +
+      '<div class="doc-chips">' + chips + "</div>" + body +
+      (D.notCounted ? '<p class="muted doc-na"><strong>Not counted here:</strong> ' + e(D.notCounted) + "</p>" : "") +
+      '<p class="muted doc-foot">Available means we have it; it does not mean USGBC would accept it. ' +
+      '<a href="' + lib + '" target="_blank" rel="noopener">USGBC credit library (v5)</a>' + LEED.src(D.src) + "</p></section>";
+  }
 
   function boundaryHtml() {
     var B = LEED.project.building, n = (B.boundaryByCredit || {})[c.code], img = (B.boundaryImages || [])[0];

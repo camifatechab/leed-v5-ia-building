@@ -11,6 +11,76 @@ LEED.registerCredit({
     "nc": 6,
     "cs": 6
   },
+  "documentation": {
+    "route": "Options 1, 2 (Path 1) and 3",
+    "page": 78,
+    "rows": [
+      {
+        "option": "Option 1 · Density",
+        "doc": "Vicinity map: buildable land, project site and footprints of existing buildings",
+        "status": "Partial",
+        "have": "Footprints from Taipei building permit records. Boundary BND01-B is an academic boundary, not the official property line.",
+        "need": "Required"
+      },
+      {
+        "option": "Option 1 · Density",
+        "doc": "Surrounding density calculation (combined or separate)",
+        "status": "Partial",
+        "have": "Floor-area total inside the 400 m offset is not complete yet, so density points are not confirmed.",
+        "need": "Required"
+      },
+      {
+        "option": "Option 2 · Path 1 Public transit",
+        "doc": "Vicinity map: project, transit stops, routes and walking route",
+        "status": "Partial",
+        "have": "Cancer Center / Keelung Road stop identified. The walking route from E01 is not drawn and the distance (≤ 400 m) is not measured.",
+        "need": "Required"
+      },
+      {
+        "option": "Option 2 · Path 1 Public transit",
+        "doc": "Weekday and weekend route schedules showing trip frequency",
+        "status": "Partial",
+        "have": "Taipei bus records collected. Trips for 4 routes are estimated from published intervals, not timetables.",
+        "need": "Required"
+      },
+      {
+        "option": "Option 3 · Walkable location",
+        "doc": "Walk Score screenshot for the project address",
+        "status": "Missing",
+        "have": "Not found in the case files.",
+        "need": "Required"
+      },
+      {
+        "option": "Option 3 · Walkable location",
+        "doc": "Vicinity map and table of uses within 800 m walking distance",
+        "status": "Partial",
+        "have": "Official listings and a Google Maps capture (13 Oct). Walking distances and public access to NTU/NTUST uses are assumptions.",
+        "need": "Required"
+      }
+    ],
+    "src": "LEED v5 BD+C Reference Guide, July 2026, Documentation section; status read from the class files (3 Dec 2026)",
+    "notCounted": "Option 2 Path 2 (project-sponsored transit), Option 4–5 (schools only) and Option 6 (data centers and warehouses only)."
+  },
+  "official": {
+    "range": "New Construction (1–6 points) · Core and Shell (1–6 points)",
+    "intent": "To conserve land and ecosystem resources by encouraging development in areas with existing infrastructure. To promote livability, walkability, and transportation efficiency, including reduced vehicle distance traveled and associated emissions.",
+    "impactLead": "LTc3 supports all LEED v5 impact areas:",
+    "impacts": [
+      {
+        "area": "Decarbonization",
+        "t": "Reduces vehicle distance traveled and associated transportation carbon emissions."
+      },
+      {
+        "area": "Quality of Life",
+        "t": "Promotes walkable neighborhoods, transit access, and livable communities near daily destinations."
+      },
+      {
+        "area": "Ecological Conservation and Restoration",
+        "t": "Conserves undeveloped land, habitats, and ecosystem resources by steering growth toward existing infrastructure, infill, and previously developed sites."
+      }
+    ],
+    "src": "Credit Explanation for \"What the credit is\" (class doc, 2 Dec 2026), from the LEED v5 BD+C Reference Guide, July 2026"
+  },
   "source": {
     "edition": "LEED v5 BD+C Rating System, July 2026 Edition",
     "url": "https://www.usgbc.org/sites/default/files/2026-07/LEED%20v5%20BD+C%20Rating%20System_July%202026.pdf",

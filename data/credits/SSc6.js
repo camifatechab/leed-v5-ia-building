@@ -11,6 +11,81 @@ LEED.registerCredit({
     "nc": 1,
     "cs": 1
   },
+  "documentation": {
+    "route": "All requirements (uplight, light trespass, signage)",
+    "page": 159,
+    "rows": [
+      {
+        "option": "All",
+        "doc": "MLO Lighting Zone",
+        "status": "Partial",
+        "have": "Lighting Zone 3 is stated in the summary but not documented.",
+        "need": "Required"
+      },
+      {
+        "option": "All",
+        "doc": "Justification of the Lighting Zone (e.g. aerial image of the site and neighbours)",
+        "status": "Missing",
+        "have": "Not in the case files.",
+        "need": "Required"
+      },
+      {
+        "option": "All",
+        "doc": "Site lighting plan: all exterior fixtures and the lighting boundary",
+        "status": "Missing",
+        "have": "A floor plan is shown, but fixture locations and the lighting boundary are not marked.",
+        "need": "Required"
+      },
+      {
+        "option": "All",
+        "doc": "Product data for exterior fixtures (backlight, uplight, glare ratings)",
+        "status": "Missing",
+        "have": "No luminaire schedule or BUG ratings.",
+        "need": "Required"
+      },
+      {
+        "option": "All",
+        "doc": "Contract documents for internally illuminated signage",
+        "status": "Missing",
+        "have": "No signage inventory.",
+        "need": "Required"
+      },
+      {
+        "option": "All",
+        "doc": "Maximum night luminance of illuminated signage",
+        "status": "Missing",
+        "have": "Not measured; the two class studies disagree on the lit shop sign.",
+        "need": "Required"
+      },
+      {
+        "option": "All",
+        "doc": "Evidence that exterior lighting turns off automatically (LZ3 and LZ4)",
+        "status": "Partial",
+        "have": "BEMS schedules assumed to switch lights off; actual times not given. Night photos of the pantry, stair and 11F lobby exist.",
+        "need": "Required"
+      },
+      {
+        "option": "All",
+        "doc": "Evidence that exempt lighting is controlled separately",
+        "status": "Missing",
+        "have": "Not documented.",
+        "need": "Required"
+      }
+    ],
+    "src": "LEED v5 BD+C Reference Guide, July 2026, Documentation section; status read from the class files (3 Dec 2026)"
+  },
+  "official": {
+    "range": "New Construction (1 point) · Core and Shell (1 point)",
+    "intent": "To increase night sky access, improve nighttime visibility, and reduce the consequences of development for wildlife and people.",
+    "impactLead": "SSc6 directly supports this LEED v5 impact area:",
+    "impacts": [
+      {
+        "area": "Ecological Conservation and Restoration",
+        "t": "Limits uplight, light trespass, and glare to protect nocturnal wildlife and ecosystems while preserving night sky access and nighttime visibility."
+      }
+    ],
+    "src": "Credit Explanation for \"What the credit is\" (class doc, 2 Dec 2026), from the LEED v5 BD+C Reference Guide, July 2026"
+  },
   "source": {
     "edition": "LEED v5 BD+C Rating System, July 2026 Edition",
     "url": "https://www.usgbc.org/sites/default/files/2026-07/LEED%20v5%20BD+C%20Rating%20System_July%202026.pdf",

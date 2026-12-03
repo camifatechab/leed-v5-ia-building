@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-12-03 — Stage 2 and search
+- Every credit page (tab "On the IA Building") has a "Documentation: required, available, missing" box, from the Documentation tables of the LEED v5 BD+C Reference Guide (July 2026). Data: `documentation` in each credit file. EAc3 uses Howard's supplement. Owners: please check your status labels.
+- IA case study: new "Shared project facts" table (from Howard's assumptions register), data in `data/project.js` → `facts`. In class view, a "Numbers to reconcile" list (`mismatches`).
+- Site search: Search button in the header (or press /) searches all credit text.
+- Demo page `explore.html` (not in the menu): Minh's 3D model with a highlight for each credit. Minh's code is in `assets/js/minh-model.js` (sections 1–4 can be swapped for his update).
+
+## 2026-12-03 — Stage 1 of the 2 Dec review
+- Every credit page now opens with the official Intent, the NC / C&S point ranges and the LEED v5 impact areas under "Why it matters" (text from the class doc "Credit Explanation for What the credit is"). New field `official` in each credit file.
+- Removed "Key terms" and "How the options work (class presentation)" from credit pages; the collapsed detail now holds only requirement notes, the official options and v4 changes.
+- EQc3: Jenifer's strategy-check infographic in "Today", labels under each photo, corrected requirement steps (local code or minimum provisions, AND 10 strategies).
+- IA case study: photo gallery replaced by "What we know, and what is missing"; IA–TR link drawing removed.
+- Home: "What to look for" beside the 3D model replaced by a short intro to the case study.
+
 ## 2026-11-30 — photo gallery shows whole photos, accurate captions
 - IA Case Study gallery: photos are shown whole (letterboxed) instead of cropped, so the alarm, the sign and the ramp paving are no longer cut off.
 - EQc3 photo captions rewritten to describe only what each photo shows (e.g. "Bilingual sign (Chinese and English)" instead of "Multilingual signage"; Braille lift buttons without the audible-announcement claim).

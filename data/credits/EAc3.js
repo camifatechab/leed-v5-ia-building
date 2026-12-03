@@ -11,6 +11,111 @@ LEED.registerCredit({
     "nc": 10,
     "cs": 7
   },
+  "documentation": {
+    "route": "Option 2, energy simulation (ASHRAE 90.1 Appendix G), New Construction",
+    "page": 316,
+    "rows": [
+      {
+        "option": "Link to EAp2",
+        "doc": "EAp2 compliance demonstration (PI at or below PIt, or prescriptive)",
+        "status": "Missing",
+        "have": "Check PI against PIt once the energy model exists. Energy modeler.",
+        "need": "Required"
+      },
+      {
+        "option": "Option 2",
+        "doc": "USGBC LEED v5 Energy Simulation Report",
+        "status": "Missing",
+        "have": "Export from the finished model. Energy modeler.",
+        "need": "Required"
+      },
+      {
+        "option": "Option 2 · model input",
+        "doc": "Baseline and proposed Appendix G models and input file",
+        "status": "Missing",
+        "have": "Build after the envelope, HVAC and lighting inputs arrive. Energy modeler.",
+        "need": "Required"
+      },
+      {
+        "option": "Option 2 · model input",
+        "doc": "Envelope: U-values, SHGC, insulation, thermal bridges",
+        "status": "Missing",
+        "have": "Request wall, roof and glazing specs, or survey on site. Architect.",
+        "need": "Required"
+      },
+      {
+        "option": "Option 2 · model input",
+        "doc": "HVAC system types, capacities, efficiencies",
+        "status": "Missing",
+        "have": "Request MEP drawings or nameplate data. MEP consultant.",
+        "need": "Required"
+      },
+      {
+        "option": "Option 2 · model input",
+        "doc": "Lighting power density and controls",
+        "status": "Missing",
+        "have": "Request the lighting schedule, or count fixtures on site. MEP consultant.",
+        "need": "Required"
+      },
+      {
+        "option": "Option 2 · model input",
+        "doc": "Floor plans and elevations",
+        "status": "Available",
+        "have": "In hand; used for geometry and window ratio.",
+        "need": "Required"
+      },
+      {
+        "option": "Option 2 · model input",
+        "doc": "Gross area, number of floors, height",
+        "status": "Partial",
+        "have": "GFA 7,158.31 m², 11 floors + 2 basements, height about 49.9 m from elevations. No area split by space type.",
+        "need": "Required"
+      },
+      {
+        "option": "Option 2 · model input",
+        "doc": "Occupancy and operating schedules",
+        "status": "Partial",
+        "have": "Mixed use known; hours and term calendar not confirmed.",
+        "need": "Required"
+      },
+      {
+        "option": "Option 2 · model input",
+        "doc": "Assessed boundary drawing",
+        "status": "Partial",
+        "have": "Draft from the ground-floor plan; bridge to TR assumed.",
+        "need": "Required"
+      },
+      {
+        "option": "Option 2 · model input",
+        "doc": "Utility bills or meter data since 2020",
+        "status": "Missing",
+        "have": "Ask the facility office.",
+        "need": "Optional"
+      },
+      {
+        "option": "Option 1 · Path 2",
+        "doc": "Plug and process load extras: IT policy, plug-load dashboard, ISO 25745 lifts, kitchen cut sheets, ENERGY STAR evidence, equipment table",
+        "status": "Missing",
+        "have": "None collected; these can add points on top of Option 2.",
+        "need": "Optional"
+      }
+    ],
+    "src": "Howard, IA_EAc3_documentation_supplement.docx (2 Dec 2026), following the LEED v5 BD+C Reference Guide, July 2026",
+    "notCounted": "Option 1 Path 1 (only if the prescriptive EAp2 path is chosen); data-room electrical loss, refrigerated warehouse, baggage handling and preconditioned air documents; Case 3 exceptional calculation."
+  },
+  "official": {
+    "range": "New Construction (1–10 points) · Core and Shell (1–7 points)",
+    "platinum": "Platinum: 8 points are required for LEED BD+C: New Construction Platinum projects; 5 points for Core and Shell Platinum projects.",
+    "intent": "To design buildings that minimize energy use to reduce the environmental damage caused by resource extraction, air pollution, and greenhouse gas emissions and to facilitate the transition to a clean energy future.",
+    "impactLead": "EAc3 directly supports this LEED v5 impact area:",
+    "impacts": [
+      {
+        "area": "Decarbonization",
+        "t": "Lowers building energy consumption across regulated and plug/process loads, reducing greenhouse gas emissions and supporting the transition to clean energy."
+      }
+    ],
+    "src": "Credit Explanation for \"What the credit is\" (class doc, 2 Dec 2026), from the LEED v5 BD+C Reference Guide, July 2026"
+  },
   "source": {
     "edition": "LEED v5 BD+C Rating System, July 2026 Edition",
     "url": "https://www.usgbc.org/sites/default/files/2026-07/LEED%20v5%20BD+C%20Rating%20System_July%202026.pdf",

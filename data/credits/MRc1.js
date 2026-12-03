@@ -11,6 +11,50 @@ LEED.registerCredit({
     "nc": 3,
     "cs": 5
   },
+  "documentation": {
+    "route": "Option 1 (building reuse), assuming a major renovation",
+    "page": 387,
+    "rows": [
+      {
+        "option": "All",
+        "doc": "USGBC calculator",
+        "status": "Partial",
+        "have": "88% retention from a simple average of three percentages; recalculate by area.",
+        "need": "Required"
+      },
+      {
+        "option": "Option 1",
+        "doc": "Evidence of the existing structure, decking and enclosure to be retained",
+        "status": "Partial",
+        "have": "Interior walls about 10,494 m² and ceilings 6,072 m² estimated from drawing markups; no survey or structural assessment.",
+        "need": "Required"
+      },
+      {
+        "option": "Option 2",
+        "doc": "Salvage assessment before deconstruction",
+        "status": "Missing",
+        "have": "No salvage assessment or material schedule.",
+        "need": "If pursued"
+      }
+    ],
+    "src": "LEED v5 BD+C Reference Guide, July 2026, Documentation section; status read from the class files (3 Dec 2026)"
+  },
+  "official": {
+    "range": "New Construction (1–3 points) · Core and Shell (1–5 points)",
+    "intent": "To incorporate reused materials into new building design, thereby reducing embodied carbon, keeping materials in circularity, reducing demand for virgin material sourcing, preserving resources and histories, and increasing demand for reused materials.",
+    "impactLead": "MRc1 directly supports two LEED v5 impact areas:",
+    "impacts": [
+      {
+        "area": "Decarbonization",
+        "t": "Reduces emissions associated with producing and transporting new construction materials."
+      },
+      {
+        "area": "Ecological Conservation and Restoration",
+        "t": "Lowers demand for virgin resource extraction and landfill disposal by keeping buildings and materials in circular use."
+      }
+    ],
+    "src": "Credit Explanation for \"What the credit is\" (class doc, 2 Dec 2026), from the LEED v5 BD+C Reference Guide, July 2026"
+  },
   "source": {
     "edition": "LEED v5 BD+C Rating System, July 2026 Edition",
     "url": "https://www.usgbc.org/sites/default/files/2026-07/LEED%20v5%20BD+C%20Rating%20System_July%202026.pdf",

@@ -11,6 +11,51 @@ LEED.registerCredit({
     "nc": 2,
     "cs": 2
   },
+  "documentation": {
+    "route": "Two priority hazards: Flooding and Hurricanes / high winds",
+    "page": 143,
+    "rows": [
+      {
+        "option": "All",
+        "doc": "Identification of the two hazards the site is designed for",
+        "status": "Partial",
+        "have": "Flooding and typhoon / high wind are proposed, but they need the IPp1 climate resilience assessment, which is not done yet.",
+        "need": "Required"
+      },
+      {
+        "option": "Flooding",
+        "doc": "Certificate or evidence of a qualifying flood-resilient design standard",
+        "status": "Missing",
+        "have": "Flood level from the Taipei ponding map (78.8 / 100 / 130 mm/h). Design flood elevation, opening levels and the IA–TR link level are not surveyed.",
+        "need": "Required"
+      },
+      {
+        "option": "High winds",
+        "doc": "Evidence of design to FORTIFIED Commercial (or an equivalent)",
+        "status": "Missing",
+        "have": "Taiwanese wind code proposed as the local equivalent; not USGBC-approved. Wind pressures and glazing ratings not checked.",
+        "need": "Required"
+      }
+    ],
+    "src": "LEED v5 BD+C Reference Guide, July 2026, Documentation section; status read from the class files (3 Dec 2026)",
+    "notCounted": "Drought, extreme heat, hail, sea level rise, tsunami, wildfire and winter storms (not the hazards chosen)."
+  },
+  "official": {
+    "range": "New Construction (2 points) · Core and Shell (2 points)",
+    "intent": "Reduce the risk of catastrophic impacts from natural and climate events on site and in adjacent landscapes by designing, building, and maintaining sites to be more resilient to observed, projected, and future climate and natural hazards.",
+    "impactLead": "SSc4 directly supports two LEED v5 impact areas:",
+    "impacts": [
+      {
+        "area": "Quality of Life",
+        "t": "Protects site, safety, and surrounding communities against severe climate and natural hazards (such as extreme heat, flooding, or high wind)."
+      },
+      {
+        "area": "Ecological Conservation and Restoration",
+        "t": "Reduces site and landscape damage while incorporating nature-based and resilient site strategies such as native/drought-tolerant plantings and green infrastructure."
+      }
+    ],
+    "src": "Credit Explanation for \"What the credit is\" (class doc, 2 Dec 2026), from the LEED v5 BD+C Reference Guide, July 2026"
+  },
   "source": {
     "edition": "LEED v5 BD+C Rating System, July 2026 Edition",
     "url": "https://www.usgbc.org/sites/default/files/2026-07/LEED%20v5%20BD+C%20Rating%20System_July%202026.pdf",

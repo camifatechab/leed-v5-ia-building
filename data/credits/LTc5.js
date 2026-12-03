@@ -11,6 +11,74 @@ LEED.registerCredit({
     "nc": 2,
     "cs": 2
   },
+  "documentation": {
+    "route": "Option 1 (installed EVSE) and Option 2 (EV readiness)",
+    "page": 102,
+    "rows": [
+      {
+        "option": "Option 1 · EVSE",
+        "doc": "Site plan of all parking spaces and the spaces with EVSE",
+        "status": "Missing",
+        "have": "Marc's B2 TR-garage photos (30 Sep) show the garage, but there is no parking inventory or plan marking the chosen spaces.",
+        "need": "Required"
+      },
+      {
+        "option": "Option 1 · EVSE",
+        "doc": "Confirmation of the accessible EV space size (2.5 m wide plus 1.5 m aisle)",
+        "status": "Missing",
+        "have": "Not drawn yet.",
+        "need": "Required"
+      },
+      {
+        "option": "Option 1 · EVSE",
+        "doc": "Calculation of the percentage of spaces with EVSE",
+        "status": "Partial",
+        "have": "Uses a 30-space prorated baseline; how the 30 spaces were derived is not shown.",
+        "need": "Required"
+      },
+      {
+        "option": "Option 1 · EVSE",
+        "doc": "Product information showing the EVSE meet the criteria",
+        "status": "Missing",
+        "have": "No charger model or specification chosen.",
+        "need": "Required"
+      },
+      {
+        "option": "Option 2 · EV ready",
+        "doc": "Site plan of all spaces and the EV-ready spaces",
+        "status": "Missing",
+        "have": "Same plan as Option 1; not available.",
+        "need": "Required"
+      },
+      {
+        "option": "Option 2 · EV ready",
+        "doc": "Calculation of the percentage of EV-ready spaces",
+        "status": "Partial",
+        "have": "10 EV-ready spaces proposed on the 30-space baseline; the baseline needs confirming.",
+        "need": "Required"
+      },
+      {
+        "option": "Option 2 · EV ready",
+        "doc": "Evidence of the electrical infrastructure for each EV-ready space",
+        "status": "Missing",
+        "have": "Spare capacity in the B2 switchboards and the conduit route are unknown.",
+        "need": "Required"
+      }
+    ],
+    "src": "LEED v5 BD+C Reference Guide, July 2026, Documentation section; status read from the class files (3 Dec 2026)"
+  },
+  "official": {
+    "range": "New Construction (1–2 points) · Core and Shell (1–2 points)",
+    "intent": "To encourage the use of EVs and infrastructure. To help reduce the negative health effects on communities by lowering greenhouse gas emissions and other pollutants emitted from conventionally fueled cars and trucks.",
+    "impactLead": "LTc5 directly supports this LEED v5 impact area:",
+    "impacts": [
+      {
+        "area": "Decarbonization",
+        "t": "Promotes the adoption of electric vehicles alongside supporting charging infrastructure to lower greenhouse gas output and harmful exhaust emissions relative to traditional fossil-fuel transport."
+      }
+    ],
+    "src": "Credit Explanation for \"What the credit is\" (class doc, 2 Dec 2026), from the LEED v5 BD+C Reference Guide, July 2026"
+  },
   "source": {
     "edition": "LEED v5 BD+C Rating System, July 2026 Edition",
     "url": "https://www.usgbc.org/sites/default/files/2026-07/LEED%20v5%20BD+C%20Rating%20System_July%202026.pdf",

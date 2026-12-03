@@ -11,6 +11,54 @@ LEED.registerCredit({
     "nc": 1,
     "cs": 1
   },
+  "documentation": {
+    "route": "Comply with local accessibility code, then accessibility and inclusion strategies",
+    "page": 490,
+    "rows": [
+      {
+        "option": "Local code",
+        "doc": "Confirmation of whether a local accessibility code applies",
+        "status": "Missing",
+        "have": "Local code compliance has not been checked. Strategies only count beyond code.",
+        "need": "Required"
+      },
+      {
+        "option": "Local code",
+        "doc": "If any code item is not met: contract documents showing the fix",
+        "status": "Missing",
+        "have": "Depends on the code check.",
+        "need": "If needed"
+      },
+      {
+        "option": "Strategies",
+        "doc": "Checklist of the strategies implemented",
+        "status": "Available",
+        "have": "Jenifer's strategy check (2 Dec): 9 of the 10 strategies needed are present.",
+        "need": "Required"
+      },
+      {
+        "option": "Strategies",
+        "doc": "Narrative pointing to where each strategy is documented (file and page)",
+        "status": "Partial",
+        "have": "About 25 site photos grouped by strategy; no file and page index yet. Restroom and stair-strip quantities not measured.",
+        "need": "Required"
+      }
+    ],
+    "src": "LEED v5 BD+C Reference Guide, July 2026, Documentation section; status read from the class files (3 Dec 2026)",
+    "notCounted": "Alternative inclusive strategies (not used)."
+  },
+  "official": {
+    "range": "New Construction (1 point) · Core and Shell (1 point)",
+    "intent": "To support the diverse needs of occupants and increase widespread usability of the building to foster an individual and collective sense of belonging.",
+    "impactLead": "EQc3 directly supports this LEED v5 impact area:",
+    "impacts": [
+      {
+        "area": "Quality of Life",
+        "t": "Creates inclusive, accessible environments that support equitable participation, independence, and comfort for people of different abilities and backgrounds."
+      }
+    ],
+    "src": "Credit Explanation for \"What the credit is\" (class doc, 2 Dec 2026), from the LEED v5 BD+C Reference Guide, July 2026"
+  },
   "source": {
     "edition": "LEED v5 BD+C Rating System, July 2026 Edition",
     "url": "https://www.usgbc.org/sites/default/files/2026-07/LEED%20v5%20BD+C%20Rating%20System_July%202026.pdf",
@@ -88,6 +136,11 @@ LEED.registerCredit({
         "src": "Jenifer, IA Building Accessibility & Inclusion Analysis.xlsx"
       }
     ],
+    "existingImg": {
+      "img": "assets/img/EQc3/strategy-check.jpg",
+      "caption": "Strategy check of the IA Building today: 9 of the 10 strategies needed are present",
+      "src": "Jenifer, Accessibility & Inclusion Assessment Infographic.png (2 Dec)"
+    },
     "locations": [
       {
         "t": "Accessible entrance with ramp",
@@ -207,41 +260,49 @@ LEED.registerCredit({
     "figures": [
       {
         "img": "assets/img/EQc3/ramp.jpg",
+        "label": "Accessible entrance with ramp · ground floor",
         "caption": "Accessible ramp at the ground-floor entrance (arrow shows the slope)",
         "src": "photo, Jenifer"
       },
       {
         "img": "assets/img/EQc3/elevator.jpg",
+        "label": "Accessible lift · lift lobby, all floors",
         "caption": "Accessible lift: the right-hand lift, marked with the wheelchair sign",
         "src": "photo, Jenifer"
       },
       {
         "img": "assets/img/EQc3/tactile-buttons.jpg",
+        "label": "Multi-sensory guidance · lifts",
         "caption": "Lift buttons with Braille labels and an emergency call button",
         "src": "photo, Jenifer"
       },
       {
         "img": "assets/img/EQc3/alarm.jpg",
+        "label": "Emergency alerts · beside the accessible restroom",
         "caption": "Emergency alarm with a flashing light, next to the accessible restroom",
         "src": "photo, Jenifer"
       },
       {
         "img": "assets/img/EQc3/signage.jpg",
+        "label": "Multilingual signage · lift lobby",
         "caption": "Bilingual sign (Chinese and English) with pictograms for the accessible lift and stairs",
         "src": "photo, Jenifer"
       },
       {
         "img": "assets/img/EQc3/non-slip-ramp.jpg",
+        "label": "Non-slip flooring · entrance ramp",
         "caption": "Textured stone paving with contrast strips on the entrance ramp (non-slip surface)",
         "src": "photo, Jenifer"
       },
       {
         "img": "assets/img/EQc3/closed-risers.jpg",
+        "label": "Closed risers · stairwells",
         "caption": "Stairwell with closed risers and grooved treads",
         "src": "photo, Jenifer"
       },
       {
         "img": "assets/img/EQc3/terrace-11F.jpg",
+        "label": "Biophilic outdoor space · 11F terrace",
         "caption": "11F terrace with planting (biophilic outdoor space)",
         "src": "photo, Jenifer"
       }
@@ -272,11 +333,11 @@ LEED.registerCredit({
     "howPoints": [
       {
         "name": "Meet the local code",
-        "what": "The building must first meet the local accessibility code.",
+        "what": "Meet the local accessibility code. Where there is no local code, provide at least: ramps where accessible routes or regularly used entrances change level; a clear door width of at least 0.86 m (32 in) for human passage; and front-approach wheelchair-accessible sections at reception, security and service counters.",
         "points": "—"
       },
       {
-        "name": "Go beyond code",
+        "name": "AND go beyond code",
         "what": "Provide at least 10 strategies from the LEED list (physical diversity, safety and aging, social health, navigation).",
         "points": "1"
       }

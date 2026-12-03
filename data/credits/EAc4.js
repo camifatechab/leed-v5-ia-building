@@ -12,6 +12,76 @@ LEED.registerCredit({
     "nc": 5,
     "cs": 4
   },
+  "documentation": {
+    "route": "New Construction, Tier 1 on-site PV (capacity and % of annual site energy)",
+    "page": 333,
+    "rows": [
+      {
+        "option": "All tiers",
+        "doc": "USGBC calculator",
+        "status": "Missing",
+        "have": "The study uses its own estimate, not the calculator.",
+        "need": "Required"
+      },
+      {
+        "option": "All tiers",
+        "doc": "Confirmation of renewable attribute ownership and tier criteria",
+        "status": "Missing",
+        "have": "Not confirmed.",
+        "need": "Required"
+      },
+      {
+        "option": "Tier 1",
+        "doc": "Plans confirming the renewable systems and rated capacity (DC and AC)",
+        "status": "Partial",
+        "have": "Roof areas measured on the 3D massing model (2019 drawings). No PV layout; roof structure and shading not checked.",
+        "need": "Required"
+      },
+      {
+        "option": "Tier 1 · % of energy",
+        "doc": "Inputs and method for annual renewable generation",
+        "status": "Partial",
+        "have": "PV yield 1,005 kWh/kWp·yr (Taipower 2025). Building energy uses an EUI of 79–158 kWh/m²·yr, not meter data.",
+        "need": "Required"
+      },
+      {
+        "option": "Tier 1 · % of energy",
+        "doc": "Summary of measured data for annual generation",
+        "status": "Missing",
+        "have": "No meter data for IA yet.",
+        "need": "Required"
+      },
+      {
+        "option": "Tier 2",
+        "doc": "Evidence that energy attribute certificates are Green-e or equivalent",
+        "status": "Missing",
+        "have": "T-REC equivalence not confirmed.",
+        "need": "If pursued"
+      },
+      {
+        "option": "Third-party systems",
+        "doc": "Purchase letter or contract (PPA) for the targeted threshold",
+        "status": "Missing",
+        "have": "Whether NTUST can sign a PPA for IA is unknown; no price.",
+        "need": "If pursued"
+      }
+    ],
+    "src": "LEED v5 BD+C Reference Guide, July 2026, Documentation section; status read from the class files (3 Dec 2026)",
+    "notCounted": "Core and Shell Option 2 (solar-ready roof) and the social-impact project path."
+  },
+  "official": {
+    "range": "New Construction (1–5 points) · Core and Shell (1–4 points)",
+    "platinum": "Platinum: 100% of site energy use (New Construction) or base building energy use (Core and Shell) from any combination of Tier 1, Tier 2, and Tier 3 renewable energy is required.",
+    "intent": "To encourage and recognize the use of renewable energy to reduce environmental and economic impacts associated with fossil fuel energy use and increase the supply of new renewable energy within the electrical grid, thereby fostering a just transition to a green economy.",
+    "impactLead": "EAc4 directly supports this LEED v5 impact area:",
+    "impacts": [
+      {
+        "area": "Decarbonization",
+        "t": "Supplies or procures renewable energy and expands clean generation capacity to displace fossil-fuel-based power."
+      }
+    ],
+    "src": "Credit Explanation for \"What the credit is\" (class doc, 2 Dec 2026), from the LEED v5 BD+C Reference Guide, July 2026"
+  },
   "source": {
     "edition": "LEED v5 BD+C Rating System, July 2026 Edition",
     "url": "https://www.usgbc.org/sites/default/files/2026-07/LEED%20v5%20BD+C%20Rating%20System_July%202026.pdf",

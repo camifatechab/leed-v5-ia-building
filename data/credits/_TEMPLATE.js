@@ -9,6 +9,13 @@ LEED.registerCredit({
   "owner": "Your name",
   "status": "draft",                // draft | reviewed | final
   "points": { "nc": 0, "cs": 0 },   // maximum points, New Construction and Core and Shell
+  "official": {                     // shown first on the credit page, copied as written in the Reference Guide
+    "range": "New Construction (1–2 points) · Core and Shell (1–2 points)",
+    "intent": "Official intent text.",
+    "impactLead": "XXc0 directly supports this LEED v5 impact area:",
+    "impacts": [ { "area": "Decarbonization", "t": "How the credit supports it." } ],
+    "src": "LEED v5 BD+C Reference Guide, July 2026"
+  },
   "source": {
     "edition": "LEED v5 BD+C Rating System, July 2026 Edition",
     "url": "https://www.usgbc.org/...",

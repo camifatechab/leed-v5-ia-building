@@ -7,13 +7,6 @@ LEED.ready(function (credits) {
   var ex = 0, pr = 0, max = 0;
   credits.forEach(function (c) { var s = c.ia.score || {}; ex += s.existing || 0; pr += s.proposed || 0; max += c.points.nc || 0; });
 
-  /* "What to look for" next to the 3D model: parts of the building linked to a credit's proposal. */
-  var MODEL_NOTES = [
-    { code: "EAc4", t: "Roof: room for about 40 kWp of solar panels." },
-    { code: "MRc1", t: "Facade and structure: kept and reused instead of rebuilt." },
-    { code: "SSc4", t: "East side: the link to the TR Building, checked for flood risk." },
-    { code: "EQc3", t: "Street entrance and ramp: step-free access." }
-  ];
 
   function card(href, title, text) {
     return '<a class="card part-card" href="' + href + '"><div class="name">' + e(title) + ' <span aria-hidden="true">→</span></div><div class="muted">' + e(text) + "</div></a>";
@@ -58,10 +51,10 @@ LEED.ready(function (credits) {
     '<section class="model-sec" aria-labelledby="model-h"><h2 id="model-h">Explore the IA Building in 3D</h2>' +
     '<p class="lead-sm">Minh&rsquo;s Rhino model, exterior only. Drag to turn it; click it, then scroll to zoom.</p>' +
     '<div class="model-grid"><figure class="hero-img model-fig"><img src="assets/img/IA/elev-1.jpg" alt="Elevations of the IA Building (shown when 3D is not available)"></figure>' +
-    '<aside class="card model-notes"><h3 class="first">What to look for</h3><ul>' + MODEL_NOTES.map(function (n) {
-      var c = LEED.get(n.code); if (!c) return "";
-      return '<li><a href="credit.html?c=' + e(c.code) + '#ia">' + LEED.catBadge(c.category) + " " + e(c.code) + "</a> " + e(n.t) + "</li>";
-    }).join("") + '</ul><p class="muted"><small>More credits will be marked on the model as the 3D team adds them.</small></p></aside></div></section>' +
+    '<aside class="card model-notes"><h3 class="first">The IA case study</h3>' +
+    '<p>The IA Building (Industry-Academia Operation Center) is an 11-storey Taiwan Tech building with meeting and exhibition spaces, an incubator, offices and research rooms. We studied ' + credits.length + ' LEED v5 credits on it: what it earns today, what our proposals would add, and what they would cost.</p>' +
+    '<p><strong>' + ex + '</strong> points today · <strong>' + pr + '</strong> with our proposals · ' + max + ' available</p>' +
+    '<p><a class="btn ghost sm" href="ia.html">Open the case study →</a></p></aside></div></section>' +
 
     "<h2>Explore the site</h2>" +
     '<div class="grid cols-4 parts">' +

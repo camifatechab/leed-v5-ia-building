@@ -129,7 +129,7 @@ window.LEED = (function () {
     }).join("");
     var header = document.createElement("header");
     header.className = "site-header";
-    header.innerHTML = '<a class="skip" href="#app">Skip to content</a><div class="wrap"><a class="brand" href="index.html">LEED v5 · IA Building<span>GBRS Fall 2026</span></a><nav class="nav" aria-label="Main">' + nav + "</nav></div>";
+    header.innerHTML = '<a class="skip" href="#app">Skip to content</a><div class="wrap"><a class="brand" href="index.html">LEED v5 · IA Building<span>GBRS Fall 2026</span></a><nav class="nav" aria-label="Main">' + nav + '<button type="button" class="search-btn" aria-label="Search the site (press /)" title="Search the site (press /)"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="nav-full">Search</span></button></nav></div>';
     document.body.insertBefore(header, document.body.firstChild);
     var footer = document.createElement("footer");
     footer.className = "site-footer";
@@ -186,12 +186,104 @@ window.LEED = (function () {
           main.insertBefore(b, main.firstChild);
         }
         fn(res.credits);
+        initSearch(res.credits);
         // The page is drawn after load, so jump to #section links ourselves.
         var id = decodeURIComponent(location.hash.slice(1));
         var target = id && document.getElementById(id);
         if (target && target.tagName !== "SECTION") target.scrollIntoView();
       });
     });
+  }
+
+
+  /* ---------- Site search ----------
+     Searches every text in the credit files (guide, IA case study, documentation) plus the page names.
+     Opens with the header button or the "/" key. No server needed: the index is built in the browser. */
+  var SEARCH_SKIP = { src: 1, img: 1, url: 1, code: 1, category: 1, status: 1, kind: 1, low: 1, option: 1, need: 1 };
+  function initSearch(credits) {
+    var btn = document.querySelector(".search-btn");
+    if (!btn) return;
+    var idx = [];
+    function tabOf(path) {
+      if (/^(team|openItems)/.test(path)) return classView ? "team" : null;
+      if (/^documentation/.test(path)) return "ia";
+      if (/^ia/.test(path)) return "ia";
+      return "guide";
+    }
+    var LABEL = { guide: "What the credit is", ia: "On the IA Building", team: "Team notes" };
+    credits.forEach(function (c) {
+      idx.push({ c: c, tab: "guide", where: "Credit", t: c.code + " " + c.name + " · prepared by " + c.owner, title: 1 });
+      (function walk(o, path) {
+        if (o == null) return;
+        if (typeof o === "string") {
+          var tab = tabOf(path);
+          if (tab && o.length > 2) idx.push({ c: c, tab: tab, where: /^documentation/.test(path) ? "Documentation" : LABEL[tab], t: o });
+          return;
+        }
+        if (typeof o !== "object") return;
+        Object.keys(o).forEach(function (k) { if (!SEARCH_SKIP[k]) walk(o[k], path ? path + "." + k : k); });
+      })(c, "");
+    });
+    NAV.forEach(function (n) { idx.push({ page: n[0], where: "Page", t: n[1], title: 1 }); });
+
+    var box = document.createElement("div");
+    box.className = "search-overlay"; box.hidden = true;
+    box.innerHTML = '<div class="search-panel" role="dialog" aria-modal="true" aria-label="Search the site">' +
+      '<div class="search-top"><input type="search" placeholder="Search credits, documents, places… (e.g. flood, EV, daylight)" aria-label="Search text" autocomplete="off">' +
+      '<button type="button" class="btn ghost sm search-close">Close</button></div><div class="search-results" aria-live="polite"></div>' +
+      '<p class="search-help muted">Tip: type two words to narrow it down. Press Esc to close.</p></div>';
+    document.body.appendChild(box);
+    var input = box.querySelector("input"), out = box.querySelector(".search-results");
+    function open() { box.hidden = false; document.body.classList.add("search-open"); input.focus(); input.select(); run(); }
+    function close() { box.hidden = true; document.body.classList.remove("search-open"); btn.focus(); }
+    btn.addEventListener("click", open);
+    box.querySelector(".search-close").addEventListener("click", close);
+    box.addEventListener("click", function (ev) { if (ev.target === box) close(); });
+    document.addEventListener("keydown", function (ev) {
+      if (ev.key === "Escape" && !box.hidden) close();
+      else if (ev.key === "/" && box.hidden && !/INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName || "")) { ev.preventDefault(); open(); }
+    });
+    function norm(s) { return String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
+    function snippet(t, words) {
+      var low = norm(t), i = low.indexOf(words[0]), start = Math.max(0, i - 60);
+      var s = (start ? "…" : "") + t.slice(start, start + 220) + (t.length > start + 220 ? "…" : "");
+      var h = esc(s);
+      words.forEach(function (w) {
+        if (w.length < 2) return;
+        h = h.replace(new RegExp("(" + w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "ig"), "<mark>$1</mark>");
+      });
+      return h;
+    }
+    function run() {
+      var q = norm(input.value.trim());
+      if (q.length < 2) { out.innerHTML = '<p class="muted">Type at least 2 letters.</p>'; return; }
+      var words = q.split(/\s+/).filter(Boolean);
+      var hits = idx.filter(function (x) { var t = norm(x.t); return words.every(function (w) { return t.indexOf(w) >= 0; }); });
+      var RANK = { Credit: 0, Page: 0, "What the credit is": 1, "On the IA Building": 2, Documentation: 3, "Team notes": 4 };
+      hits.forEach(function (x, k) { x.k = k; });
+      hits.sort(function (a, b) { return (RANK[a.where] - RANK[b.where]) || (a.k - b.k); });
+      if (!hits.length) { out.innerHTML = '<p class="muted">Nothing found for “' + esc(input.value) + '”.</p>'; return; }
+      var groups = [], byKey = {};
+      hits.forEach(function (x) {
+        var key = x.page || x.c.code;
+        if (!byKey[key]) { byKey[key] = { x: x, items: [] }; groups.push(byKey[key]); }
+        var g = byKey[key];
+        if (g.items.length < 4 && !g.items.some(function (y) { return y.t === x.t; })) g.items.push(x);
+        g.n = (g.n || 0) + 1;
+      });
+      out.innerHTML = '<p class="muted search-count">' + hits.length + " match" + (hits.length > 1 ? "es" : "") + " in " + groups.length + " place" + (groups.length > 1 ? "s" : "") + "</p>" +
+        groups.slice(0, 15).map(function (g) {
+          if (g.x.page) return '<div class="search-group"><a class="search-head" href="' + esc(g.x.page) + '">' + esc(g.x.t) + ' <span class="muted">· page</span></a></div>';
+          var c = g.x.c;
+          return '<div class="search-group"><a class="search-head" href="credit.html?c=' + esc(c.code) + '">' + catBadge(c.category) + " " + esc(c.code + " " + c.name) + "</a><ul>" +
+            g.items.filter(function (x) { return !x.title; }).map(function (x) {
+              return '<li><a href="credit.html?c=' + esc(c.code) + "#" + x.tab + '"><span class="search-where">' + esc(x.where) + "</span> " + snippet(x.t, words) + "</a></li>";
+            }).join("") + (g.n > 4 ? '<li class="muted">+ ' + (g.n - g.items.length) + " more in this credit</li>" : "") + "</ul></div>";
+        }).join("");
+    }
+    out.addEventListener("click", function (ev) { if (ev.target.closest("a")) { box.hidden = true; document.body.classList.remove("search-open"); } });
+    var timer;
+    input.addEventListener("input", function () { clearTimeout(timer); timer = setTimeout(run, 120); });
   }
 
   function registerCredit(c) {

@@ -12,6 +12,68 @@ LEED.registerCredit({
     "nc": 2,
     "cs": 2
   },
+  "documentation": {
+    "route": "Option 1 (energy storage / load flexibility) and Option 2 (demand response program)",
+    "page": 354,
+    "rows": [
+      {
+        "option": "All",
+        "doc": "Description of the grid-interactive measures and grid context",
+        "status": "Partial",
+        "have": "Taipower time-of-use peak (16:00–22:00) and DR program described. Battery of about 150 kWh proposed.",
+        "need": "Required"
+      },
+      {
+        "option": "All",
+        "doc": "Confirmation of interval meters and equipment that accept an external signal",
+        "status": "Missing",
+        "have": "Metering at IA not checked.",
+        "need": "Required"
+      },
+      {
+        "option": "All",
+        "doc": "Documentation and affirmation of the storage and DR technology and controls",
+        "status": "Missing",
+        "have": "No battery or control design yet.",
+        "need": "Required"
+      },
+      {
+        "option": "Option 1",
+        "doc": "Calculation showing the point threshold (energy use, peak demand, storage capacity)",
+        "status": "Partial",
+        "have": "Peak demand 184–369 kW estimated from EUI and an assumed load factor of 0.35, not measured.",
+        "need": "Required"
+      },
+      {
+        "option": "Option 1",
+        "doc": "Narrative of the automatic load management controls",
+        "status": "Missing",
+        "have": "Not written.",
+        "need": "Required"
+      },
+      {
+        "option": "Option 2",
+        "doc": "Proof of enrollment in a demand response program",
+        "status": "Missing",
+        "have": "IA's eligibility for Taipower DR through the campus account is unknown.",
+        "need": "Required"
+      }
+    ],
+    "src": "LEED v5 BD+C Reference Guide, July 2026, Documentation section; status read from the class files (3 Dec 2026)",
+    "notCounted": "Option 3 (automatic DR controls) and Option 4 (islanding) are not pursued; Core and Shell rows."
+  },
+  "official": {
+    "range": "New Construction (1–2 points) · Core and Shell (1–2 points)",
+    "intent": "To enhance power resilience and position buildings as active partners contributing to grid decarbonization, reliability, and power affordability through integrated management of building loads in response to variable grid conditions.",
+    "impactLead": "EAc6 directly supports this LEED v5 impact area:",
+    "impacts": [
+      {
+        "area": "Decarbonization",
+        "t": "Uses storage, demand response, load management, and power resilience to shift or shed loads during peak periods or high-carbon grid intervals, aiding grid decarbonization and reliability."
+      }
+    ],
+    "src": "Credit Explanation for \"What the credit is\" (class doc, 2 Dec 2026), from the LEED v5 BD+C Reference Guide, July 2026"
+  },
   "source": {
     "edition": "LEED v5 BD+C Rating System, July 2026 Edition",
     "url": "https://www.usgbc.org/sites/default/files/2026-07/LEED%20v5%20BD+C%20Rating%20System_July%202026.pdf",

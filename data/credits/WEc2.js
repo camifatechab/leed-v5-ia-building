@@ -11,6 +11,47 @@ LEED.registerCredit({
     "nc": 8,
     "cs": 7
   },
+  "documentation": {
+    "route": "Option 2 (fixtures and fittings)",
+    "page": 201,
+    "rows": [
+      {
+        "option": "Option 2 · Fixtures",
+        "doc": "USGBC calculator",
+        "status": "Partial",
+        "have": "Worked example in a spreadsheet: 24.7% saving (5,333.5 → 4,013.5 L/day), based on 300 assumed users, not the USGBC calculator or real fixture counts.",
+        "need": "Required"
+      },
+      {
+        "option": "Option 2 · Fixtures",
+        "doc": "Contract documents for any alternative water system (details, location, capacity)",
+        "status": "Missing",
+        "have": "Rainwater room source, storage, treatment and end uses unknown.",
+        "need": "If used"
+      },
+      {
+        "option": "Option 4 · Outdoor water",
+        "doc": "Confirmation that no permanent irrigation is installed, or irrigation design",
+        "status": "Missing",
+        "have": "Planted area and irrigation plan unknown.",
+        "need": "If pursued"
+      }
+    ],
+    "src": "LEED v5 BD+C Reference Guide, July 2026, Documentation section; status read from the class files (3 Dec 2026)",
+    "notCounted": "Options 1, 3, 5 and 6 are not assessed in the case study."
+  },
+  "official": {
+    "range": "New Construction (1–8 points) · Core and Shell (1–7 points)",
+    "intent": "To reduce potable water consumption and the associated energy consumption and carbon emissions required to treat and distribute water, and to reward use of alternative water sources that preserve potable water resources.",
+    "impactLead": "WEc2 directly supports this LEED v5 impact area:",
+    "impacts": [
+      {
+        "area": "Decarbonization",
+        "t": "Cuts potable water demand and the energy and carbon emissions associated with pumping, treating, and distributing water."
+      }
+    ],
+    "src": "Credit Explanation for \"What the credit is\" (class doc, 2 Dec 2026), from the LEED v5 BD+C Reference Guide, July 2026"
+  },
   "source": {
     "edition": "LEED v5 BD+C Rating System, July 2026 Edition",
     "url": "https://www.usgbc.org/sites/default/files/2026-07/LEED%20v5%20BD+C%20Rating%20System_July%202026.pdf",
