@@ -408,7 +408,7 @@ LEED.registerCredit({
       }
     ],
     "story": "This study looks at one 6th-floor room, the AI Game Research Center (293 m²), as a sample of IA's indoor spaces. Today it earns about 2 points; opening the blocked windows, adding plants and desk fans, better partitions and solar film would raise it to 6. The result applies to that room; the whole building would need the same check on every occupied floor, and the proposals cost about NT$1.24 million.",
-    "status": "draft by coordinators, owner to approve"
+    "status": "draft by the coordinator, owner to approve"
   },
   "tool": {
     "inputs": [

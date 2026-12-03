@@ -317,7 +317,7 @@ LEED.registerCredit({
       }
     ],
     "story": "IA has no battery or demand-response contract today. A battery of about 150 kWh plus Taipower's demand-response program would earn both points. The battery is estimated at about NT$3 million.",
-    "status": "draft by coordinators, owner to approve"
+    "status": "draft by the coordinator, owner to approve"
   },
   "tool": {
     "inputs": [

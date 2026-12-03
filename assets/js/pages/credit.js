@@ -9,12 +9,14 @@ LEED.ready(function (credits) {
   document.title = c.code + " " + c.name + " · LEED v5 on the IA Building";
 
   var i = credits.indexOf(c), prev = credits[i - 1], next = credits[i + 1];
+  var prevW = prev || credits[credits.length - 1], nextW = next || credits[0];
   var ia = c.ia || {}, sc = ia.score || {}, L = c.learn || {};
   var cat = LEED.project.categories[c.category] || {};
   var max = c.points.nc == null ? "?" : c.points.nc;
 
   function val(v) { return v == null ? '<span class="todo" title="Not assessed yet">?</span>' : v; }
-  function section(title, body, cls) { return '<section class="block' + (cls ? " " + cls : "") + '"><h2 class="sec">' + e(title) + "</h2>" + body + "</section>"; }
+  function slug(t) { return "sec-" + String(t).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
+  function section(title, body, cls) { return '<section class="block' + (cls ? " " + cls : "") + '" id="' + slug(title) + '"><h2 class="sec">' + e(title) + "</h2>" + body + "</section>"; }
 
   /* ---------- Credit guide tab ---------- */
   var howTable = (L.howPoints || []).length
@@ -77,7 +79,7 @@ LEED.ready(function (credits) {
 
   var iaHtml =
     (L.story ? '<div class="story"><h3>In short</h3><p>' + e(L.story) + "</p></div>" : "") +
-    '<div class="score-row">' +
+    '<div class="score-row" id="sec-points">' +
     '<div class="score"><small>Today</small><div class="big">' + val(sc.existing) + ' <span class="of">/ ' + max + "</span></div></div>" +
     '<div class="arrow" aria-hidden="true">→</div>' +
     '<div class="score proposed"><small>With our proposals</small><div class="big">' + val(sc.proposed) + ' <span class="of">/ ' + max + "</span></div></div>" +
@@ -135,7 +137,7 @@ LEED.ready(function (credits) {
     var sorted = items.slice().sort(function (a, b) { return (order[a.kind] || 9) - (order[b.kind] || 9); });
     return '<details class="needs" open><summary>What\'s still needed for this credit: ' + items.length + " item" + (items.length > 1 ? "s" : "") + when + "</summary><ul>" +
       sorted.map(function (x) { return '<li><span class="kind ' + e(x.kind) + '">' + e(label[x.kind] || x.kind) + "</span><span>" + e(x.t) + "</span></li>"; }).join("") +
-      '</ul><div class="foot">' + e(c.owner) + ": please upload what's missing to the class Drive folder, or send it to the coordinators (Camila, Yelly).</div></details>";
+      '</ul><div class="foot">' + e(c.owner) + ": please upload what's missing to the class Drive folder, or send it to the coordinator (Camila).</div></details>";
   }
   var t = c.team || {};
   var teamHtml =
@@ -150,21 +152,33 @@ LEED.ready(function (credits) {
   var pts = '<div class="points-box"><div class="big">' + max + '</div><small>points available (NC)</small>' +
     (c.points.cs != null && c.points.cs !== c.points.nc ? '<small class="cs">Core &amp; Shell max: ' + c.points.cs + "</small>" : "") + "</div>";
 
+  /* Sticky bar: back to the list, the two tabs, jump links for the open tab, 3D, previous / next. */
+  var JUMPS = {
+    guide: [["sec-why-it-matters", "Why it matters"], ["sec-how-you-earn-points", "How to earn points"], ["sec-source", "Source"]],
+    ia: [["sec-points", "Points"], ["documentation", "Documents"], ["sec-cost-estimate-ntd", "Cost"], ["sec-where-it-is-on-the-building", "Where"], ["sec-evidence", "Evidence"]]
+  };
+  var bar =
+    '<div class="credit-bar"><div class="cb-row">' +
+    '<a class="cb-back" href="credits.html">← Credits</a><span class="cb-title">' + e(c.code) + " " + e(c.name) + "</span>" +
+    '<span class="cb-pn"><a href="credit.html?c=' + e(prevW.code) + '" data-pager title="Previous: ' + e(prevW.code + " " + prevW.name) + '">‹ ' + e(prevW.code) + '</a><a href="credit.html?c=' + e(nextW.code) + '" data-pager title="Next: ' + e(nextW.code + " " + nextW.name) + '">' + e(nextW.code) + " ›</a></span>" +
+    '<a class="btn ghost sm cb-3d" href="explore.html?c=' + e(c.code) + '">See it in 3D</a></div>' +
+    '<div class="cb-row cb-tabs"><div class="tabs" role="tablist">' + tabs.map(function (x, k) { return '<button role="tab" id="t-' + x[0] + '" aria-controls="tab-' + x[0] + '" data-tab="' + x[0] + '"' + (k ? ' aria-selected="false"' : ' class="active" aria-selected="true"') + ">" + x[1] + "</button>"; }).join("") + "</div>" +
+    '<nav class="cb-jumps" aria-label="On this tab"></nav>' +
+    "</div></div>";
+
   app.innerHTML =
-    '<div class="crumbs"><a class="btn ghost sm" href="credits.html">← All credits</a>' +
-    '<a class="btn link sm" href="ia.html#scorecard" title="See this credit next to the others in the IA Building scorecard">View in IA scorecard →</a></div>' +
     '<div class="credit-head"><div>' +
     "<div>" + LEED.catBadge(c.category) + ' <span class="muted">' + e(cat.name || "") + "</span></div>" +
     "<h1>" + e(c.code) + " " + e(c.name) + "</h1>" +
     '<div class="muted">Prepared by ' + e(c.owner) + (CV ? " · " + LEED.statusBadge(c.status) : "") + "</div></div>" + pts + "</div>" +
+    bar +
     needsHtml() +
-    '<div class="tabs" role="tablist">' + tabs.map(function (x, k) { return '<button role="tab" id="t-' + x[0] + '" aria-controls="tab-' + x[0] + '" data-tab="' + x[0] + '"' + (k ? ' aria-selected="false"' : ' class="active" aria-selected="true"') + ">" + x[1] + "</button>"; }).join("") + "</div>" +
     '<section class="panel" role="tabpanel" aria-labelledby="t-guide" id="tab-guide">' + guide + "</section>" +
     '<section class="panel" role="tabpanel" aria-labelledby="t-ia" id="tab-ia" hidden>' + iaHtml + "</section>" +
     (CV ? '<section class="panel" id="tab-team" hidden>' + teamHtml + "</section>" : "") +
     LEED.refList() +
-    '<nav class="pager"><span>' + (prev ? '<a class="btn ghost sm" data-pager href="credit.html?c=' + e(prev.code) + '">← ' + e(prev.code) + " " + e(prev.name) + "</a>" : "") + "</span>" +
-    "<span>" + (next ? '<a class="btn ghost sm" data-pager href="credit.html?c=' + e(next.code) + '">' + e(next.code) + " " + e(next.name) + " →</a>" : "") + "</span></nav>";
+    '<nav class="pager"><span>' + (prev ? '<a class="pager-link" data-pager href="credit.html?c=' + e(prev.code) + '">← ' + e(prev.code) + " " + e(prev.name) + "</a>" : "") + "</span>" +
+    "<span>" + (next ? '<a class="pager-link" data-pager href="credit.html?c=' + e(next.code) + '">' + e(next.code) + " " + e(next.name) + " →</a>" : "") + "</span></nav>";
 
   function show(tab) {
     if (!document.getElementById("tab-" + tab)) tab = "guide";
@@ -172,9 +186,19 @@ LEED.ready(function (credits) {
     app.classList.toggle("on-ia", tab === "ia");
     app.querySelectorAll(".panel").forEach(function (p) { p.hidden = p.id !== "tab-" + tab; });
     app.querySelectorAll("[data-pager]").forEach(function (a) { a.href = a.href.split("#")[0] + (tab === "guide" ? "" : "#" + tab); });
+    var J = app.querySelector(".cb-jumps");
+    if (J) J.innerHTML = (JUMPS[tab] || []).filter(function (j) { return document.getElementById(j[0]); }).map(function (j) { return '<button type="button" data-jump="' + j[0] + '">' + j[1] + "</button>"; }).join("");
   }
   app.querySelectorAll(".tabs button").forEach(function (b) {
-    b.addEventListener("click", function () { show(b.dataset.tab); history.replaceState(null, "", "?c=" + c.code + "#" + b.dataset.tab); });
+    b.addEventListener("click", function () {
+      show(b.dataset.tab); history.replaceState(null, "", "?c=" + c.code + "#" + b.dataset.tab);
+      var cb = app.querySelector(".credit-bar"), y = cb.getBoundingClientRect().top + window.scrollY - 1;
+      if (window.scrollY > y) window.scrollTo({ top: y });
+    });
+  });
+  app.querySelector(".cb-jumps").addEventListener("click", function (ev) {
+    var b = ev.target.closest("[data-jump]"); if (!b) return;
+    var t = document.getElementById(b.getAttribute("data-jump")); if (t) t.scrollIntoView({ behavior: "smooth", block: "start" });
   });
   show(location.hash ? location.hash.slice(1) : "guide");
   // Links such as "#ia" on the same page switch the tab too.

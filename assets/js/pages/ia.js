@@ -102,6 +102,27 @@ LEED.ready(function (credits) {
     ["Building height (about 49.9 m) and operating hours", "several credits", "Read from the elevations or assumed."]
   ];
 
+
+  /* Documentation status of every credit (from each credit file's "documentation" rows). */
+  function docOverviewHtml() {
+    var rows = credits.filter(function (c) { return c.documentation && c.documentation.rows; });
+    if (!rows.length) return "";
+    var tot = { Available: 0, Partial: 0, Missing: 0 };
+    var lines = rows.map(function (c) {
+      var n = { Available: 0, Partial: 0, Missing: 0 };
+      c.documentation.rows.forEach(function (r) { if (n[r.status] != null) { n[r.status]++; tot[r.status]++; } });
+      var all = n.Available + n.Partial + n.Missing || 1;
+      var seg = function (k, cls) { return n[k] ? '<span class="ds-' + cls + '" style="flex-grow:' + n[k] + '" title="' + n[k] + " " + k.toLowerCase() + '"></span>' : ""; };
+      return '<a class="ds-row" href="credit.html?c=' + e(c.code) + '#ia" title="Open the ' + e(c.code) + ' documents">' +
+        '<span class="ds-code">' + LEED.catBadge(c.category) + " " + e(c.code) + '</span><span class="ds-bar">' + seg("Available", "a") + seg("Partial", "p") + seg("Missing", "m") + "</span>" +
+        '<span class="ds-num">' + n.Available + " · " + n.Partial + " · " + n.Missing + "</span></a>";
+    }).join("");
+    return '<h2 id="documents">Documentation status</h2>' +
+      '<p class="muted">For each credit, the documents the LEED v5 Reference Guide asks for on our route: <span class="ds-key ds-a"></span> available, <span class="ds-key ds-p"></span> partly available, <span class="ds-key ds-m"></span> missing. ' +
+      "In total " + tot.Available + " available, " + tot.Partial + " partly, " + tot.Missing + " missing. Select a credit to see its list.</p>" +
+      '<div class="ds-list">' + lines + "</div>";
+  }
+
   function factsHtml() {
     var F = P.facts || [];
     if (!F.length) return "";
@@ -136,7 +157,7 @@ LEED.ready(function (credits) {
   document.getElementById("app").innerHTML =
     "<h1>IA Building case study</h1>" +
     '<p class="lead">How far could a renovation of NTUST\'s IA Building go on the ' + credits.length + " credits we studied? Points today, points with our proposals, and what it would cost.</p>" +
-    '<nav class="jump" aria-label="On this page"><a href="#facts">Project facts</a><a href="#scorecard">Scorecard</a><a href="#platinum">Platinum scenario</a><a href="#boundaries">Boundaries</a><a href="index.html#model-h">3D model ↗</a></nav>' +
+    '<nav class="jump" aria-label="On this page"><a href="#facts">Project facts</a><a href="#scorecard">Scorecard</a><a href="#platinum">Platinum scenario</a><a href="#boundaries">Boundaries</a><a href="#documents">Documents</a><a href="explore.html">3D explorer →</a></nav>' +
 
     '<div class="grid cols-2 top">' +
     '<div class="card"><h3 class="first">The building today</h3><ul class="facts">' +
@@ -147,6 +168,7 @@ LEED.ready(function (credits) {
     "<li>Assessed with " + e(B.framework) + "</li></ul></div>" +
     dataHtml() + "</div>" +
     factsHtml() +
+    docOverviewHtml() +
 
     '<h2 id="scorecard">Partial course scorecard</h2>' +
     '<div class="stats"><div class="stat"><div class="v">' + tot.ex + '</div><div class="l">points today' + unknown(tot.exUnknown) + "</div></div>" +

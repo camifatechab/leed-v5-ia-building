@@ -321,7 +321,7 @@ LEED.registerCredit({
       }
     ],
     "story": "Renovating IA instead of rebuilding keeps its foundations, frame and most of its facade, which alone reaches the 3-point cap. Reusing partitions and ceilings adds margin, at about NT$1.9–3.0 million. The share kept still has to be measured by area.",
-    "status": "draft by coordinators, owner to approve"
+    "status": "draft by the coordinator, owner to approve"
   },
   "tool": {
     "inputs": [

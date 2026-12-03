@@ -320,7 +320,7 @@ LEED.registerCredit({
       }
     ],
     "story": "With the fixtures assumed today, IA saves about 25% compared with a standard building, just short of the 30% needed for the first point. Lower-flush toilets would close the gap, and rainwater reuse could add more. Real fixture counts and costs are still needed.",
-    "status": "draft by coordinators, owner to approve"
+    "status": "draft by the coordinator, owner to approve"
   },
   "tool": {
     "inputs": [

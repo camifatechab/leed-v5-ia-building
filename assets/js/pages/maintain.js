@@ -50,8 +50,9 @@ LEED.ready(function (credits) {
     "<p>Current edition: <strong>" + e(P.edition.name) + "</strong> (checked " + e(P.edition.checked) + ").</p>" +
 
     '<h2 id="model">6. The 3D model</h2>' +
-    "<p>The home page shows Minh's Rhino model (<code>20261128 IA Building model.3dm</code>), exterior layers only. It is stored as text in <code>assets/models/ia-building.glb.js</code> because browsers block loading a separate <code>.glb</code> file from a folder opened by double-click; the viewer is <code>assets/js/hero3d.js</code> with three.js in <code>assets/vendor/</code>. " +
-    "To update it: export the new model from Rhino as glTF binary (<code>.glb</code>, exterior layers only, under about 5 MB), then save it in the same form: one line <code>window.IA_MODEL_GLB=\"…\";</code> where … is the <code>.glb</code> file encoded as base64 (any base64 tool or a short Python script can do this).</p>" +
+    "<p>The <a href=\"explore.html\">3D Explorer</a> page shows Minh's model (<code>assets/js/minh-model.js</code>, with three.js in <code>assets/vendor/</code>), and the page around it is <code>assets/js/pages/explore.js</code> and <code>assets/css/explore.css</code>. " +
+    "When Minh updates his model page, replace sections 1–4 of <code>minh-model.js</code> (data, scoring, panel, scene) with his new code; keep sections 5–6 (our credit highlights and the API). If his building moves, the highlight positions in section 5 may need small adjustments.</p>" +
+    "<p>The older Rhino export (<code>assets/models/ia-building.glb.js</code>, viewer <code>assets/js/hero3d.js</code>) is no longer shown on the home page; it is kept in case it is needed again.</p>" +
 
     "<h2 id=\"tool\">7. Assessment tool rules</h2>" +
     "<p>Each credit file has a <code>tool</code> block: <code>inputs</code> (questions with labels and units), <code>sample</code> (IA values for the sample button) and <code>evaluate(v, ctx)</code>, which returns <code>{ points, notes, flags }</code>. " +

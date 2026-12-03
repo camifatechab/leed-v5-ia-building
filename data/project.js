@@ -99,7 +99,7 @@ window.LEED_PROJECT = {
   ],
 
   team: [
-    { role: "Coordinators (website)", who: "Camila, Yelly" },
+    { role: "Coordinator (website)", who: "Camila" },
     { role: "Credit template & English editor", who: "Yelly" },
     { role: "LEED intro & references", who: "Mary, Amelia" },
     { role: "IA drawings, photos & boundary", who: "Howard" },

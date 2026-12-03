@@ -334,7 +334,7 @@ LEED.registerCredit({
       }
     ],
     "story": "IA's roof is small, so solar panels alone cover only about 4–7% of its energy, worth 2 points. A contract with a new wind or solar plant for the rest reaches 100% renewables, the full 5 points and the Platinum requirement. The panels cost about NT$2.4 million; the contract price is still unknown.",
-    "status": "draft by coordinators, owner to approve"
+    "status": "draft by the coordinator, owner to approve"
   },
   "tool": {
     "inputs": [

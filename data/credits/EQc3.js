@@ -358,7 +358,7 @@ LEED.registerCredit({
       }
     ],
     "story": "IA already has 9 counted strategies, such as an accessible entrance, emergency alerts and multilingual signs. Adding all-gender restrooms and stair warning strips brings it to 11 and earns the point, for about NT$250,000.",
-    "status": "draft by coordinators, owner to approve"
+    "status": "draft by the coordinator, owner to approve"
   },
   "tool": {
     "inputs": [

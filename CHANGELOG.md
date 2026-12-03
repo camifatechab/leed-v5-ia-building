@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-03 — Navigation clean-up
+- Menu: new "3D Explorer" (explore.html); "Maintain & Expand" is now a quieter "For next year" link. Search removed (coordinator's decision).
+- Home: removed the repeated "Explore the site" cards, the credits table and the older 3D viewer; two cards now lead to the 3D Explorer and the case study.
+- Credit pages: a bar that stays on top while scrolling: back to credits, previous / next, the two tabs, jump links (Points, Documents, Cost, Where, Evidence) and "See it in 3D".
+- IA case study: "Documentation status" overview for all 11 credits; the 3D link now opens the 3D Explorer.
+- Back-to-top button on long pages.
+
 ## 2026-12-03 — Stage 2 and search
 - Every credit page (tab "On the IA Building") has a "Documentation: required, available, missing" box, from the Documentation tables of the LEED v5 BD+C Reference Guide (July 2026). Data: `documentation` in each credit file. EAc3 uses Howard's supplement. Owners: please check your status labels.
 - IA case study: new "Shared project facts" table (from Howard's assumptions register), data in `data/project.js` → `facts`. In class view, a "Numbers to reconcile" list (`mismatches`).

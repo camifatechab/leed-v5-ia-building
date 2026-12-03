@@ -1,16 +1,9 @@
 /* Page 1: LEED v5 Guide (home). Intro text: Mary & Amelia (LEED intro & references). */
 LEED.ready(function (credits) {
   var P = LEED.project, e = LEED.esc;
-  var cats = Object.keys(P.categories).filter(function (k) { return P.categories[k].totalNC; });
-  var byCat = {};
-  credits.forEach(function (c) { (byCat[c.category] = byCat[c.category] || []).push(c); });
   var ex = 0, pr = 0, max = 0;
   credits.forEach(function (c) { var s = c.ia.score || {}; ex += s.existing || 0; pr += s.proposed || 0; max += c.points.nc || 0; });
 
-
-  function card(href, title, text) {
-    return '<a class="card part-card" href="' + href + '"><div class="name">' + e(title) + ' <span aria-hidden="true">→</span></div><div class="muted">' + e(text) + "</div></a>";
-  }
 
   /* Score bar: one segment per credit, sized by its maximum points. Dark = points today, green = added by the proposal. */
   var segs = credits.map(function (c) {
@@ -48,34 +41,15 @@ LEED.ready(function (credits) {
     '</div><p class="muted"><small>Points out of ' + P.totalPoints + ". LEED v5 Platinum (NC) also requires " + P.platinumNC.map(e).join("; ") + ".</small></p></div></div>" +
     "</section>" +
 
-    '<section class="model-sec" aria-labelledby="model-h"><h2 id="model-h">Explore the IA Building in 3D</h2>' +
-    '<p class="lead-sm">Minh&rsquo;s Rhino model, exterior only. Drag to turn it; click it, then scroll to zoom.</p>' +
-    '<div class="model-grid"><figure class="hero-img model-fig"><img src="assets/img/IA/elev-1.jpg" alt="Elevations of the IA Building (shown when 3D is not available)"></figure>' +
-    '<aside class="card model-notes"><h3 class="first">The IA case study</h3>' +
-    '<p>The IA Building (Industry-Academia Operation Center) is an 11-storey Taiwan Tech building with meeting and exhibition spaces, an incubator, offices and research rooms. We studied ' + credits.length + ' LEED v5 credits on it: what it earns today, what our proposals would add, and what they would cost.</p>' +
-    '<p><strong>' + ex + '</strong> points today · <strong>' + pr + '</strong> with our proposals · ' + max + ' available</p>' +
-    '<p><a class="btn ghost sm" href="ia.html">Open the case study →</a></p></aside></div></section>' +
-
-    "<h2>Explore the site</h2>" +
-    '<div class="grid cols-4 parts">' +
-    card("credits.html", "Credit guide", "What each credit asks for and why it matters.") +
-    card("ia.html", "IA case study", "Points today and with our proposals, with evidence and cost.") +
-    card("tool.html", "Assessment tool", "Enter another building and get an estimate.") +
-    card("maintain.html", "Maintain & expand", "How future classes update and add credits.") +
-    "</div>" +
-
-    "<h2>The credits in this project</h2>" +
-    '<div class="table-scroll"><table><tr><th>Category</th><th class="num">Points in category (NC)</th><th>Credits we studied</th></tr>' +
-    cats.map(function (k) {
-      var c = P.categories[k];
-      var links = (byCat[k] || []).map(function (cr) { return '<a href="credit.html?c=' + e(cr.code) + '">' + e(cr.code) + " " + e(cr.name) + "</a>"; }).join("<br>") || '<span class="muted">none this semester</span>';
-      return "<tr><td>" + LEED.catBadge(k) + " " + e(c.name) + '</td><td class="num">' + c.totalNC + "</td><td>" + links + "</td></tr>";
-    }).join("") + "</table></div>" +
+    '<section class="next-steps" aria-label="Where to go next"><div class="grid cols-2">' +
+    '<a class="card go-card" href="explore.html"><p class="go-kicker">3D explorer</p><h3>See where each credit happens on the building</h3>' +
+    '<p class="muted">Pick a credit and switch between the building today and with our proposals. Model by Minh.</p><span class="go-link">Open the 3D explorer →</span></a>' +
+    '<a class="card go-card" href="ia.html"><p class="go-kicker">IA case study</p><h3>' + ex + ' points today · ' + pr + ' with our proposals</h3>' +
+    '<p class="muted">Credit by credit: evidence, costs, documents still missing, and the Platinum scenario.</p><span class="go-link">Open the case study →</span></a>' +
+    "</div></section>" +
 
     '<p class="muted"><small>Every page uses <a href="' + e(P.edition.url) + '" target="_blank" rel="noopener">' + e(P.edition.name) + "</a>. " + e(P.edition.note) + "</small></p>";
 
-  /* Rotatable 3D model in its own section under the hero (keeps the drawing if 3D is unavailable). */
-  if (LEED.hero3d) LEED.hero3d(document.querySelector(".model-fig"));
 
   /* Grow the score bar from 0 and count the numbers up (skipped if the visitor prefers reduced motion).
      Timers, not animation frames, so the final values always appear even in a background tab. */

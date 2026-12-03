@@ -345,7 +345,7 @@ LEED.registerCredit({
       }
     ],
     "story": "IA has no chargers today, so it earns 0. One dual-port charger, including an accessible stall, plus wiring for future chargers would earn the full 2 points. The parking count and the exact stalls still need to be confirmed.",
-    "status": "draft by coordinators, owner to approve"
+    "status": "draft by the coordinator, owner to approve"
   },
   "tool": {
     "inputs": [

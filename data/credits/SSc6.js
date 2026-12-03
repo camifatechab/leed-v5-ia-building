@@ -350,7 +350,7 @@ LEED.registerCredit({
       }
     ],
     "story": "IA's outdoor lights are recessed or low bollards that point down, which suggests the point is earned. But at night, office lights and a lit shop sign may spill light after hours. If so, scheduling interior lights and dimming the sign would secure the point.",
-    "status": "draft by coordinators, owner to approve"
+    "status": "draft by the coordinator, owner to approve"
   },
   "tool": {
     "inputs": [

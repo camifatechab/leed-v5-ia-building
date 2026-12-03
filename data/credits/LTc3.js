@@ -450,7 +450,7 @@ LEED.registerCredit({
       }
     ],
     "story": "IA sits on a busy street next to campus, with frequent buses and many shops nearby. Counting bus trips and nearby places gives an estimated 5 of 6 points without any construction, and 6 if two more places qualify. Still open: a measured walk to the bus stop and a complete density count.",
-    "status": "draft by coordinators, owner to approve"
+    "status": "draft by the coordinator, owner to approve"
   },
   "tool": {
     "inputs": [

@@ -474,7 +474,7 @@ LEED.registerCredit({
       }
     ],
     "story": "IA keeps its electrical, pump and IT rooms two floors underground, so flooding is its biggest risk, followed by typhoon winds. The proposal seals those rooms, adds flood barriers and a protected backup generator, for 2 points. It costs about NT$10–34 million including the wind works, and depends on a climate risk assessment that has not been done yet.",
-    "status": "draft by coordinators, owner to approve"
+    "status": "draft by the coordinator, owner to approve"
   },
   "tool": {
     "inputs": [
