@@ -1,5 +1,12 @@
 # Changelog
 
+## 4 Dec 2026 · Minh's new 3D model in the 3D Explorer
+
+- The 3D Explorer now uses Minh's Rhino model of the IA Building (`assets/models/ia-model.glb`, from his "Interactive 3d package") instead of the massing model.
+- EQc3 has its own tool: Jenifer's 11 strategies with switches, her rule of 10, an advisory LEED v5 check and a "Show" link for each.
+- The other credits highlight their real Rhino layers (bridge, basement, light fixtures, structure, RA0601, envelope, restrooms); bus stop, TR garage and flood level stay schematic.
+- New "Floors" cut in the viewer toolbar and a loading bar. Same page layout and styles as before.
+
 ## 2026-12-03 — Navigation clean-up
 - Menu: new "3D Explorer" (explore.html); "Maintain & Expand" is now a quieter "For next year" link. Search removed (coordinator's decision).
 - Home: removed the repeated "Explore the site" cards, the credits table and the older 3D viewer; two cards now lead to the 3D Explorer and the case study.

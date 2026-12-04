@@ -27,7 +27,7 @@ LEED.ready(function (credits) {
     '<div class="ex-bar"><h1>Explore in 3D</h1><span class="ex-kicker">Demo · 3D model by Minh</span>' +
     '<details class="ex-info"><summary aria-label="About this page">i</summary><div class="ex-info-pop">' +
     "<p>Pick a credit to see where it happens on the building, then switch between the building today and with our proposal.</p>" +
-    '<p>The massing model and the EAc4 / EAc6 calculator are Minh&rsquo;s (<a href="https://lycongminh197.github.io/ia-energy-model" target="_blank" rel="noopener">original</a>). The other highlights are schematic: positions of rooms, restrooms, plant rooms and markers are approximate, read from the class brief, not surveyed.</p>' +
+    '<p>The 3D model is Minh&rsquo;s Rhino model of the IA Building, with his EAc4 / EAc6 calculator and Jenifer&rsquo;s EQc3 strategies (<a href="https://lycongminh197.github.io/ia-energy-model" target="_blank" rel="noopener">Minh&rsquo;s first version</a>). Credits still waiting for input show the parts of the model they concern; a few markers (bus stop, garage, flood level) are schematic, not surveyed.</p>' +
     "<p><strong>Keys:</strong> ← → next credit · T today · P proposed. Drag to orbit, click the model then scroll to zoom.</p></div></details></div>" +
     '<nav class="ex-chips" aria-label="Credits"><div class="ex-seg">' + chips + "</div></nav>" +
     '<div class="ex-body">' +
@@ -100,7 +100,7 @@ LEED.ready(function (credits) {
 
   function showPanel(c) {
     var s = (c.ia && c.ia.score) || {};
-    var energy = c.code === "EAc4" || c.code === "EAc6";
+    var energy = c.code === "EAc4" || c.code === "EAc6", tool = IAModel.hasTool(c.code);
     var i = order.indexOf(c.code);
     panel.innerHTML =
       '<div class="ex-p-head">' +
@@ -115,12 +115,12 @@ LEED.ready(function (credits) {
       '<p class="ex-what"><strong>In the model:</strong> ' + e(IAModel.describe(c.code)) + "</p>" +
       (c.code === "SSc6" ? '<div class="ex-extra"><div class="mm-row"><div class="mm-txt"><b>Night</b><span class="mm-help">Show the lights after dark.</span></div><button type="button" class="mm-switch" role="switch" data-ex="night" aria-label="Night"></button></div></div>' : "") +
       (c.code === "MRc1" ? '<p class="ex-note muted"><small>Today = existing building; Proposed = what is retained and reused.</small></p>' : "") +
-      (energy ? '<div id="ex-minh" class="ex-minh"><p class="ex-minh-h">Minh&rsquo;s calculator</p></div>' : "") +
+      (tool ? '<div id="ex-minh" class="ex-minh"><p class="ex-minh-h">' + (energy ? "Minh&rsquo;s calculator" : "Jenifer&rsquo;s strategies, in Minh&rsquo;s model") + "</p></div>" : "") +
       "</div>";
 
     var night = panel.querySelector('[data-ex="night"]');
     if (night) night.addEventListener("click", function () { IAModel.set("night", !IAModel.get("night")); syncControls(); });
-    if (energy) {
+    if (tool) {
       var holder = document.createElement("div");
       document.getElementById("ex-minh").appendChild(holder);
       IAModel.renderPanel(c.code, holder);
@@ -130,7 +130,7 @@ LEED.ready(function (credits) {
 
   function syncControls() {
     var m = mode;
-    if (current === "EAc4" || current === "EAc6") m = IAModel.energyMode();
+    if (current && IAModel.hasTool(current)) m = IAModel.energyMode();
     app.querySelectorAll(".ex-float [data-mode]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-mode") === m)); });
     app.querySelector(".ex-custom").hidden = !current || !!m;
     app.querySelector(".ex-float").hidden = !current;

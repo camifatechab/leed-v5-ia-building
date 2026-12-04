@@ -51,7 +51,7 @@ LEED.ready(function (credits) {
 
     '<h2 id="model">6. The 3D model</h2>' +
     "<p>The <a href=\"explore.html\">3D Explorer</a> page shows Minh's model (<code>assets/js/minh-model.js</code>, with three.js in <code>assets/vendor/</code>), and the page around it is <code>assets/js/pages/explore.js</code> and <code>assets/css/explore.css</code>. " +
-    "When Minh updates his model page, replace sections 1–4 of <code>minh-model.js</code> (data, scoring, panel, scene) with his new code; keep sections 5–6 (our credit highlights and the API). If his building moves, the highlight positions in section 5 may need small adjustments.</p>" +
+    "The building is Minh's Rhino model, exported as <code>assets/models/ia-model.glb</code>; every part keeps its Rhino layer name, and each credit highlights its layers. To update the building, re-export it with the tools in Minh's package (README in his Drive folder \"Interactive 3d package\") and replace that file, keeping the layer names. EQc3 strategies are the <code>EQ</code> list in section 2b; credits still waiting for input are set up in section 5 (<code>CREDIT</code> and <code>DESC</code>).</p>" +
     "<p>The older Rhino export (<code>assets/models/ia-building.glb.js</code>, viewer <code>assets/js/hero3d.js</code>) is no longer shown on the home page; it is kept in case it is needed again.</p>" +
 
     "<h2 id=\"tool\">7. Assessment tool rules</h2>" +

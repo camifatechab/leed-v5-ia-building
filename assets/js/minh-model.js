@@ -1,37 +1,39 @@
 /* =====================================================================
-   IA Building interactive 3D model + EAc4 / EAc6 scoring  (used by explore.html, demo)
+   IA Building interactive 3D model + EAc4 / EAc6 / EQc3 tools  (used by explore.html)
 
-   ORIGINAL WORK: Minh, "IA Building Energy Model" (credits EAc4 Renewable Energy and
-   EAc6 Grid Interactive), https://lycongminh197.github.io/ia-energy-model
-   Reused with Minh's permission. The massing (Box / Extrude geometry, mm coordinates from
-   the completion drawings), the EAc4 / EAc6 numbers, presets, scoring and panel logic are his.
+   ORIGINAL WORK: Minh, "IA Building · LEED v5 interactive 3D model" package (4 Dec 2026):
+   - geometry: Minh's Rhino model (20261201 IA Building model.3dm), exported to assets/models/ia-model.glb
+     (every mesh keeps userData.layer = Rhino layer path, userData.storey = B2…RF, userData.oname);
+   - EAc4 / EAc6 numbers, presets, scoring and overlays (PV, battery, "A" floors): Minh;
+   - EQc3 strategies: Jenifer's list (sheet "IA 3Dmodel interactable building elements", tab EQc3), as coded by Minh.
+   Reused with Minh's permission. Earlier version: https://lycongminh197.github.io/ia-energy-model
 
-   Adapted for the class site (Dec 2026):
-   - local three.js r128 (assets/vendor), no CDN; site palette (greens / neutral greys);
-   - wrapped in an API (window.IAModel) instead of a full page;
-   - panel ids replaced by data-mm="..." attributes so the controls can be drawn inside our page;
-   - section 5 ("credit overlays") is ours: highlights for the other 9 class credits.
+   Adapted for the class site:
+   - local three.js r128 (assets/vendor); site palette and class names (ex-*, mm-*), no page of its own;
+   - wrapped in an API (window.IAModel); panels drawn with data-mm="..." hooks inside our page;
+   - section 5 is ours: views, text and a few schematic overlays for the credits still waiting for input.
 
-   TO SWAP IN MINH'S UPDATED HTML: replace sections 1 (data), 2 (scoring), 3 (panel) and 4 (scene)
-   with his new code, keeping the data-mm hooks and the names used by sections 5–6
-   (scene, camera, controls, mats, floorMeshes, pvGroups, battery, tags, prism, P, goView, VIEWS).
+   TO UPDATE THE MODEL: replace assets/models/ia-model.glb with Minh's new model/ia-model.glb.
+   Layers relied on (by name): 02_STRUCTURE, 04_FACADE, 05_ROOF_PV, 06_BRIDGE, 07_CLADDING,
+   08_EQc3_Accessibility (incl. LEED_v5_strategies), 09_EQc2_Occupant_Experience, 10_SSc6_Light_Pollution, 11_MRc1_Material_Reuse.
 
    API (section 6):
      IAModel.mount(container)          -> true if the 3D viewer started, false otherwise (message shown)
      IAModel.highlight(code, mode)     -> select a credit ("EAc4" ...) or null; mode "today" | "proposed"
-     IAModel.renderPanel(code, el)     -> draws Minh's EAc4 / EAc6 controls into el; false for other credits
+     IAModel.renderPanel(code, el)     -> draws the EAc4 / EAc6 / EQc3 tool into el; false for other credits
+     IAModel.hasTool(code)             -> true for EAc4, EAc6, EQc3
      IAModel.set(key, value)           -> "night" (SSc6 day/night)
-     IAModel.energyMode()              -> "today" (Baseline) | "proposed" (B) | null (custom) for EAc4/EAc6
+     IAModel.energyMode()              -> "today" | "proposed" | null (custom) for the active tool credit
      IAModel.describe(code)            -> one-line "what the model shows" text
      IAModel.onChange(fn)              -> called after any control changes the scenario
    ===================================================================== */
 window.IAModel = (function () {
 "use strict";
+var MODEL_URL = "assets/models/ia-model.glb";
+var MODEL_BYTES = 2606788;
 
 /* ------------------------------------------------------------ 1. DATA (Minh) */
-var A_M2 = 1840.3;                       // 4F + 5F + 6F (massing model)
-var GFA = 7158.31;                       // published total floor area
-var KWP_PER_M2 = 0.1575, YIELD = 1005;   // assumptions (see notes)
+var A_M2 = 1840.3, GFA = 7158.31, KWP_PER_M2 = 0.1575, YIELD = 1005;
 var REQ1 = A_M2*10.8/1000, REQ2 = A_M2*21.6/1000;
 var CASES = { low:{eui:79}, high:{eui:158} };
 for (var k in CASES){ var cs=CASES[k]; cs.mwh=cs.eui*GFA/1000; cs.peak=cs.mwh*1000/(8760*0.35); }
@@ -68,9 +70,55 @@ function presetMatch(){
   return null;
 }
 
-/* ------------------------------------------------------------ 3. PANEL (Minh's controls, drawn into our page) */
+/* ------------------------------------------------------------ 2b. EQc3 (Jenifer's strategies, from Minh's package)
+   src 'J' = Jenifer's 11 strategies, her wording and order; her rule sets the point (10 on).
+   src 'X' = optional extra LEED options, off by default, never part of her score.
+   v = advisory LEED v5 check: yes | cond (meets LEED if…) | no (not a LEED item). Positions are representative. */
+var LS = '08_EQc3_Accessibility::LEED_v5_strategies::';
+var EQ = [
+  {src:'J', id:'route', t:'Alternate accessible route', w:'Ramps and the right-hand lift, 1F', st:'ex', v:'cond', why:'Needs: goes beyond the Taiwan code', layers:['08_EQc3_Accessibility::Ramp_landings','08_EQc3_Accessibility::Turning_space_1500','08_EQc3_Accessibility::Lifts::Cars'], extra:'route', col:0x0072CE, cut:'1F'},
+  {src:'J', id:'entr', t:'Accessible entrance', w:'Main entrance, 1F', st:'ex', v:'no', why:'Code item · see door operators', layers:['08_EQc3_Accessibility::Doors','08_EQc3_Accessibility::Entrance_steps'], col:0x2E7D9A, cut:'1F'},
+  {src:'J', id:'slip', t:'Non-slip flooring and secure area rugs', w:'Stair landings and floor tiles B2 to RF; pebble finish in the 1F outdoor space', st:'ex', v:'yes', why:'', layers:['08_EQc3_Accessibility::Ramp_landings','08_EQc3_Accessibility::Lift_lobby','01_SITE::Landscape::L5_Washed_granite_aggregate', LS+'Fixed_rug_transition_strip'], col:0xB8892B, cut:'1F'},
+  {src:'J', id:'glaz', t:'Safety at full-height glazing', w:'Tall windows · to be discussed', st:'ex', v:'cond', why:'Needs: markers on every tall pane', layers:[LS+'Glazing_markers','04_FACADE::Glass_guards'], col:0x3E8FC9},
+  {src:'J', id:'alrm', t:'Emergency alerts', w:'Fire and emergency alarms in every lift lobby', st:'ex', v:'cond', why:'Needs: strobes as well as sounders', layers:[LS+'Visual_alarms_strobes'], extra:'alarms', col:0xD8412F},
+  {src:'J', id:'risr', t:'Closed risers in stairwells', w:'Staircases B2 to RF', st:'ex', v:'yes', why:'', layers:['08_EQc3_Accessibility::Stair_A','02_STRUCTURE::Stair_B','02_STRUCTURE::Stair_C_to_B1'], col:0x8A6D3B},
+  {src:'J', id:'sign', t:'Multilingual signage', w:'Location to be discussed', st:'ex', v:'yes', why:'', layers:['08_EQc3_Accessibility::Signage'], col:0x005AC0, cut:'1F'},
+  {src:'J', id:'bio', t:'Biophilic environments', w:'9F balcony and the 11F outdoor terrace', st:'ex', v:'cond', why:'Needs: an EQc2 biophilic point', layers:['05_ROOF_PV::Planting'], storeyLayers:[['9F',['04_FACADE::Railings','04_FACADE::Glass_guards']]], col:0x4E8B3A},
+  {src:'J', id:'tact', t:'Multi-sensory guidance', w:'Tactile lift control buttons, in the lift cars', st:'ex', v:'no', why:'Code item · see tactile guide strip', layers:['08_EQc3_Accessibility::Lifts::Cars'], extra:'buttons', col:0x7C4C99, cut:'1F'},
+  {src:'J', id:'wc', t:'All-gender restroom', w:'Renovate the public male and female toilets, 5F · to be discussed', st:'pr', v:'cond', why:'Needs: one on every floor', layers:[LS+'All_gender_restrooms'], only:['5F'], col:0x9C27B0, cut:'5F'},
+  {src:'J', id:'door', t:'Visual contrast', w:'Contrasting colours on doors · to be discussed', st:'pr', v:'cond', why:'Needs: wall and floor contrast too', layers:['08_EQc3_Accessibility::Doors'], col:0xF2C230, cut:'1F'},
+  {src:'X', id:'opr', t:'Touch-free or push-plate door operators', w:'Main entrance', st:'pr', v:'yes', why:'', layers:[LS+'Door_operators'], col:0x1478A0, cut:'1F'},
+  {src:'X', id:'wcall', t:'All-gender restrooms on the other floors', w:'1F–4F and 6F–11F', st:'pr', v:'yes', why:'', layers:[LS+'All_gender_restrooms'], not:['5F'], col:0xB868C8},
+  {src:'X', id:'cont', t:'Wall and floor contrast', w:'Contrasting skirting, 1F lobby', st:'pr', v:'yes', why:'', layers:[LS+'Contrast_skirting'], col:0x1D3F8F, cut:'1F'},
+  {src:'X', id:'nose', t:'Warnings at floor-level changes', w:'Contrasting or photoluminescent stair edges', st:'pr', v:'yes', why:'', layers:[LS+'Floor_level_change_warnings'], col:0x3FBF5A},
+  {src:'X', id:'lact', t:'Lactation pod', w:'Shown on 2F', st:'pr', v:'yes', why:'', layers:[LS+'Lactation_pod'], col:0xE0709A, cut:'2F'},
+  {src:'X', id:'way', t:'Wayfinding signs', w:'1F directory and every lift lobby', st:'pr', v:'yes', why:'', layers:[LS+'Wayfinding_signs'], col:0x00785A},
+  {src:'X', id:'sym', t:'Symbols and diagrams on signs', w:'Pictogram plates beside each sign', st:'pr', v:'yes', why:'', layers:[LS+'Signage_symbols'], col:0xF08C28},
+  {src:'X', id:'path', t:'Tactile guide strip on the path of travel', w:'Along the accessible route', st:'pr', v:'yes', why:'', layers:[LS+'Tactile_guide_path'], col:0xE5B800, cut:'1F'},
+  {src:'X', id:'cblk', t:'Colour blocking at key access spaces', w:'Lift lobby floor', st:'pr', v:'yes', why:'', layers:[LS+'Colour_block_lobby_floor'], col:0x00A0D8, cut:'1F'},
+  {src:'X', id:'tmap', t:'Tactile map', w:'1F lobby', st:'pr', v:'yes', why:'', layers:[LS+'Tactile_map'], col:0x6B4E2E, cut:'1F'}
+];
+var EQJ = EQ.filter(function(s){return s.src==='J';}), EQX = EQ.filter(function(s){return s.src==='X';});
+var eqOn = {}, codeOk = true;
+EQ.forEach(function(s){ eqOn[s.id] = s.src==='J'; });
+function eqToday(){ EQJ.forEach(function(s){ eqOn[s.id] = s.st==='ex'; }); }
+function eqProposed(){ EQJ.forEach(function(s){ eqOn[s.id] = true; }); }
+function eqMode(){
+  var allEx=EQJ.every(function(s){return eqOn[s.id]===(s.st==='ex');}), all=EQJ.every(function(s){return eqOn[s.id];});
+  return allEx?'today':all?'proposed':null;
+}
+function leedOk(s){ return s.v==='yes' || (s.v==='cond' && !(s.id==='wc'&&!eqOn.wcall) && !(s.id==='door'&&!eqOn.cont)); }
+function eqCount(){
+  var j=EQJ.filter(function(s){return eqOn[s.id];}).length;
+  var q=EQ.filter(function(s){return eqOn[s.id] && s.id!=='wcall' && s.id!=='cont' && leedOk(s);});
+  return {j:j, n:q.length, c:q.filter(function(s){return s.v==='cond'&&s.id!=='wc'&&s.id!=='door';}).length};
+}
+
+/* ------------------------------------------------------------ 3. PANELS (Minh's controls, drawn into our page) */
 var panelRoot=null, panelCode=null, listeners=[];
-function fmt(n,d){return n.toLocaleString('en-US',{minimumFractionDigits:d||0,maximumFractionDigits:d||0});}
+function fmt(n,d){return Number(n).toLocaleString('en-US',{minimumFractionDigits:d||0,maximumFractionDigits:d||0});}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function hex(c){return '#'+('000000'+c.toString(16)).slice(-6);}
 function E(id){return panelRoot?panelRoot.querySelector('[data-mm="'+id+'"]'):null;}
 function T(id,v){var e=E(id); if(e) e.textContent=v;}
 function H(id,v){var e=E(id); if(e) e.innerHTML=v;}
@@ -80,7 +128,16 @@ function chip(group,v,label){return '<button type="button" class="mm-chip" data-
 function sw(key,title,help,extra){return '<div class="mm-row"><div class="mm-txt"><b>'+title+'</b><span class="mm-help">'+help+'</span>'+(extra||'')+'</div><button type="button" class="mm-switch" role="switch" data-mm-switch="'+key+'" aria-checked="false" aria-label="'+title.replace(/<[^>]+>/g,'')+'"></button></div>';}
 var ENERGY_FIELD='<div class="mm-field"><div class="mm-label">Building energy use</div><div class="mm-chips" role="group" aria-label="Energy use case">'+chip('energy','low','Low · 566 MWh/yr')+chip('energy','high','High · 1,131 MWh/yr')+'</div><p class="mm-help">Low: average of Taiwan universities (79 kWh/m²·yr). High: Taiwan office average (158 kWh/m²·yr).</p></div>';
 var PRESET_FIELD='<div class="mm-field"><div class="mm-label">Start from a strategy</div><div class="mm-chips" role="group" aria-label="Strategy presets">'+chip('preset','base','Baseline')+chip('preset','a','A · On-site max')+chip('preset','b','B · Recommended')+'</div></div>';
-var NOTES='<details class="mm-notes"><summary>How Minh\'s numbers work</summary><p>A = 4F + 5F + 6F = 1,840 m², so 2 Tier 1 points need 39.8 kWp. PV: 0.1575 kWp per m² of roof and 1,005 kWh per kWp per year (Taipei, 2025). Peak demand assumes a 0.35 load factor: 184 kW (low) or 369 kW (high). The battery 72-hour check is conservative and assumes no sun.</p><p>Teaching estimates on a massing model, not a LEED submission. Panels are drawn schematically.</p><p>Sources: U.S. Green Building Council (2026), EAc4 pp. 319–335, EAc6 pp. 349–356; Taiwan Power Company (n.d.-a, n.d.-c); Wang (2016); Chang et al. (2025); Hsiao Li-Jen Architect &amp; Associates (2019).</p></details>';
+var NOTES='<details class="mm-notes"><summary>How Minh\'s numbers work</summary><p>A = 4F + 5F + 6F = 1,840 m², so 2 Tier 1 points need 39.8 kWp. PV: 0.1575 kWp per m² of roof and 1,005 kWh per kWp per year (Taipei, 2025). Peak demand assumes a 0.35 load factor: 184 kW (low) or 369 kW (high). The battery 72-hour check is conservative and assumes no sun.</p><p>Teaching estimates, not a LEED submission. Panels are drawn schematically on the real roof outline.</p><p>Sources: U.S. Green Building Council (2026), EAc4 pp. 319–335, EAc6 pp. 349–356; Taiwan Power Company (n.d.-a, n.d.-c); Wang (2016); Chang et al. (2025); Hsiao Li-Jen Architect &amp; Associates (2019).</p></details>';
+
+function eqRow(s,i){
+  var v = s.src==='X' ? '' : s.v==='yes' ? '<span class="mm-tg ok">Meets LEED</span>' : s.v==='cond' ? '<span class="mm-tg tbd">Meets LEED if…</span>' : '<span class="mm-tg ex">Not a LEED item</span>';
+  return '<div class="mm-row mm-eq"><i class="mm-dot" style="background:'+hex(s.col)+'" aria-hidden="true"></i><div class="mm-txt"><b>'+(s.src==='J'?(i+1)+'. ':'')+esc(s.t)+'</b>'+
+    '<span class="mm-tags"><span class="mm-tg '+(s.st==='ex'?'is':'pr')+'">'+(s.st==='ex'?'Existing':'Proposed')+'</span>'+v+'</span>'+
+    '<span class="mm-help">'+esc(s.w)+' · <button type="button" class="mm-go" data-mm-go="'+s.id+'">Show</button></span>'+
+    (s.why?'<span class="mm-help mm-why">'+esc(s.why)+'</span>':'')+'</div>'+
+    '<button type="button" class="mm-switch" role="switch" data-mm-eq="'+s.id+'" aria-checked="false" aria-label="'+esc(s.t)+'"></button></div>';
+}
 
 function panelHTML(code){
   if(code==='EAc4') return '<div class="mm" data-mm-panel="EAc4">'+
@@ -106,6 +163,16 @@ function panelHTML(code){
     sw('isl','Option 4 · Power resilience','On-site PV + battery keep 3 kW of critical loads on for 72 h, islanded from the grid.','<div class="mm-status" data-mm="isl-status"></div>')+
     sw('outage','Simulate a power cut','Shows what stays on in the model when the grid goes down.')+
     NOTES+'</div>';
+  if(code==='EQc3') return '<div class="mm" data-mm-panel="EQc3">'+
+    '<div class="mm-score"><div><div class="mm-sub">Jenifer’s strategies on</div><div class="mm-big" data-mm="eqn">0<small> / 10 needed</small></div></div><div class="mm-right"><div class="mm-sub">Points</div><div class="mm-big" data-mm="eqpts">0<small> / 1</small></div></div></div>'+
+    '<div class="mm-bar mm-eqbar" data-mm="eqbar" aria-hidden="true"></div><p class="mm-help" data-mm="eqhelp"></p>'+
+    '<div class="mm-field"><div class="mm-label">Jenifer’s strategies</div>'+
+    '<div class="mm-row"><div class="mm-txt"><b>Meets Taiwan’s accessibility code</b><span class="mm-help">Required before any strategy counts.</span></div><button type="button" class="mm-switch" role="switch" data-mm-code="1" aria-checked="true" aria-label="Meets Taiwan’s accessibility code"></button></div>'+
+    EQJ.map(eqRow).join('')+'</div>'+
+    '<div class="mm-field"><div class="mm-label">LEED v5 check <span class="mm-val" data-mm="leedn"></span></div><p class="mm-help" data-mm="leedhelp"></p></div>'+
+    '<details class="mm-notes"><summary>Extra LEED options (not in Jenifer’s sheet)</summary><p class="mm-help">Off by default. They don’t change Jenifer’s score, only the LEED check.</p>'+EQX.map(eqRow).join('')+'</details>'+
+    '<details class="mm-notes"><summary>About this list</summary><p>Strategies, wording and locations: Jenifer (class sheet, tab EQc3). The rule of 10 sets the point. The LEED check is advisory, against the LEED v5 BD+C Reference Guide (July 2026). Positions of the additions (restrooms, alarms, signs, pod) are representative, not surveyed.</p></details>'+
+    '</div>';
   return '';
 }
 
@@ -114,7 +181,7 @@ function render(){
   var maxT2=Math.max(0,Math.floor(100-p+0.999)); if(state.t2>maxT2) state.t2=maxT2;
   var maxT3=Math.max(0,Math.ceil(100-p-state.t2)); if(state.t3>maxT3) state.t3=maxT3;
   s=score();
-  if(panelRoot){
+  if(panelRoot && panelCode!=='EQc3'){
     var r2=panelRoot.querySelector('[data-mm-range="t2"]'), r3=panelRoot.querySelector('[data-mm-range="t3"]'), rb=panelRoot.querySelector('[data-mm-range="bat"]');
     if(r2){r2.max=maxT2; r2.value=state.t2;} if(r3){r3.max=maxT3; r3.value=state.t3;} if(rb) rb.value=state.bat;
     T('o-t2',state.t2+'%'); T('o-t3',state.t3+'%'); T('o-bat',state.bat+' kWh');
@@ -124,7 +191,7 @@ function render(){
     T('s-kwp',fmt(s.kwp,1)); T('s-mwh',fmt(s.kwp*YIELD/1000,1)); T('s-pct',fmt(p,1)+'%');
     T('t1pts',s.t1+(s.t1===1?' pt':' pts'));
     var h;
-    if(state.pv===0) h='No on-site generation. Target for 2 points: '+fmt(REQ2,1)+' kWp (A × 21.6 W/m²).';
+    if(state.pv===0) h='No on-site generation. Target for 2 points: '+fmt(REQ2,1)+' kWp (A × 21.6 W/m²). The orange areas are the roof space still free.';
     else if(s.cap===2) h='Meets the capacity target of '+fmt(REQ2,1)+' kWp, so 2 points even though it covers only '+fmt(p,1)+'% of the energy.';
     else if(s.cap===1) h='Meets the 1-point target of '+fmt(REQ1,1)+' kWp; 2 points need '+fmt(REQ2,1)+' kWp.';
     else h='Main roof alone gives '+fmt(s.kwp,1)+' kWp, just under the 1-point target of '+fmt(REQ1,1)+' kWp.';
@@ -158,18 +225,31 @@ function render(){
     if(g){ g.className='mm-pill '+(s.gate?'ok':'no'); g.textContent='Platinum renewable gate: '+(s.gate?'met':'not met'); }
     T('gatehelp', s.gate ? 'Tiers 1–3 together cover 100% of annual site energy.' : 'Renewables cover '+fmt(cov,1)+'% of annual site energy; Platinum needs 100% from Tiers 1–3 combined.');
   }
+  if(panelRoot && panelCode==='EQc3'){
+    var q=eqCount(), pts=codeOk&&q.j>=10?1:0;
+    H('eqn',q.j+'<small> / 10 needed</small>'); H('eqpts',pts+'<small> / 1</small>');
+    H('eqbar',EQJ.map(function(x){return '<div style="flex:1;margin-right:2px;background:'+(eqOn[x.id]?hex(x.col):'transparent')+'"></div>';}).join(''));
+    T('eqhelp', !codeOk?'Needs local code compliance first.':pts?'Point earned: 10 or more of Jenifer’s strategies are on.':(10-q.j)+' more needed for the point.');
+    T('leedn',q.n+' of 10');
+    T('leedhelp', q.n>=10 ? (q.n-q.c>=10?'Passes the LEED v5 check.':'Passes LEED if the '+q.c+' “if…” items are met.') : 'Short by '+(10-q.n)+' under LEED v5. See the extra options below.');
+    panelRoot.querySelectorAll('[data-mm-eq]').forEach(function(b){b.setAttribute('aria-checked',String(!!eqOn[b.getAttribute('data-mm-eq')]));});
+    var cb=panelRoot.querySelector('[data-mm-code]'); if(cb) cb.setAttribute('aria-checked',String(codeOk));
+  }
   applyScene(s);
   listeners.forEach(function(fn){ try{fn();}catch(e){console.error(e);} });
 }
 
 function bindPanel(root){
   root.addEventListener('click',function(ev){
-    var b=ev.target.closest('[data-mm-group],[data-mm-switch]'); if(!b||!root.contains(b)) return;
+    var b=ev.target.closest('[data-mm-group],[data-mm-switch],[data-mm-eq],[data-mm-code],[data-mm-go]'); if(!b||!root.contains(b)) return;
     var g=b.getAttribute('data-mm-group');
     if(g==='energy') state.energy=b.getAttribute('data-v');
-    else if(g==='pv') state.pv=+b.getAttribute('data-v');
+    else if(g==='pv'){ state.pv=+b.getAttribute('data-v'); goView('roof'); }
     else if(g==='preset'){ var pr=PRESETS[b.getAttribute('data-v')]; for(var f in pr) state[f]=pr[f]; }
-    else if(b.hasAttribute('data-mm-switch')){ var n=b.getAttribute('data-mm-switch'); state[n]=!state[n]; }
+    else if(b.hasAttribute('data-mm-switch')){ var n=b.getAttribute('data-mm-switch'); state[n]=!state[n]; if((n==='outage'||n==='afloors')&&state[n]) goView('overview'); }
+    else if(b.hasAttribute('data-mm-eq')){ var id=b.getAttribute('data-mm-eq'); eqOn[id]=!eqOn[id]; }
+    else if(b.hasAttribute('data-mm-code')) codeOk=!codeOk;
+    else if(b.hasAttribute('data-mm-go')){ showStrategy(b.getAttribute('data-mm-go')); return; }
     render();
   });
   root.addEventListener('input',function(ev){
@@ -178,184 +258,105 @@ function bindPanel(root){
   });
 }
 
-/* ------------------------------------------------------------ 4. SCENE (Minh's massing, restyled) */
-var THREE=window.THREE, host, wrapEl, tagsEl, bannerEl, legendEl, scene, camera, renderer, controls, hemi, sun, canopyLight;
-var mats={}, floorMeshes=[], pvGroups=[], battery, batteryEdge, coreMesh, tags=[], viewAnim=null, ground, tankMeshes=[], plantMeshes=[];
+/* ------------------------------------------------------------ 4. SCENE (Minh's Rhino model) */
+var THREE=window.THREE, host, wrapEl, tagsEl, bannerEl, legendEl, cutEl, loadEl;
+var scene, camera, renderer, controls, hemi, sun, fill, cutPlane, viewAnim=null, built=false;
 var CX=18.5, CY=7.6;
 function P(x,y){return [x/1000-CX, y/1000-CY];}
-function $q(sel){return wrapEl.querySelector(sel);}
+function W(x,y,z){return new THREE.Vector3(x/1000-CX, z/1000, -(y/1000-CY));}
+var LEVELS=[['B2',-7.9],['B1',-3.7],['1F',0.5],['2F',5.7],['3F',9.9],['4F',14.1],['5F',18.3],['6F',22.5],['7F',26.7],['8F',30.8],['9F',34.9],['10F',39.0],['11F',43.0],['RF',48.3]];
+var LV={}; LEVELS.forEach(function(l){LV[l[0]]=l[1];});
+var L={B2:-7600,B1:-3800,1:500,2:5700,3:9900,4:14100,5:18300,6:22500,7:26700,8:30800,9:34900,10:39000,11:43000,R:48300};
 
-function shapeFrom(pts,holes){
-  var s=new THREE.Shape();
-  pts.forEach(function(p,i){var q=P(p[0],p[1]); if(i)s.lineTo(q[0],q[1]); else s.moveTo(q[0],q[1]);});
-  (holes||[]).forEach(function(h){var path=new THREE.Path(); h.forEach(function(p,i){var q=P(p[0],p[1]); if(i)path.lineTo(q[0],q[1]); else path.moveTo(q[0],q[1]);}); s.holes.push(path);});
-  return s;
-}
-/* opts.parent added (ours) so overlays can live in their own groups */
-function prism(pts,z0,z1,mat,opts){
-  opts=opts||{}; var parent=opts.parent||scene;
-  var g=new THREE.ExtrudeGeometry(shapeFrom(pts,opts.holes),{depth:(z1-z0)/1000,bevelEnabled:false});
-  g.rotateX(-Math.PI/2); g.translate(0,z0/1000,0);
-  var m=new THREE.Mesh(g,mat); parent.add(m);
-  if(opts.edges!==false){var e=new THREE.LineSegments(new THREE.EdgesGeometry(g,25),opts.edgeMat||mats.edge); parent.add(e); m.userData.edge=e;}
-  return m;
-}
-function wallRing(pts,t,z0,z1,mat){
-  for(var i=0;i<pts.length;i++){
-    var a=P(pts[i][0],pts[i][1]), b=P(pts[(i+1)%pts.length][0],pts[(i+1)%pts.length][1]);
-    var dx=b[0]-a[0], dy=b[1]-a[1], L=Math.hypot(dx,dy);
-    var m=new THREE.Mesh(new THREE.BoxGeometry(L,(z1-z0)/1000,t/1000),mat);
-    m.position.set((a[0]+b[0])/2,(z0+z1)/2000,-(a[1]+b[1])/2);
-    m.rotation.y=Math.atan2(dy,dx);
-    scene.add(m);
-  }
-}
-function inPoly(x,y,pts){var c=false;for(var i=0,j=pts.length-1;i<pts.length;j=i++){var xi=pts[i][0],yi=pts[i][1],xj=pts[j][0],yj=pts[j][1];if(((yi>y)!==(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi))c=!c;}return c;}
+/* Palette: site greens / neutral greys; category colours as on the rest of the site. */
+var C = { bg:0xEEF3EF, night:0x16211C, outage:0x1F2A25, accent:0x2F6B4F, accentSoft:0x7FBF98,
+  LT:0x43629A, SS:0x4A7230, WE:0x1F7386, EA:0xB45309, MR:0x6B4A3A, EQ:0x7C4C99, bad:0xA33A2B, flood:0x2F5596, warm:0xFFD98A, grey:0xB9C2BD };
 
-function panelGroup(zone,holes,z,label,withPosts){
-  var grp=new THREE.Group(), mw=2000, mh=1000, pitch=1330, list=[];
-  var xs=zone.map(function(p){return p[0];}), ys=zone.map(function(p){return p[1];});
-  var x0=Math.min.apply(null,xs)+300, x1=Math.max.apply(null,xs)-300, y0=Math.min.apply(null,ys)+300, y1=Math.max.apply(null,ys)-300;
-  for(var y=y0;y+mh<=y1;y+=pitch){
-    for(var x=x0;x+mw<=x1;x+=mw+60){
-      var cs=[[x,y],[x+mw,y],[x+mw,y+mh],[x,y+mh],[x+mw/2,y+mh/2]], ok=true, h;
-      for(var c=0;c<cs.length&&ok;c++){ if(!inPoly(cs[c][0],cs[c][1],zone)) ok=false; for(h=0;h<holes.length&&ok;h++){ if(inPoly(cs[c][0],cs[c][1],holes[h])) ok=false; } }
-      for(h=0;h<holes.length&&ok;h++){ holes[h].forEach(function(q){ if(q[0]>x&&q[0]<x+mw&&q[1]>y&&q[1]<y+mh) ok=false; }); }
-      if(ok) list.push([x+mw/2,y+mh/2]);
-    }
-  }
-  var geo=new THREE.BoxGeometry(mw/1000,0.05,mh/1000);
-  var inst=new THREE.InstancedMesh(geo,mats.pv,list.length), m4=new THREE.Matrix4(), q=new THREE.Quaternion().setFromEuler(new THREE.Euler(0.17,0,0)), sc=new THREE.Vector3(1,1,1);
-  list.forEach(function(c,i){var p=P(c[0],c[1]); m4.compose(new THREE.Vector3(p[0],z/1000+0.35,-p[1]),q,sc); inst.setMatrixAt(i,m4);});
-  grp.add(inst);
-  if(withPosts){
-    var pg=new THREE.BoxGeometry(0.15,(z-43300)/1000,0.15);
-    holesPosts(withPosts).forEach(function(pt){var p=P(pt[0],pt[1]); var m=new THREE.Mesh(pg,mats.post); m.position.set(p[0],(z+43300)/2000,-p[1]); grp.add(m);});
-  }
-  scene.add(grp); grp.userData.count=list.length; return grp;
+function lam(c,o){return new THREE.MeshLambertMaterial(Object.assign({color:c, side:THREE.DoubleSide}, o||{}));}
+function fade(c,op){return lam(c,{transparent:true,opacity:op,depthWrite:false});}
+var M={}, hlCache={};
+/* drawn over the greyed-out building (for parts hidden inside it, e.g. restrooms) */
+function onTop(c){ var k='top'+c; return hlCache[k] || (hlCache[k]=lam(c,{emissive:new THREE.Color(c).multiplyScalar(0.25),transparent:true,opacity:0.92,depthTest:false})); }
+function HL(c){ return hlCache[c] || (hlCache[c]=lam(c,{emissive:new THREE.Color(c).multiplyScalar(0.18)})); }
+var meshes=[], curves=[];
+function byLayer(prefixes,storeys){
+  return meshes.filter(function(m){ var l=m.userData.layer;
+    return prefixes.some(function(p){return l===p||l.indexOf(p+'::')===0;}) && (!storeys||storeys.indexOf(m.userData.storey)>=0); });
 }
-function holesPosts(rects){
-  var pts=[]; rects.forEach(function(r){var xs=r.map(function(p){return p[0];}),ys=r.map(function(p){return p[1];});var a=Math.min.apply(null,xs),b=Math.max.apply(null,xs),c=Math.min.apply(null,ys),d=Math.max.apply(null,ys);
-    for(var x=a;x<=b+1;x+=(b-a)/Math.max(1,Math.round((b-a)/5000))){pts.push([x,c]);pts.push([x,d]);}}); return pts;
-}
-function tag(text,x,y,z,cls){var el=document.createElement('div'); el.className='ex-tag'+(cls?' '+cls:''); el.textContent=text; el.hidden=true; tagsEl.appendChild(el); var t={el:el,pos:new THREE.Vector3(x,y,z),show:false}; tags.push(t); return t;}
-
-/* Palette: site greens / neutral greys (Minh's original used orange, slate and mauve). */
-var C = { bg:0xEEF3EF, night:0x16211C, outage:0x1F2A25, ground:0xDFE8E1, edge:0x8FA39A, accent:0x2F6B4F, accentSoft:0x7FBF98,
-  LT:0x43629A, SS:0x4A7230, WE:0x1F7386, EA:0xB45309, MR:0x6B4A3A, EQ:0x7C4C99, bad:0xA33A2B, flood:0x2F5596, warm:0xFFD98A };
 
 function build(){
   scene=new THREE.Scene();
   scene.background=new THREE.Color(C.bg);
-  scene.fog=new THREE.Fog(C.bg,170,340);
-  camera=new THREE.PerspectiveCamera(35,1,0.5,1200);
+  camera=new THREE.PerspectiveCamera(35,1,0.5,1500);
   renderer=new THREE.WebGLRenderer({antialias:true});
   renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
-  host.innerHTML=''; host.appendChild(renderer.domElement);
+  host.appendChild(renderer.domElement);
+  cutPlane=new THREE.Plane(new THREE.Vector3(0,-1,0),1000);
+  renderer.clippingPlanes=[cutPlane];
   controls=new THREE.OrbitControls(camera,renderer.domElement);
-  controls.enableDamping=true; controls.dampingFactor=0.08; controls.maxPolarAngle=Math.PI*0.495; controls.minDistance=12; controls.maxDistance=320;
+  controls.enableDamping=true; controls.dampingFactor=0.08; controls.maxPolarAngle=Math.PI*0.495; controls.minDistance=4; controls.maxDistance=360;
   /* Site pattern (hero3d.js): the wheel scrolls the page until the visitor clicks the model. */
   controls.enableZoom=false;
   host.addEventListener('pointerdown',function(){controls.enableZoom=true;});
   host.addEventListener('pointerleave',function(){controls.enableZoom=false;});
   controls.addEventListener('start',function(){viewAnim=null;});
 
-  hemi=new THREE.HemisphereLight(0xFFFFFF,0xB8C4BC,0.85); scene.add(hemi);
-  sun=new THREE.DirectionalLight(0xFFF4E2,0.6); sun.position.set(-25,90,85); scene.add(sun);
-  canopyLight=new THREE.PointLight(C.warm,0,26,1.6); scene.add(canopyLight);
+  hemi=new THREE.HemisphereLight(0xFFFFFF,0xB8C4BC,0.9); scene.add(hemi);
+  sun=new THREE.DirectionalLight(0xFFF4E2,0.65); sun.position.set(-40,90,70); scene.add(sun);
+  fill=new THREE.DirectionalLight(0xDDE8FF,0.25); fill.position.set(60,30,-50); scene.add(fill);
 
-  function lam(c){return new THREE.MeshLambertMaterial({color:c});}
-  mats.floor=lam(0xF7F8F6);
-  mats.floorA=lam(0x9ED3B2);
-  mats.dark=lam(0x2E3A35);
-  mats.core=lam(0xE2E8E4);
-  mats.coreOn=new THREE.MeshBasicMaterial({color:C.accentSoft});
-  mats.slab=lam(0xFFFFFF);
-  mats.screen=new THREE.MeshLambertMaterial({color:0xFFFFFF,transparent:true,opacity:0.6});
-  mats.ground=new THREE.MeshBasicMaterial({color:C.ground});
-  mats.plant=lam(0xA9CFAE);
-  mats.tank=lam(0xFFFFFF);
-  mats.pv=new THREE.MeshLambertMaterial({color:0x22433A,emissive:0x0E241D});
-  mats.post=lam(0x8FA39A);
-  mats.bat=new THREE.MeshLambertMaterial({color:C.accent,emissive:0x123826});
-  mats.bridge=lam(0xFFFFFF);
-  mats.edge=new THREE.LineBasicMaterial({color:C.edge});
-  mats.edgeA=new THREE.LineBasicMaterial({color:C.accent});
-  mats.edgeDark=new THREE.LineBasicMaterial({color:0x4A5A52});
-
-  var W=-650,S=-700,E=37650,E5=29200,TX=1830,TY=8830;
-  function full(N){return [[W,S],[E,S],[E,N],[TX,N],[TX,TY],[W,TY]];}
-  var F2=[[W,S],[E5,S],[E5,15500],[TX,15500],[TX,TY],[W,TY]];
-  var F3=[[W,S],[E5,S],[E5,5600],[E,5600],[E,15500],[TX,15500],[TX,TY],[W,TY]];
-  var F4=full(15500), F5=full(15900);
-  var F7=[[W,S],[E5,S],[E5,3200],[E,3200],[E,15900],[TX,15900],[TX,TY],[W,TY]];
-  var F8=[[W,S],[E5,S],[E5,2700],[E,2700],[E,15900],[TX,15900],[TX,TY],[W,TY]];
-  var F9=[[W,S],[E,S],[E,15900],[32600,15900],[32600,14600],[11700,14600],[11700,11500],[8060,11500],[8060,15900],[TX,15900],[TX,TY],[W,TY]];
-  var F10=[[W,S],[E,S],[E,15900],[11700,15900],[11700,11500],[8060,11500],[8060,15900],[TX,15900],[TX,TY],[W,TY]];
-  var F11=[[W,S],[23400,S],[23400,8860],[W,8860]];
-  var STB=[[33400,8000],[37800,8000],[37800,16000],[33400,16000]];
-  var RTS=[[W,S],[8090,S],[8090,3390],[7900,3390],[7900,6370],[6330,6370],[6330,8860],[W,8860]];
-  var G1_CORE=[[W,-500],[9170,-500],[9170,8730],[W,8730]];
-  var G1_STC=[[5410,8920],[9950,8920],[9950,14870],[5410,14870]];
-  var G1_SHOP=[[11900,200],[29250,200],[29250,13150],[28260,13150],[28260,14560],[25070,14560],[25070,13150],[11900,13150]];
-  var BAS=[[-890,-400],[37460,-400],[37460,15360],[5070,15360],[5070,14000],[-890,14000]];
-  var GRD=[[-2100,-4650],[43000,-11080],[43000,19000],[-2100,19000]];
-  GEO={BAS:BAS,RTS:RTS,STB:STB,F5:F5,T11:null,P1:null,P2:null};
-
-  ground=prism(GRD,-200,0,mats.ground,{edgeMat:mats.edge});
-  var SL=[[500,BAS],[5700,F2],[9900,F3],[14100,F4],[18300,F5],[22500,F5],[26700,F5],[30800,F7],[34900,F5],[39000,F10],[43000,F5],[48300,F11]];
-  SL.forEach(function(s){prism(s[1],s[0]-200,s[0],mats.slab,{edgeMat:mats.edge});});
-  prism([[6620,15500],[20860,15500],[20860,16850],[6620,16850]],13900,14100,mats.slab);
-
-  coreMesh=prism(G1_CORE,500,5500,mats.core);
-  floorMeshes.push({m:coreMesh,a:false,core:true,crit:true,level:1});
-  floorMeshes.push({m:prism(G1_STC,500,5500,mats.floor),a:false,level:1});
-  floorMeshes.push({m:prism(G1_SHOP,500,5500,mats.floor),a:false,level:1});
-  var FL=[[5700,9700,F2,false],[9900,13900,F3,false],[14100,18100,F4,true],[18300,22300,F5,true],[22500,26500,F5,true],[26700,30600,F7,false],[30800,34700,F8,false],[34900,38800,F9,false],[39000,42800,F10,false],[43000,48050,F11,false]];
-  FL.forEach(function(f,i){floorMeshes.push({m:prism(f[2],f[0],f[1],mats.floor),a:f[3],level:i+2});});
-  floorMeshes.push({m:prism(STB,43000,45700,mats.core),a:false,core:true,level:12,roofCore:true});
-  floorMeshes.push({m:prism(RTS,48300,50900,mats.core),a:false,core:true,level:12,roofCore:true});
-  prism(STB,45700,45900,mats.slab); prism(RTS,50900,51100,mats.slab);
-  wallRing(F5,200,43000,44200,mats.screen);
-  wallRing(F11,150,48300,51100,mats.screen);
-
-  var TANK_L=[[13700,920],[18900,920],[18900,4000],[13700,4000]], TANK_S=[[9440,920],[12640,920],[12640,2080],[9440,2080]];
-  tankMeshes.push(prism(TANK_L,48300,50300,mats.tank), prism(TANK_S,48300,49800,mats.tank));
-  var P1=[[2310,10630],[32540,10630],[32540,15070],[2310,15070]], P2=[[25300,220],[36720,220],[36720,7300],[25300,7300]];
-  plantMeshes.push(prism(P1,43000,43300,mats.plant,{edges:false}), prism(P2,43000,43300,mats.plant,{edges:false}));
-  GEO.P1=P1; GEO.P2=P2;
-
-  var XB=40200;
-  [14100,18300,22500,26700,30800,34900,39000].forEach(function(z){prism([[E,1300],[XB,1300],[XB,3500],[E,3500]],z-200,z,mats.bridge);});
-  prism([[29200,4400],[36900,1200],[XB,1200],[XB,3000],[36900,3000],[29200,5600]],9700,9900,mats.bridge);
-
-  var RFN=[[8090,S+150],[23250,S+150],[23250,8710],[6330,8710],[6330,6370],[7900,6370],[7900,3390],[8090,3390]];
-  var T11=[[23400,S+200],[E-200,S+200],[E-200,8000],[33400,8000],[33400,15700],[TX+200,15700],[TX+200,8860],[23400,8860]];
-  GEO.RFN=RFN; GEO.T11=T11;
-  pvGroups[1]=panelGroup(RFN,[TANK_L,TANK_S],48300,'Main roof',null);
-  pvGroups[2]=panelGroup(T11,[P1,P2],43000,'Terrace',null);
-  pvGroups[3]=new THREE.Group(); scene.add(pvGroups[3]);
-  var pg1=panelGroup(P1,[],46000,'Pergola',[P1]), pg2=panelGroup(P2,[],46000,'Pergola',[P2]);
-  scene.remove(pg1); scene.remove(pg2); pvGroups[3].add(pg1); pvGroups[3].add(pg2);
-
-  battery=new THREE.Mesh(new THREE.BoxGeometry(1,2.2,1.4),mats.bat); scene.add(battery);
-  batteryEdge=new THREE.LineSegments(new THREE.EdgesGeometry(battery.geometry),mats.edgeA); battery.add(batteryEdge);
-  var bp=P(31000,-3200); battery.userData.base=[bp[0],-bp[1]];
-
-  var q=P(15500,4500); tags.rf=tag('Main roof · ≈125 m²',q[0],52.2,-q[1]);
-  q=P(30500,4000); tags.ter=tag('11F terrace · ≈128 m²',q[0],45.2,-q[1]);
-  q=P(17000,12800); tags.per=tag('Pergola over planting · ≈215 m²',q[0],47.6,-q[1]);
-  tags.bat=tag('Battery',0,0,0);
-  q=P(-650,7000); tags.a=tag('A = 4F + 5F + 6F = 1,840 m²',q[0]-1,23.5,-q[1],'warm');
-  q=P(4200,4000); tags.crit=tag('Critical loads on · 3 kW',q[0],6.2,-q[1],'warm');
-
-  buildOverlays();
+  M.ghost=lam(0xC5D0CA,{transparent:true,opacity:0.16,depthWrite:false});
+  M.dark=lam(0x2E3A35);
+  M.pv=lam(0x1F3E58,{emissive:0x0B1A26});
+  M.post=lam(0x8FA39A);
+  M.bat=lam(C.accent,{emissive:0x123826});
+  M.zone=lam(0xF29A2E,{transparent:true,opacity:0.55});
+  M.crit=lam(0x9BE0B4,{emissive:0x2F7A55});
+  M.alarm=lam(0xE2412E,{emissive:0xB0200C,depthTest:false,transparent:true,opacity:0.95});
+  M.btn=lam(0xF2C230,{emissive:0x6B5200,depthTest:false,transparent:true,opacity:0.95});
 
   var ro=new ResizeObserver(resize); ro.observe(host); resize();
   goView('overview',true);
   animate();
+  loadModel();
 }
-var GEO={};
+
+function loadModel(){
+  var bar=loadEl.querySelector('.ex-prog i'), txt=loadEl.querySelector('.ex-prog-t');
+  function progress(got,tot){ if(bar) bar.style.width=Math.min(100,got/tot*100)+'%'; if(txt) txt.textContent=fmt(got/1e6,1)+' of '+fmt(tot/1e6,1)+' MB'; }
+  fetch(MODEL_URL).then(function(res){
+    if(!res.ok) throw new Error('HTTP '+res.status);
+    var tot=+res.headers.get('Content-Length')||MODEL_BYTES;
+    if(!res.body||!res.body.getReader) return res.arrayBuffer();
+    var rd=res.body.getReader(), parts=[], got=0;
+    function pump(){ return rd.read().then(function(r){ if(r.done) return new Blob(parts).arrayBuffer(); parts.push(r.value); got+=r.value.length; progress(got,tot); return pump(); }); }
+    return pump();
+  }).then(function(ab){
+    return new Promise(function(ok,no){ new THREE.GLTFLoader().parse(ab,'',ok,no); });
+  }).then(function(gltf){
+    gltf.scene.traverse(function(o){
+      if(!o.isMesh) return;
+      var src=o.material, g=o.geometry.index?o.geometry.toNonIndexed():o.geometry;
+      g.computeVertexNormals(); o.geometry=g;
+      var mat=lam(src.color.getHex(), src.transparent?{transparent:true,opacity:src.opacity,depthWrite:false}:{});
+      o.material=mat; var u=o.userData; u.base=mat; u.layer=u.layer||'';
+      if(!u.storey){ g.computeBoundingBox(); var y=(g.boundingBox.min.y+g.boundingBox.max.y)/2, s='B2'; LEVELS.forEach(function(l){ if(y>=l[1]-0.2) s=l[0]; }); u.storey=s; }
+      /* ours: the EQc3 "LEED_v5_strategies" additions only appear with EQc3 */
+      u.defVis=!u.hidden && u.layer.indexOf('Storeys_replaced_by_detail')<0 && u.layer.indexOf('LEED_v5_strategies')<0;
+      meshes.push(o);
+    });
+    scene.add(gltf.scene);
+    curves=((gltf.parser.json.extras||{}).curves)||[];
+    buildOverlays();
+    built=true;
+    loadEl.hidden=true;
+    render();
+    if(active) goView(creditView(active),false);
+  }).catch(function(err){
+    console.error(err);
+    loadEl.innerHTML='<div class="ex-fail">The 3D model could not load. Reload the page to try again; the credit list and panel still work.</div>';
+  });
+}
 
 function resize(){
   var w=host.clientWidth||1, h=host.clientHeight||1;
@@ -363,17 +364,31 @@ function resize(){
 }
 var VIEWS={
   overview:{p:[78,62,96],t:[0,22,0]},
-  roof:{p:[24,98,52],t:[0,44,0]},
-  street:{p:[38,5,52],t:[0,20,0]}
+  roof:{p:[30,100,58],t:[0,44,0]},
+  street:{p:[30,10,60],t:[0,6,0]},
+  battery:{p:[36,14,34],t:[12,2,10]},
+  lobby:{p:[-2,30,28],t:[-13,0.5,1.5]}
 };
 function goView(v,instant){
   var V=typeof v==='string'?VIEWS[v]:v; if(!V||!camera) return;
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var w=host.clientWidth||1, h=host.clientHeight||1, k=Math.min(1.9,Math.max(w<560?1.35:1, 1.35*h/w)); /* ours: back off in tall viewers */
+  var w=host.clientWidth||1, h=host.clientHeight||1, k=Math.min(1.9,Math.max(w<560?1.35:1, 1.25*h/w));
   var to=new THREE.Vector3(V.t[0],V.t[1],V.t[2]), from=new THREE.Vector3(V.p[0],V.p[1],V.p[2]).sub(to).multiplyScalar(k).add(to);
   if(instant||reduce){viewAnim=null;camera.position.copy(from);controls.target.copy(to);controls.update();return;}
   viewAnim={t0:performance.now(),p0:camera.position.clone(),q0:controls.target.clone(),p1:from,q1:to};
 }
+function frame(list,dir){
+  var box=new THREE.Box3(); list.forEach(function(o){box.expandByObject(o);});
+  if(box.isEmpty()) return null;
+  var c=box.getCenter(new THREE.Vector3()), s=Math.max(14,box.getSize(new THREE.Vector3()).length());
+  var d=new THREE.Vector3().fromArray(dir||[0.7,0.75,1]).normalize().multiplyScalar(s*1.5);
+  return {p:[c.x+d.x,c.y+d.y,c.z+d.z],t:[c.x,c.y,c.z]};
+}
+function setCut(key){
+  cutKey=key||'all'; if(cutEl) cutEl.value=cutKey;
+  if(cutPlane) cutPlane.constant=cutKey==='all'?1000:LV[cutKey]+1.7;
+}
+var cutKey='all';
 
 function animate(){
   requestAnimationFrame(animate);
@@ -386,275 +401,330 @@ function animate(){
   renderer.render(scene,camera);
   var w=host.clientWidth, h=host.clientHeight, v=new THREE.Vector3();
   tags.forEach(function(t){
-    if(!t.show){t.el.hidden=true;return;}
+    if(cutKey!=='all'&&t.pos.y>LV[cutKey]+1.7+4){t.el.hidden=true;return;}
     v.copy(t.pos).project(camera);
-    if(v.z>1||v.x<-1.1||v.x>1.1||v.y<-1.1||v.y>1.1){t.el.hidden=true;return;}
-    t.el.hidden=false; t.el.style.left=((v.x+1)/2*w)+'px'; t.el.style.top=((1-v.y)/2*h-6)+'px';
+    if(v.z>1||Math.abs(v.x)>1.05||Math.abs(v.y)>1.05){t.el.hidden=true;return;}
+    t.el.hidden=false; t.el.style.left=((v.x+1)/2*w)+'px'; t.el.style.top=((1-v.y)/2*h-4)+'px';
   });
 }
 
-/* ------------------------------------------------------------ 5. CREDIT OVERLAYS (ours, for the other class credits)
-   Positions are read off the massing and the class brief (IA_Model_Credit_Brief); they are schematic,
-   not surveyed. Each overlay: group (shown only for its credit), view, text, legend, floors(f) style,
-   update(mode) for Today / Proposed. */
-var DESC={
-  EAc4:'Roof PV zones from the class brief: main roof ≈125 m², 11F terrace ≈128 m², pergola over the terrace planting ≈215 m². Use Minh’s controls below; Today = Baseline, Proposed = strategy B.',
-  EAc6:'The 150 kWh battery beside the building and Taipower demand response. Turn on “Simulate a power cut” to see what stays on.',
-  MRc1:'Proposed: keep 88% of the structure and facade (brown outline), reuse interior partitions on 6F–10F (orange) and ceilings on 6F–9F (blue). Today shows the existing interior in grey.',
-  EQc2:'One room was studied: RA0601, AI Game Research Center on 6F (293 m², position approximate). Proposed adds operable shades, plants and desk fans.',
-  EQc3:'Inclusive and biophilic spaces from the brief: the 1F entrance ramp, the 9F balcony, the 11F planted terrace and the stair/lift core. Proposed adds an all-gender restroom on each floor and contrast strips at stairs.',
-  SSc6:'Night view of the outdoor lighting: the 1F breezeway canopy, the 1F retail sign strip and lit upper-floor windows. Proposed = retrofit: shielded fixtures, sign off after curfew, windows dimmed.',
-  SSc4:'The basement (B1–B2) with its plant rooms, under a translucent flood level at the street. Today they are at risk (red); Proposed floodproofs them (green) with a barrier at street level.',
-  LTc3:'Location credit: no building work. Markers show the bus stop (about 300 m away, drawn closer than scale) and nearby shops and services. Proposed adds the two extra nearby places that could add a point.',
-  LTc5:'EV charging is planned in the shared TR Building garage (B2), next door across the bridge: 2 charging bays and 10 EV-ready spaces. Bays are drawn at grade so they can be seen.',
-  WEc2:'Restrooms and the services core on every floor (position approximate). Proposed: lower-flow toilets, urinals and taps, plus terrace planting that needs no irrigation.',
-  EAc3:'Energy efficiency covers the whole building: the envelope (all floors and facades) and the rooftop plant. Proposed: about 12% below the LEED target with efficient equipment and plug-load control.'
-};
-var OV={}, active=null, mode='proposed', lastEnergyMode=null, built=false, firstView=true;
-var L={B2:-7600,B1:-3800,1:500,2:5700,3:9900,4:14100,5:18300,6:22500,7:26700,8:30800,9:34900,10:39000,11:43000,R:48300};
+/* Tags are rebuilt each time the scene changes. */
+var tags=[];
+function tag(text,pos,cls){var el=document.createElement('div'); el.className='ex-tag'+(cls?' '+cls:''); el.textContent=text; el.hidden=true; tagsEl.appendChild(el); tags.push({el:el,pos:pos});}
+function clearTags(){ tags.forEach(function(t){t.el.remove();}); tags.length=0; }
 
-function lam(c,o){var m=new THREE.MeshLambertMaterial({color:c}); if(o!=null){m.transparent=true;m.opacity=o;m.depthWrite=false;} return m;}
-function basic(c,o){var m=new THREE.MeshBasicMaterial({color:c}); if(o!=null){m.transparent=true;m.opacity=o;m.depthWrite=false;} return m;}
-function lineM(c,o){var m=new THREE.LineBasicMaterial({color:c}); if(o!=null){m.transparent=true;m.opacity=o;} return m;}
-function rect(x0,y0,x1,y1){return [[x0,y0],[x1,y0],[x1,y1],[x0,y1]];}
-function box(g,x0,y0,x1,y1,z0,z1,mat,edge){return prism(rect(x0,y0,x1,y1),z0,z1,mat,{parent:g,edges:!!edge,edgeMat:edge});}
-function hex(c){return '#'+('000000'+c.toString(16)).slice(-6);}
-function ctag(code,text,xmm,ymm,zmm,cls,onlyMode){var q=P(xmm,ymm); var t=tag(text,q[0],zmm/1000,-q[1],cls); t.credit=code; t.mode=onlyMode||null; return t;}
+/* ------------------------------------------------------------ Minh's overlays (PV, battery, "A" floors, EQc3 markers) */
+var OV={pv:[]}, OURS={};
+function shapeFrom(pts,holes){
+  var s=new THREE.Shape();
+  pts.forEach(function(p,i){var q=P(p[0],p[1]); if(i)s.lineTo(q[0],q[1]); else s.moveTo(q[0],q[1]);});
+  (holes||[]).forEach(function(h){var path=new THREE.Path(); h.forEach(function(p,i){var q=P(p[0],p[1]); if(i)path.lineTo(q[0],q[1]); else path.moveTo(q[0],q[1]);}); s.holes.push(path);});
+  return s;
+}
+function prism(pts,z0,z1,mat,parent,holes){
+  var g=new THREE.ExtrudeGeometry(shapeFrom(pts,holes),{depth:(z1-z0)/1000,bevelEnabled:false});
+  g.rotateX(-Math.PI/2); g.translate(0,z0/1000,0);
+  var m=new THREE.Mesh(g,mat); (parent||scene).add(m); return m;
+}
+function inPoly(x,y,pts){var c=false;for(var i=0,j=pts.length-1;i<pts.length;j=i++){var xi=pts[i][0],yi=pts[i][1],xj=pts[j][0],yj=pts[j][1];if(((yi>y)!==(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi))c=!c;}return c;}
+function panelGroup(zone,holes,z,posts){
+  var grp=new THREE.Group(), mw=2000, mh=1000, pitch=1330, list=[];
+  var xs=zone.map(function(p){return p[0];}), ys=zone.map(function(p){return p[1];});
+  var x0=Math.min.apply(null,xs)+300, x1=Math.max.apply(null,xs)-300, y0=Math.min.apply(null,ys)+300, y1=Math.max.apply(null,ys)-300;
+  for(var y=y0;y+mh<=y1;y+=pitch){
+    for(var x=x0;x+mw<=x1;x+=mw+60){
+      var cs=[[x,y],[x+mw,y],[x+mw,y+mh],[x,y+mh],[x+mw/2,y+mh/2]], ok=true, h;
+      for(var c=0;c<cs.length&&ok;c++){ if(!inPoly(cs[c][0],cs[c][1],zone)) ok=false; for(h=0;h<holes.length&&ok;h++){ if(inPoly(cs[c][0],cs[c][1],holes[h])) ok=false; } }
+      for(h=0;h<holes.length&&ok;h++){ holes[h].forEach(function(q){ if(q[0]>x&&q[0]<x+mw&&q[1]>y&&q[1]<y+mh) ok=false; }); }
+      if(ok) list.push([x+mw/2,y+mh/2]);
+    }
+  }
+  var inst=new THREE.InstancedMesh(new THREE.BoxGeometry(mw/1000,0.05,mh/1000),M.pv,list.length), m4=new THREE.Matrix4(), q=new THREE.Quaternion().setFromEuler(new THREE.Euler(0.17,0,0)), sc=new THREE.Vector3(1,1,1);
+  list.forEach(function(c,i){ m4.compose(W(c[0],c[1],z+350),q,sc); inst.setMatrixAt(i,m4); });
+  grp.add(inst);
+  if(posts){
+    var xs2=posts.map(function(p){return p[0];}), ys2=posts.map(function(p){return p[1];}), a=Math.min.apply(null,xs2), b=Math.max.apply(null,xs2), c0=Math.min.apply(null,ys2), d=Math.max.apply(null,ys2);
+    var pg=new THREE.BoxGeometry(0.15,(z-43300)/1000,0.15), n=Math.max(1,Math.round((b-a)/5000));
+    for(var i=0;i<=n;i++){ var px=a+(b-a)*i/n; [c0,d].forEach(function(py){ var m=new THREE.Mesh(pg,M.post); m.position.copy(W(px,py,(z+43300)/2)); grp.add(m); }); }
+  }
+  scene.add(grp); return grp;
+}
+
+function buildOverlays(){
+  /* PV zones: Minh's polygons (same mm grid as the Rhino model) */
+  var S=-700, E=37650, TX=1830;
+  var TANK_L=[[13700,920],[18900,920],[18900,4000],[13700,4000]], TANK_S=[[9440,920],[12640,920],[12640,2080],[9440,2080]];
+  var P1=[[2310,10630],[32540,10630],[32540,15070],[2310,15070]], P2=[[25300,220],[36720,220],[36720,7300],[25300,7300]];
+  var RFN=[[8090,S+150],[23250,S+150],[23250,8710],[6330,8710],[6330,6370],[7900,6370],[7900,3390],[8090,3390]];
+  var T11=[[23400,S+200],[E-200,S+200],[E-200,8000],[33400,8000],[33400,15700],[TX+200,15700],[TX+200,8860],[23400,8860]];
+  OV.pv[1]=panelGroup(RFN,[TANK_L,TANK_S],48300);
+  OV.pv[2]=panelGroup(T11,[P1,P2],43000);
+  OV.pv[3]=new THREE.Group(); OV.pv[3].add(panelGroup(P1,[],46000,P1),panelGroup(P2,[],46000,P2)); scene.add(OV.pv[3]);
+  OV.bat=new THREE.Mesh(new THREE.BoxGeometry(1,2.2,1.4),M.bat); scene.add(OV.bat);
+  OV.batBase=W(31000,-3200,0);
+  /* EQc3: alarms in each lift lobby, tactile buttons, accessible route line */
+  OV.alarms=new THREE.Group();
+  var ag=new THREE.SphereGeometry(0.34,16,10);
+  LEVELS.filter(function(l){return l[0]!=='RF';}).forEach(function(l){ var m=new THREE.Mesh(ag,M.alarm); m.renderOrder=10; m.position.copy(W(5300,6100,l[1]*1000+1400)); OV.alarms.add(m); });
+  scene.add(OV.alarms);
+  OV.buttons=new THREE.Group();
+  var bg=new THREE.BoxGeometry(0.12,0.5,0.3);
+  [[2450,5000],[2450,6900]].forEach(function(p){ var m=new THREE.Mesh(bg,M.btn); m.renderOrder=10; m.position.copy(W(p[0],p[1],1700)); OV.buttons.add(m); });
+  scene.add(OV.buttons);
+  var rc=curves.filter(function(c){return c.layer.indexOf('Accessible_route')>=0;})[0];
+  if(rc){
+    var path=new THREE.CatmullRomCurve3(rc.pts.map(function(p){return new THREE.Vector3(p[0],p[1]+0.12,p[2]);}));
+    OV.route=new THREE.Mesh(new THREE.TubeGeometry(path,200,0.16,8,false),lam(0x0072CE,{emissive:0x003a6b}));
+    scene.add(OV.route);
+  }
+  /* "A" floors 4F–6F */
+  OV.afloors=new THREE.Group();
+  var F=[[-650,-700],[37650,-700],[37650,15900],[1830,15900],[1830,8830],[-650,8830]];
+  [[14100,18100],[18300,22300],[22500,26500]].forEach(function(z){ prism(F,z[0]+50,z[1]-50,fade(0x7FC79C,0.55),OV.afloors); });
+  scene.add(OV.afloors);
+
+  buildOurOverlays();
+}
+
+/* ------------------------------------------------------------ 5. CREDITS (ours: views, text, overlays for credits waiting for input)
+   focus = Rhino layers highlighted for the credit (from Minh's package); the rest of the building is greyed out.
+   Our schematic additions (positions approximate, not surveyed) cover what is not in the model yet. */
+var DESC={
+  EAc4:'Minh’s rooftop PV on the real roof outline: main roof ≈125 m², 11F terrace ≈128 m², pergola over the terrace planting ≈215 m². Orange = roof area still free. Today = Baseline, Proposed = strategy B.',
+  EAc6:'The battery beside the building and Taipower demand response. Turn on “Simulate a power cut” to see what stays on.',
+  EQc3:'Jenifer’s 11 accessibility and inclusion strategies, each placed on the model: route, entrance, flooring, glazing, alarms, stairs, signs, planting, lift buttons, restroom and door contrast. Switch them on and off below; 10 earn the point.',
+  MRc1:'From Mary’s sheet: the existing foundation raft, slabs, columns, beams and envelope are kept (brown); interior partitions 6F–10F (orange, 8F modelled) and ceilings 6F–9F (blue, schematic) are reused. Today shows the same parts as existing.',
+  EQc2:'Room RA0601 on 6F (AI Game Research Center), modelled with its walls, ceiling, desks, lights and plants. The floor is cut at 6F. Proposed adds the plants and operable shades.',
+  SSc6:'Night view of the real exterior fixtures, the two shop signs and the window glow. Today: signs lit and spilling light after hours. Proposed: signs off and interiors dimmed after curfew by the BEMS.',
+  SSc4:'The basement slab and the stair down to B1, cut at B1, under a translucent flood level at the street. Today the plant rooms are at risk (red); Proposed floodproofs them (green) with a barrier at street level.',
+  LTc3:'Location credit: no building work. Markers show the bus stop (about 300 m away, drawn closer than scale) and nearby shops and services. Proposed adds the two extra nearby places that could add a point.',
+  LTc5:'The half bridge to the TR Building (from the model) and the shared TR garage (B2, schematic): 2 charging bays and 10 EV-ready spaces. Bays are drawn at grade so they can be seen.',
+  WEc2:'Restroom positions on every floor and the planting strips and terrace beds (from the model). Proposed: lower-flow toilets, urinals and taps, plus planting that needs no irrigation.',
+  EAc3:'Energy efficiency covers the whole building: cladding, glazing, louvres and rooftop plant (all from the model). Proposed: about 12% below the LEED target with efficient equipment and plug-load control.'
+};
+var CREDIT={
+  LTc3:{view:{p:[60,120,165],t:[-18,0,14]}},
+  LTc5:{focus:['06_BRIDGE'], view:{p:[96,50,86],t:[26,8,4]}},
+  SSc4:{focus:['02_STRUCTURE::Basement','02_STRUCTURE::Stair_C_to_B1'], cut:'B1', view:{p:[62,22,80],t:[4,-4,0]}},
+  SSc6:{focus:['10_SSc6_Light_Pollution'], view:{p:[34,10,70],t:[2,6,0]}},
+  WEc2:{focus:[LS+'All_gender_restrooms','05_ROOF_PV::Planting','01_SITE::Landscape::L4_Planting_strip'], frameLayers:[LS+'All_gender_restrooms'], dir:[-1,0.35,0.45]},
+  EAc3:{focus:['04_FACADE','07_CLADDING','02_STRUCTURE::Exterior_walls_backing','05_ROOF_PV::Equipment'], view:{p:[70,66,90],t:[0,24,0]}},
+  MRc1:{focus:['11_MRc1_Material_Reuse','02_STRUCTURE::Slabs','02_STRUCTURE::Columns','02_STRUCTURE::Columns_assumed','02_STRUCTURE::Beams_assumed','02_STRUCTURE::Exterior_walls_backing'], view:{p:[62,46,74],t:[2,24,0]}},
+  EQc2:{focus:['09_EQc2_Occupant_Experience'], cut:'6F'},
+  EQc3:{cut:'1F', view:'lobby'},
+  EAc4:{view:'roof'},
+  EAc6:{view:'battery'}
+};
+function creditView(code){
+  var cr=CREDIT[code]; if(!cr) return 'overview';
+  if(cr.view) return cr.view;
+  if(cr.focus&&built){ var f=frame(byLayer(cr.frameLayers||cr.focus).filter(function(m){return m.visible;}),cr.dir); if(f) return f; }
+  return 'overview';
+}
+
+function box(g,x0,y0,x1,y1,z0,z1,mat){return prism([[x0,y0],[x1,y0],[x1,y1],[x0,y1]],z0,z1,mat,g);}
 function pin(g,x,z,h,color,r){ /* scene units */
   var m=lam(color); var post=new THREE.Mesh(new THREE.CylinderGeometry(0.18,0.18,h,8),m); post.position.set(x,h/2,z); g.add(post);
   var head=new THREE.Mesh(new THREE.SphereGeometry(r||1.1,16,12),m); head.position.set(x,h,z); g.add(head);
-  var foot=new THREE.Mesh(new THREE.CircleGeometry((r||1.1)*1.6,24),basic(color,0.25)); foot.rotation.x=-Math.PI/2; foot.position.set(x,0.03,z); g.add(foot);
-  return {post:post,head:head,mat:m};
+  var foot=new THREE.Mesh(new THREE.CircleGeometry((r||1.1)*1.6,24),fade(color,0.25)); foot.rotation.x=-Math.PI/2; foot.position.set(x,0.06,z); g.add(foot);
 }
 function setMat(list,mat){list.forEach(function(m){m.material=mat;});}
 
-function buildOverlays(){
-  var ghost=lam(0xFFFFFF,0.16), ghostEdge=lineM(0x9FB0A6,0.55), greenPlant=lam(0x5FAE6E);
-  function G(code,cfg){var g=new THREE.Group(); g.visible=false; scene.add(g); cfg.group=g; OV[code]=cfg; return g;}
-  var g, i, m;
+function buildOurOverlays(){
+  function G(code){var g=new THREE.Group(); g.visible=false; scene.add(g); OURS[code]={group:g}; return g;}
+  var g, i;
 
-  /* --- EAc4 / EAc6: Minh's own objects (PV, battery); overlays only add views and legend */
-  G('EAc4',{view:{p:[30,96,60],t:[2,44,0]}, text:DESC.EAc4,
-    legend:[[0x22433A,'PV panels'],[0xA9CFAE,'Planting'],[0x9ED3B2,'Floors in “A” (toggle)']]});
-  var zone=lam(C.accentSoft,0.35), zoneEdge=lineM(C.accent);
-  prism(GEO.RFN,48300,48360,zone,{parent:OV.EAc4.group,edgeMat:zoneEdge});
-  prism(GEO.T11,43000,43060,zone,{parent:OV.EAc4.group,edgeMat:zoneEdge,holes:[GEO.P1,GEO.P2]});
-  G('EAc6',{view:{p:[58,22,68],t:[8,10,4]}, text:DESC.EAc6,
-    legend:[[C.accent,'Battery'],[C.accentSoft,'Critical loads (power cut)']]});
-
-  /* --- MRc1: retained structure + enclosure; reused partitions 6F–10F and ceilings 6F–9F */
-  g=G('MRc1',{view:{p:[62,46,74],t:[2,26,0]}, text:DESC.MRc1,
-    legend:function(md){return md==='today'?[[0xB9C2BD,'Existing partitions and ceilings']]:[[0xC9A58C,'Retained structure and enclosure'],[0xD9822B,'Reused partitions 6F–10F'],[0x3F86A8,'Reused ceilings 6F–9F']];}});
-  var retained=lam(0xE9D8CB,0.38), retainedEdge=lineM(C.MR), plainGhost=lam(0xFFFFFF,0.22);
-  var partMat=lam(0xD9822B), ceilMat=lam(0x3F86A8,0.75), greyMat=lam(0xB9C2BD), greyCeil=lam(0xB9C2BD,0.6);
-  var parts=[], ceils=[];
-  [6,7,8,9,10].forEach(function(lv){
-    var z0=L[lv], z1=z0+3400;
-    [6000,12000,18000,24000,30000].forEach(function(x){parts.push(box(g,x-80,0,x+80,7800,z0,z1,partMat));});
-    parts.push(box(g,2500,7800,34500,7960,z0,z1,partMat));
-    if(lv<=9) ceils.push(box(g,2400,-300,36800,7500,z1+150,z1+250,ceilMat));
+  /* MRc1: reused partitions on 6F, 7F, 9F, 10F (8F is modelled) and ceilings 6F–9F (not modelled yet) */
+  g=G('MRc1'); var parts=[], ceils=[], partMat=HL(0xD9822B), ceilMat=fade(0x3F86A8,0.75);
+  [6,7,9,10].forEach(function(lv){ var z0=L[lv];
+    [6000,12000,18000,24000,30000].forEach(function(x){ parts.push(box(g,x-80,0,x+80,7800,z0,z0+3400,partMat)); });
   });
-  OV.MRc1.floors=function(f){ return mode==='today'?[plainGhost,ghostEdge]:[retained,retainedEdge]; };
-  OV.MRc1.update=function(md){ setMat(parts,md==='today'?greyMat:partMat); setMat(ceils,md==='today'?greyCeil:ceilMat); };
-  ctag('MRc1','Reused partitions · 6F–10F',30000,4000,L[10]+3600,'','proposed');
-  ctag('MRc1','Reused ceilings · 6F–9F',6000,2000,L[9]+3900,'','proposed');
-  ctag('MRc1','Retained structure + facade (88%)',37650,8000,L[3],'','proposed');
-  ctag('MRc1','Existing building: structure, facade, interiors',18500,7600,L[11]+6500,'','today');
+  [6,7,8,9].forEach(function(lv){ ceils.push(box(g,2400,-300,36800,7500,L[lv]+3550,L[lv]+3650,ceilMat)); });
+  OURS.MRc1.update=function(md){ setMat(parts,md==='today'?HL(C.grey):partMat); setMat(ceils,md==='today'?fade(C.grey,0.6):ceilMat); };
 
-  /* --- EQc2: one room on 6F (RA0601) */
-  g=G('EQc2',{view:{p:[58,38,62],t:[10,24,2]}, text:DESC.EQc2,
-    legend:function(md){return md==='today'?[[C.EQ,'RA0601 (6F)']]:[[C.EQ,'RA0601 (6F)'],[0x4A7230,'Plants'],[0xD9C6E6,'Operable shades']];}});
-  box(g,20600,-500,37400,15600,L[6]+20,L[6]+3900,lam(C.EQ,0.55),lineM(C.EQ));
-  var extras=new THREE.Group(); g.add(extras);
-  var plantM=lam(0x4A7230);
-  [[23000,2000],[27000,12000],[33000,3000],[35500,13000],[29000,6500],[22500,11000]].forEach(function(p){
-    var q=P(p[0],p[1]); m=new THREE.Mesh(new THREE.ConeGeometry(0.55,1.4,10),plantM); m.position.set(q[0],L[6]/1000+0.75,-q[1]); extras.add(m);
-  });
-  for(i=0;i<6;i++) box(extras,20800,-820,37200,-760,L[6]+600+i*520,L[6]+760+i*520,lam(0xD9C6E6));
-  var eqEdge6=lineM(C.EQ); OV.EQc2.floors=function(f){ return f.level===6?[ghost,eqEdge6]:null; };
-  OV.EQc2.update=function(md){ extras.visible=md!=='today'; };
-  ctag('EQc2','RA0601 · AI Game Research Center (6F)',29000,7000,L[6]+4400,'warm');
-
-  /* --- EQc3: entrance ramp, 9F balcony, 11F terrace, stair/lift core */
-  g=G('EQc3',{view:{p:[-58,58,78],t:[2,22,0]}, text:DESC.EQc3,
-    legend:function(md){var l=[[C.EQ,'Ramp, balcony, core'],[0x5FAE6E,'11F terrace planting']]; if(md!=='today') l.push([0xE7B416,'All-gender restrooms']); return l;}});
-  var eqM=lam(C.EQ,0.6), eqE=lineM(C.EQ);
-  var ramp=box(g,2000,-3300,9000,-900,0,450,lam(C.EQ),eqE); ramp.rotation.x=0;
-  box(g,11700,14600,32600,15900,L[9],L[9]+1100,eqM,eqE);
-  box(g,1000,3400,6200,8600,L[1],L[R()]+2600,lam(C.EQ,0.3),eqE);
-  prism(GEO.T11,43000,43080,lam(0x5FAE6E,0.5),{parent:g,edgeMat:lineM(0x2F6B4F),holes:[GEO.P1,GEO.P2]});
-  var rr=new THREE.Group(); g.add(rr);
-  [1,2,3,4,5,6,7,8,9,10,11].forEach(function(lv){ box(rr,6300,4200,8000,6300,L[lv]+100,L[lv]+2600,lam(0xE7B416)); });
-  OV.EQc3.floors=function(f){ return f.roofCore?null:[ghost,ghostEdge]; };
-  OV.EQc3.update=function(md){ rr.visible=md!=='today'; setMat(plantMeshes,greenPlant); };
-  ctag('EQc3','1F entrance ramp',5500,-2600,900,'warm');
-  ctag('EQc3','9F balcony',22000,15300,L[9]+1500,'warm');
-  ctag('EQc3','11F terrace (planted)',30000,4000,L[11]+900,'warm');
-  ctag('EQc3','Stair + lift core',3600,6000,L[R()]+3400,'warm');
-  ctag('EQc3','All-gender restroom, each floor',7200,5200,L[5]+2800,'','proposed');
-
-  /* --- SSc6: night lighting; retrofit (Proposed) turns the sign off after curfew and dims windows */
-  g=G('SSc6',{view:{p:[34,12,96],t:[4,14,0]}, text:DESC.SSc6,
-    legend:function(md){return [[C.warm,'Canopy lights (shielded)'],[md==='today'?0xFFF2B0:0x3A4540,md==='today'?'Retail sign (on all night)':'Retail sign (off after curfew)'],[md==='today'?0xFFE6A0:0x8A7A4A,md==='today'?'Lit windows':'Windows dimmed']];}});
-  var canopyM=basic(0xCFD6D2), signM=basic(0xFFF2B0), winM=basic(0xFFE6A0), shieldM=lam(0x55615B);
-  var canopy=box(g,9300,-2200,11800,14000,4700,4900,canopyM,lineM(0x55615B));
-  box(g,9300,-2200,11800,-2050,4500,4900,shieldM);
-  var sign=box(g,12500,-900,28500,-760,4000,4700,signM);
-  var wins=[];
-  [[4,4000],[4,21000],[6,9000],[6,26000],[7,15000],[7,33000],[9,5000],[9,20000],[10,28000],[8,11000]].forEach(function(w){
-    wins.push(box(g,w[1],-790,w[1]+3200,-740,L[w[0]]+900,L[w[0]]+2700,winM));
-  });
-  var q=P(10550,6000); canopyLight.position.set(q[0],4.2,-q[1]);
-  OV.SSc6.update=function(md){
-    var on=state.night, retro=md!=='today';
-    canopyM.color.setHex(on?C.warm:0xCFD6D2);
-    signM.color.setHex(!on?0xD5DBD7:(retro?0x3A4540:0xFFF2B0));
-    winM.color.setHex(!on?0xC9D3DA:(retro?0x8A7A4A:0xFFE6A0));
-    canopyLight.intensity=on?1.4:0;
-  };
-  ctag('SSc6','1F breezeway canopy',10550,-1500,7600,'warm');
-  ctag('SSc6','1F retail sign',24000,-900,4200,'');
-  ctag('SSc6','Upper-floor windows',26000,-800,L[6]+3600,'');
-
-  /* --- SSc4: basement plant rooms + flood plane at street level */
-  g=G('SSc4',{view:{p:[66,24,86],t:[4,2,0]}, text:DESC.SSc4,
-    legend:function(md){return [[md==='today'?C.bad:C.SS,md==='today'?'Plant rooms at risk':'Plant rooms floodproofed'],[C.flood,'Flood level at street (illustrative)'],[0xB9C2BD,'Basement B1–B2']];}});
-  prism(GEO.BAS,L.B2,-250,lam(0xB9C2BD,0.3),{parent:g,edgeMat:lineM(0x6E7C75)});
-  box(g,-890,-400,37460,14000,L.B1-200,L.B1,lam(0xB9C2BD,0.25),lineM(0x6E7C75,0.6));
-  var plantRoomM=lam(C.bad,0.85), plantEdge=lineM(C.bad);
-  var pr1=box(g,0,0,10000,8000,L.B2+50,L.B1-300,plantRoomM,plantEdge);
-  var pr2=box(g,25000,500,36500,9500,L.B2+50,L.B1-300,plantRoomM,plantEdge);
-  var flood=new THREE.Mesh(new THREE.PlaneGeometry(130,110),basic(C.flood,0.28)); flood.rotation.x=-Math.PI/2; flood.position.set(0,0.6,0); g.add(flood);
+  /* SSc4: plant rooms in B2, flood level at the street, barrier (Proposed) */
+  g=G('SSc4');
+  var plantRoomM=lam(C.bad,{transparent:true,opacity:0.85});
+  box(g,0,0,10000,8000,L.B2+50,L.B1-300,plantRoomM); box(g,25000,500,36500,9500,L.B2+50,L.B1-300,plantRoomM);
+  var flood=new THREE.Mesh(new THREE.PlaneGeometry(130,110),fade(C.flood,0.28)); flood.rotation.x=-Math.PI/2; flood.position.set(0,0.6,0); g.add(flood);
   var barrier=new THREE.Group(); g.add(barrier);
-  prism(GEO.BAS,0,1000,lam(C.SS,0.45),{parent:barrier,edgeMat:lineM(C.SS)});
-  OV.SSc4.update=function(md){ var ok=md!=='today'; plantRoomM.color.setHex(ok?C.SS:C.bad); plantEdge.color.setHex(ok?C.SS:C.bad); barrier.visible=ok; };
-  var ghost1=lam(0xF7F8F6,0.35); OV.SSc4.floors=function(f){ return f.level===1?[ghost1,ghostEdge]:null; };
-  ctag('SSc4','B2 plant rooms',5000,4000,L.B1-800,'warm');
-  ctag('SSc4','B2 plant rooms',30000,5000,L.B1-800,'warm');
-  ctag('SSc4','Flood level at street (illustrative)',-8000,-12000,1400,'');
-  ctag('SSc4','Flood barrier at entrances',20000,-700,1700,'','proposed');
+  prism([[-890,-400],[37460,-400],[37460,15360],[5070,15360],[5070,14000],[-890,14000]],0,1000,fade(C.SS,0.45),barrier);
+  OURS.SSc4.update=function(md){ var ok=md!=='today'; plantRoomM.color.setHex(ok?C.SS:C.bad); barrier.visible=ok; };
 
-  /* --- LTc3: bus stop (~300 m) and nearby shops */
-  g=G('LTc3',{view:{p:[60,120,165],t:[-18,0,14]}, text:DESC.LTc3,
-    legend:function(md){var l=[[C.LT,'Bus stop (~300 m)'],[0x6F8FC4,'Nearby shops and services']]; if(md!=='today') l.push([C.accent,'Two more nearby places']); return l;}});
-  var disc=new THREE.Mesh(new THREE.CircleGeometry(130,64),basic(0xE6EDE8)); disc.rotation.x=-Math.PI/2; disc.position.y=-0.3; g.add(disc);
-  var ring=new THREE.Mesh(new THREE.RingGeometry(99.4,100,96),basic(C.LT,0.5)); ring.rotation.x=-Math.PI/2; ring.position.y=0.02; g.add(ring);
+  /* LTc3: bus stop (~300 m) and nearby shops */
+  g=G('LTc3');
+  var ring=new THREE.Mesh(new THREE.RingGeometry(99.4,100,96),fade(C.LT,0.5)); ring.rotation.x=-Math.PI/2; ring.position.y=0.08; g.add(ring);
   pin(g,-86,52,9,C.LT,2);
-  var path=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(-2,0.08,10),new THREE.Vector3(-30,0.08,30),new THREE.Vector3(-86,0.08,52)]);
+  var path=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(-2,0.12,10),new THREE.Vector3(-30,0.12,30),new THREE.Vector3(-86,0.12,52)]);
   var pl=new THREE.Line(path,new THREE.LineDashedMaterial({color:C.LT,dashSize:2,gapSize:1.4})); pl.computeLineDistances(); g.add(pl);
-  var shops=[[30,34],[-34,26],[44,-24],[-12,-38],[58,8]];
-  shops.forEach(function(s){pin(g,s[0],s[1],5,0x6F8FC4,1.1);});
+  [[30,34],[-34,26],[44,-24],[-12,-38],[58,8]].forEach(function(s){pin(g,s[0],s[1],5,0x6F8FC4,1.1);});
   var more=new THREE.Group(); g.add(more);
   pin(more,-58,-30,5,C.accent,1.1); pin(more,20,64,5,C.accent,1.1);
-  OV.LTc3.update=function(md){ more.visible=md!=='today'; };
-  OV.LTc3.fog=[400,800];
-  (function(){var t=tag('Bus stop · about 300 m (not to scale)',-86,12,52,'warm'); t.credit='LTc3';
-    t=tag('Shops',30,7.5,34,''); t.credit='LTc3'; t=tag('Shops',-34,7.5,26,''); t.credit='LTc3'; t=tag('Services',44,7.5,-24,''); t.credit='LTc3';
-    t=tag('Possible new place',-58,7.5,-30,''); t.credit='LTc3'; t.mode='proposed'; t=tag('Possible new place',20,7.5,64,''); t.credit='LTc3'; t.mode='proposed';
-    t=tag('IA Building',0,55,0,''); t.credit='LTc3'; })();
+  OURS.LTc3.update=function(md){ more.visible=md!=='today'; };
 
-  /* --- LTc5: shared TR garage (B2) east of the building, across the bridge */
-  g=G('LTc5',{view:{p:[96,50,86],t:[26,8,4]}, text:DESC.LTc5,
-    legend:function(md){return md==='today'?[[0xB9C2BD,'Parking bays, no EV provision']]:[[C.LT,'2 charging bays'],[0x9DB3D9,'10 EV-ready spaces']];}});
-  box(g,41000,-2500,64000,18000,0,30000,lam(0xDCE3DF,0.22),lineM(0x7E8C85,0.7));
-  box(g,41500,-2000,63500,17500,30,90,basic(0xCED6D1),lineM(0x7E8C85));
+  /* LTc5: shared TR garage (B2) east of the building, across the bridge */
+  g=G('LTc5');
+  box(g,41000,-2500,64000,18000,0,30000,fade(0xDCE3DF,0.22));
+  box(g,41500,-2000,63500,17500,30,90,lam(0xCED6D1));
   var bays=[];
-  for(i=0;i<12;i++){
-    var bx=43000+(i%6)*2900, by=i<6?1000:9500;
-    bays.push(box(g,bx,by,bx+2500,by+5000,90,140,lam(0xB9C2BD),lineM(0x55615B)));
-  }
+  for(i=0;i<12;i++){ var bx=43000+(i%6)*2900, by=i<6?1000:9500; bays.push(box(g,bx,by,bx+2500,by+5000,90,140,lam(C.grey))); }
   var chargers=new THREE.Group(); g.add(chargers);
   [0,1].forEach(function(j){ box(chargers,43000+j*2900+1000,500,43000+j*2900+1500,900,90,1600,lam(C.LT)); });
-  var bayCh=lam(C.LT), bayReady=lam(0x9DB3D9), bayGrey=lam(0xB9C2BD);
-  OV.LTc5.update=function(md){ bays.forEach(function(b,j){ b.material= md==='today'?bayGrey:(j<2?bayCh:bayReady); }); chargers.visible=md!=='today'; };
-  ctag('LTc5','Shared TR garage (B2) · 2 chargers + 10 EV-ready bays',52500,8000,4500,'warm');
-  ctag('LTc5','TR Building',52500,8000,31500,'');
-  ctag('LTc5','Bridge to TR',39000,2400,L[7]+600,'');
-
-  /* --- WEc2: restrooms / services core */
-  g=G('WEc2',{view:{p:[-50,42,62],t:[-8,22,0]}, text:DESC.WEc2,
-    legend:function(md){var l=[[md==='today'?0x8FB7C0:C.WE,'Restrooms / services core']]; if(md!=='today') l.push([0x5FAE6E,'No-irrigation planting']); return l;}});
-  var wcM=lam(C.WE,0.8), wcs=[];
-  [1,2,3,4,5,6,7,8,9,10,11].forEach(function(lv){ wcs.push(box(g,-500,200,4200,3300,L[lv]+100,L[lv]+3000,wcM,lineM(C.WE))); });
-  box(g,4200,600,5600,2900,L[1],L[11]+3000,lam(C.WE,0.35),lineM(C.WE));
-  OV.WEc2.floors=function(f){ return f.roofCore?null:[ghost,ghostEdge]; };
-  OV.WEc2.update=function(md){ wcM.color.setHex(md==='today'?0x8FB7C0:C.WE); if(md!=='today') setMat(plantMeshes,greenPlant); };
-  ctag('WEc2','Restrooms + services core (each floor)',1800,1700,L[11]+4200,'warm');
-  ctag('WEc2','Terrace planting, no irrigation',17000,12800,L[11]+1200,'','proposed');
-
-  /* --- EAc3: whole envelope + rooftop plant */
-  g=G('EAc3',{view:{p:[70,66,90],t:[0,24,0]}, text:DESC.EAc3,
-    legend:function(md){return [[0xF1D3B0,'Building envelope'],[C.EA,'Rooftop plant']];}});
-  var envM=lam(0xF6E3CC), envEdge=lineM(C.EA), plantRoofM=lam(C.EA);
-  OV.EAc3.floors=function(f){ return f.roofCore?[plantRoofM,envEdge]:[mode==='today'?mats.floor:envM,envEdge]; };
-  OV.EAc3.update=function(md){ setMat(tankMeshes,plantRoofM); };
-  ctag('EAc3','Rooftop plant',16000,2400,L.R+3600,'warm');
-  ctag('EAc3','Whole envelope',37650,7000,L[5],'');
-  ctag('EAc3','≈12% below the LEED target',37650,7000,L[3],'warm','proposed');
-
-  built=true;
+  var bayCh=lam(C.LT), bayReady=lam(0x9DB3D9), bayGrey=lam(C.grey);
+  OURS.LTc5.update=function(md){ bays.forEach(function(b,j){ b.material= md==='today'?bayGrey:(j<2?bayCh:bayReady); }); chargers.visible=md!=='today'; };
 }
-function R(){return 11;} /* top occupied floor, used for core heights */
 
-/* Everything that depends on the selected credit, the mode and Minh's state. */
+/* Everything that depends on the selected credit, the mode and the tool states. */
+var active=null, mode='proposed', lastEnergyMode=null, firstView=true;
 function applyScene(s){
-  if(!scene||!built) return;
+  if(!built) return;
   s=s||score();
   var energy=active==='EAc4'||active==='EAc6';
-  var out=active==='EAc6'&&state.outage;
+  var out=active==='EAc6'&&state.outage, critOn=out&&state.isl&&s.islOk;
   var night=active==='SSc6'&&state.night;
-  var ov=active&&OV[active];
-  var critOn=out&&state.isl&&s.islOk;
+  var cr=active&&CREDIT[active], focus=new Map(), ghost=false, legend=[], i;
+  clearTags();
 
-  setMat(tankMeshes,mats.tank); setMat(plantMeshes,mats.plant);
-  for(var c in OV) OV[c].group.visible=(c===active);
-  if(ov&&ov.update) ov.update(mode);
-
-  floorMeshes.forEach(function(f){
-    var m=f.core?mats.core:mats.floor, ed=mats.edge;
-    if(active==='EAc4'&&state.afloors&&f.a){m=mats.floorA;ed=mats.edgeA;}
-    var st=ov&&ov.floors?ov.floors(f):null;
-    if(st){m=st[0]||m;ed=st[1]||ed;}
-    if(out){ m=(f.crit&&critOn)?mats.coreOn:mats.dark; ed=mats.edgeDark; }
-    f.m.material=m; if(f.m.userData.edge) f.m.userData.edge.material=ed;
-  });
-
-  for(var i=1;i<=3;i++) pvGroups[i].visible=energy&&state.pv>=i;
+  meshes.forEach(function(m){ m.visible=m.userData.defVis; m.material=m.userData.base; m.renderOrder=0; });
+  for(i=1;i<=3;i++) OV.pv[i].visible=energy&&state.pv>=i;
   var Lb=Math.max(0.0001,state.bat/40);
-  battery.visible=energy&&state.bat>0;
-  battery.scale.set(Lb,1,1);
-  battery.position.set(battery.userData.base[0]-Lb/2+3,1.1,battery.userData.base[1]);
-  mats.bat.emissive.setHex(critOn?0x2F7A55:0x123826);
+  OV.bat.visible=energy&&state.bat>0; OV.bat.scale.set(Lb,1,1);
+  OV.bat.position.set(OV.batBase.x-Lb/2+3,1.1,OV.batBase.z);
+  M.bat.emissive.setHex(critOn?0x2F7A55:0x123826);
+  OV.afloors.visible=active==='EAc4'&&state.afloors;
+  OV.alarms.visible=OV.buttons.visible=false; if(OV.route) OV.route.visible=false;
+  for(var c in OURS){ OURS[c].group.visible=(c===active); }
+  if(active&&OURS[active]&&OURS[active].update) OURS[active].update(mode);
+
+  if(energy){
+    if(active==='EAc4'&&state.pv<1) byLayer(['05_ROOF_PV::RF_roof_net']).forEach(function(m){ m.visible=true; focus.set(m,M.zone); });
+    if(active==='EAc4'&&state.pv<2) byLayer(['05_ROOF_PV::11F_terrace_net']).forEach(function(m){ m.visible=true; focus.set(m,M.zone); });
+    if(state.pv>=1) tag('Main roof PV · ≈125 m²',W(15500,4500,52200));
+    if(state.pv>=2) tag('11F terrace PV · ≈128 m²',W(30500,4000,45200));
+    if(state.pv>=3) tag('Pergola over planting · ≈215 m²',W(17000,12800,47600));
+    if(active==='EAc4'&&state.pv===0){ tag('Main roof net area',W(15500,4500,49500),'warm'); tag('11F terrace net area',W(30500,4000,44200),'warm'); }
+    if(state.bat>0) tag('Battery · '+state.bat+' kWh',new THREE.Vector3(OV.bat.position.x,3.2,OV.bat.position.z));
+    if(OV.afloors.visible) tag('A = 4F + 5F + 6F = 1,840 m²',W(-2000,7000,23500),'warm');
+    if(active==='EAc6'&&state.dr&&!out) tag(state.adr?'Demand response, automated · sheds '+fmt(0.1*s.peak)+' kW':'Demand response · Taipower events',W(18000,4000,56000));
+    if(out){
+      meshes.forEach(function(m){ if(m.visible) m.material=M.dark; });
+      if(critOn){ byLayer(['08_EQc3_Accessibility::Lift_lobby','08_EQc3_Accessibility::Lifts']).forEach(function(m){ m.material=M.crit; }); tag('Critical loads on · 3 kW',W(4200,6000,6200),'warm'); }
+    }
+    legend= active==='EAc4' ? [[0x1F3E58,'PV panels'],[C.accent,'Battery']].concat(state.pv<2?[[0xF29A2E,'Roof area still free for PV']]:[]).concat(state.afloors?[[0x7FC79C,'Floors in “A”']]:[])
+      : [[C.accent,'Battery'],[0x1F3E58,'PV panels']].concat(critOn?[[0x9BE0B4,'Critical loads kept on']]:[]);
+  } else if(active==='EQc3'){
+    ghost=true;
+    EQ.forEach(function(st){
+      if(!eqOn[st.id]) return;
+      var mat=HL(st.col);
+      byLayer(st.layers||[]).filter(function(m){ return (!st.only||st.only.indexOf(m.userData.storey)>=0)&&(!st.not||st.not.indexOf(m.userData.storey)<0); }).forEach(function(m){
+        m.visible=true;
+        if(st.id==='door') focus.set(m, /Frames$/.test(m.userData.layer)?HL(0x1B1B1B):mat);
+        else if(!focus.has(m)) focus.set(m,mat);
+      });
+      (st.storeyLayers||[]).forEach(function(x){ byLayer(x[1],[x[0]]).forEach(function(m){ focus.set(m,mat); }); });
+      if(st.extra==='alarms') OV.alarms.visible=true;
+      if(st.extra==='buttons') OV.buttons.visible=true;
+      if(st.extra==='route'&&OV.route) OV.route.visible=true;
+    });
+    if(eqOn.alrm) tag('Strobes and sounders in every lift lobby',W(5300,6100,36500),'warm');
+    if(eqOn.route) tag('Accessible route · street → ramp → lift',W(3150,-3300,2200));
+    if(eqOn.wc) tag(eqOn.wcall?'All-gender restroom on every floor':'All-gender restroom · 5F',W(10900,11250,eqOn.wcall?27500:21800),'warm');
+    if(eqOn.tmap) tag('Tactile map',W(7300,7800,1900));
+    if(eqOn.lact) tag('Lactation pod · 2F',W(10300,5500,8600),'warm');
+    var nL=(host.clientWidth||800)<560?2:6;
+    legend=EQJ.filter(function(x){return eqOn[x.id];}).slice(0,nL).map(function(x){return [x.col,x.t];});
+    var nOn=EQ.filter(function(x){return eqOn[x.id];}).length; if(nOn>nL) legend.push([0xC5D0CA,'+ '+(nOn-nL)+' more (see panel)']);
+  } else if(cr&&cr.focus){
+    ghost=true;
+    var lay=byLayer(cr.focus), today=mode==='today';
+    if(active==='SSc6'){
+      lay.forEach(function(m){
+        var Ly=m.userData.layer, before=Ly.indexOf('BEFORE_curfew')>=0||Ly.indexOf('Sign_LED')>=0||Ly.indexOf('Sign_spill')>=0, after=Ly.indexOf('AFTER_curfew')>=0;
+        m.visible= today ? !after : !before;
+        if(!night&&(before||after)) m.visible=false;
+        if(m.visible){ var bc=m.userData.base.color, key='g'+bc.getHex()+(night?'n':'d'), glow=night&&!(Ly.indexOf('fixtures')>=0&&Ly.indexOf('lens')<0)?0.9:0.1;
+          focus.set(m, hlCache[key]||(hlCache[key]=lam(bc.getHex(),{emissive:bc.clone().multiplyScalar(glow),transparent:m.userData.base.transparent,opacity:m.userData.base.opacity}))); }
+      });
+      tag(today?'Shop signs lit after hours, spilling light':'Shop signs off after curfew',W(20000,-1500,5200),'warm');
+      tag(today?'Interior glow before curfew':'Interiors dimmed after curfew (BEMS)',W(26000,-800,L[7]+1800));
+      legend=[[C.warm,'Exterior fixtures'],[today?0xFFF2B0:0x3A4540,today?'Signs lit after hours':'Signs off after curfew'],[today?0xFFE6A0:0x8A7A4A,today?'Window glow':'Windows dimmed']];
+    } else if(active==='MRc1'){
+      lay.forEach(function(m){ m.visible=true; var part=m.userData.layer.indexOf('Interior_partitions')>=0;
+        focus.set(m, today?HL(C.grey):HL(part?0xD9822B:0xC9A58C)); });
+      if(!today){ tag('Reused partitions · 6F–10F',W(30000,4000,L[10]+3600),'warm'); tag('Reused ceilings · 6F–9F (schematic)',W(6000,2000,L[9]+3900)); tag('Retained structure + envelope',W(37650,8000,L[3])); }
+      else tag('Existing structure, envelope and interiors',W(18500,7600,L[11]+6500));
+      legend= today?[[C.grey,'Existing parts that could be reused']]:[[0xC9A58C,'Retained structure and envelope'],[0xD9822B,'Reused partitions 6F–10F'],[0x3F86A8,'Reused ceilings 6F–9F']];
+    } else if(active==='EQc2'){
+      lay.forEach(function(m){ var Ly=m.userData.layer, extra=/::(PLANT|DR)$/.test(Ly);
+        m.visible=!(today&&extra);
+        if(m.visible) focus.set(m, /::AREA$/.test(Ly)?fade(C.EQ,0.35):m.userData.base); });
+      tag('RA0601 · AI Game Research Center (6F)',W(29000,7000,L[6]+4400),'warm');
+      legend=[[C.EQ,'RA0601 (6F)']].concat(today?[]:[[0x4A7230,'Plants and shades added']]);
+    } else if(active==='SSc4'){
+      lay.forEach(function(m){ m.visible=true; focus.set(m,HL(C.grey)); });
+      tag('B2 plant rooms',W(5000,4000,L.B1-800),'warm'); tag('B2 plant rooms',W(30000,5000,L.B1-800),'warm');
+      tag('Flood level at street (illustrative)',W(-8000,-12000,1400));
+      if(!today) tag('Flood barrier at entrances',W(20000,-700,1700));
+      legend=[[today?C.bad:C.SS,today?'Plant rooms at risk':'Plant rooms floodproofed'],[C.flood,'Flood level at street (illustrative)'],[C.grey,'Basement']];
+    } else if(active==='WEc2'){
+      lay.forEach(function(m){ var plant=m.userData.layer.indexOf('Planting')>=0||m.userData.layer.indexOf('L4_')>=0;
+        if(plant&&today){ return; } m.visible=true; if(!plant) m.renderOrder=5; focus.set(m, plant?HL(0x5FAE6E):onTop(today?0x5E9FB0:C.WE)); });
+      tag('Restrooms on every floor (positions approximate)',W(10900,11250,L[8]+1500),'warm');
+      if(!today) tag('Planting that needs no irrigation',W(17000,12800,L[11]+1200));
+      legend=[[today?0x5E9FB0:C.WE,'Restrooms']].concat(today?[]:[[0x5FAE6E,'No-irrigation planting']]);
+    } else if(active==='EAc3'){
+      lay.forEach(function(m){ m.visible=true; var plant=m.userData.layer.indexOf('Equipment')>=0;
+        focus.set(m, plant?HL(C.EA):(today?m.userData.base:HL(0xF1D3B0))); });
+      tag('Rooftop plant',W(16000,2400,L.R+3600),'warm');
+      tag('Whole envelope: cladding, glazing, louvres',W(37650,7000,L[5]));
+      if(!today) tag('≈12% below the LEED target',W(37650,7000,L[3]),'warm');
+      legend=[[0xF1D3B0,'Building envelope'],[C.EA,'Rooftop plant']];
+    } else if(active==='LTc5'){
+      lay.forEach(function(m){ m.visible=true; focus.set(m,HL(C.LT)); });
+      tag('Shared TR garage (B2) · 2 chargers + 10 EV-ready bays',W(52500,8000,4500),'warm');
+      tag('Bridge to TR',W(39000,2400,L[7]+600));
+      legend=today?[[C.LT,'Bridge to the TR Building'],[C.grey,'Parking bays, no EV provision']]:[[C.LT,'Bridge and 2 charging bays'],[0x9DB3D9,'10 EV-ready spaces']];
+    } else lay.forEach(function(m){ m.visible=true; focus.set(m,HL(C.EQ)); });
+  } else if(active==='LTc3'){
+    tag('Bus stop · about 300 m (not to scale)',new THREE.Vector3(-86,12,52),'warm');
+    tag('Shops',new THREE.Vector3(30,7.5,34)); tag('Shops',new THREE.Vector3(-34,7.5,26)); tag('Services',new THREE.Vector3(44,7.5,-24));
+    if(mode!=='today'){ tag('Possible new place',new THREE.Vector3(-58,7.5,-30)); tag('Possible new place',new THREE.Vector3(20,7.5,64)); }
+    tag('IA Building',new THREE.Vector3(0,55,0));
+    legend=[[C.LT,'Bus stop (~300 m)'],[0x6F8FC4,'Nearby shops and services']].concat(mode!=='today'?[[C.accent,'Two more nearby places']]:[]);
+  }
+  if(ghost) meshes.forEach(function(m){ if(m.visible&&!focus.has(m)) m.material=M.ghost; });
+  focus.forEach(function(mat,m){ if(!out) m.material=mat; });
+
+  /* SSc4: see through the ground to the basement */
+  if(active==='SSc4') byLayer(['01_SITE']).forEach(function(m){ m.material=M.ghost; });
 
   var bg=out?C.outage:(night?C.night:C.bg);
-  scene.background.setHex(bg); scene.fog.color.setHex(bg);
-  var fog=(ov&&ov.fog)||[170,340]; scene.fog.near=fog[0]; scene.fog.far=fog[1];
-  mats.ground.color.setHex(out?0x2A3A33:(night?0x26332D:C.ground));
-  var see=active==='SSc4';
-  mats.ground.transparent=see; mats.ground.opacity=see?0.35:1; mats.ground.depthWrite=!see; mats.ground.needsUpdate=true;
-  hemi.intensity=(out||night)?0.28:0.85; sun.intensity=(out||night)?0.08:0.6;
-  if(active!=='SSc6') canopyLight.intensity=0;
-
-  tags.rf.show=energy&&state.pv>=1; tags.ter.show=energy&&state.pv>=2; tags.per.show=energy&&state.pv>=3;
-  if(active==='EAc4'&&state.pv===0){tags.rf.show=tags.ter.show=true;}
-  tags.bat.show=energy&&state.bat>0; tags.bat.el.textContent='Battery · '+state.bat+' kWh';
-  tags.bat.pos.set(battery.position.x,3.2,battery.position.z);
-  tags.a.show=active==='EAc4'&&state.afloors; tags.crit.show=critOn;
-  tags.forEach(function(t){ if(t.credit) t.show=(t.credit===active)&&(!t.mode||t.mode===mode); });
+  scene.background.setHex(bg);
+  hemi.intensity=(out||night)?0.35:0.9; sun.intensity=(out||night)?0.1:0.65; fill.intensity=(out||night)?0.08:0.25;
 
   if(out){
     bannerEl.hidden=false;
     bannerEl.innerHTML= critOn ? '<b>Power cut.</b> PV and the '+state.bat+' kWh battery island the building and keep 3 kW of critical loads on for 72 hours.'
       : '<b>Power cut.</b> The building goes dark. Option 4 needs on-site PV with at least '+CRIT_KWH+' kWh of storage and islanding turned on.';
   } else bannerEl.hidden=true;
-  renderLegend();
+  legendEl.innerHTML=legend.map(function(x){return '<span><i style="background:'+hex(x[0])+'"></i>'+esc(x[1])+'</span>';}).join('');
+  legendEl.hidden=!legend.length||out;
 }
-function renderLegend(){
-  if(!legendEl) return;
-  var ov=active&&OV[active], l=ov&&ov.legend;
-  if(typeof l==='function') l=l(mode);
-  legendEl.innerHTML=(l||[]).map(function(x){return '<span><i style="background:'+hex(x[0])+'"></i>'+x[1]+'</span>';}).join('');
-  legendEl.hidden=!(l&&l.length);
+
+/* EQc3 "Show": turn the strategy on, cut to its floor and fly to it (Minh's logic). */
+function showStrategy(id){
+  var st=EQ.filter(function(s){return s.id===id;})[0]; if(!st) return;
+  eqOn[id]=true; setCut(st.cut||'all'); render();
+  if(!built) return;
+  var list=byLayer(st.layers||[]).filter(function(m){return m.visible;});
+  (st.storeyLayers||[]).forEach(function(x){ list=list.concat(byLayer(x[1],[x[0]])); });
+  if(['alrm','way','sym','wcall','risr','nose'].indexOf(id)>=0) return goView({p:[-96,40,46],t:[-10,22,0]});
+  if(st.extra==='buttons') return goView({p:[-8,8,6],t:[-16.5,1.5,1.6]});
+  if(st.cut==='1F') return goView('lobby');
+  if(st.only) list=list.filter(function(m){return st.only.indexOf(m.userData.storey)>=0;});
+  if(id==='bio') list=list.filter(function(m){return m.userData.storey==='9F'||m.userData.layer.indexOf('Planting')>=0;});
+  var f=frame(list); if(f) goView(f);
 }
 
 /* ------------------------------------------------------------ 6. API */
@@ -664,23 +734,28 @@ function webgl(){
 function mount(container){
   wrapEl=container;
   container.classList.add('ex-viewer');
-  container.innerHTML='<div class="ex-gl"><div class="ex-loading">Loading the 3D model…</div></div>'+
+  container.innerHTML='<div class="ex-gl"></div>'+
+    '<div class="ex-loading" data-load><div><p>Loading Minh’s 3D model…</p><div class="ex-prog"><i></i></div><small class="ex-prog-t muted"></small></div></div>'+
     '<div class="ex-toolbar" role="toolbar" aria-label="View controls">'+
     '<button type="button" class="ex-vbtn" data-view="credit">Credit view</button>'+
     '<button type="button" class="ex-vbtn" data-view="overview">Overview</button>'+
     '<button type="button" class="ex-vbtn" data-view="roof">Roof</button>'+
-    '<button type="button" class="ex-vbtn" data-view="street">Street</button></div>'+
+    '<button type="button" class="ex-vbtn" data-view="street">Street</button>'+
+    '<label class="ex-vbtn ex-cut"><span>Floors</span><select aria-label="Cut the building above a floor"><option value="all">All</option>'+
+    LEVELS.filter(function(l){return l[0]!=='RF';}).map(function(l){return '<option value="'+l[0]+'">Up to '+l[0]+'</option>';}).join('')+'</select></label></div>'+
     '<div class="ex-banner" hidden></div><div class="ex-tags"></div>'+
     '<div class="ex-legend" hidden></div>'+
     '<div class="ex-hint" aria-hidden="true">Drag to orbit · click, then scroll to zoom · model: Minh</div>';
-  host=$q('.ex-gl'); tagsEl=$q('.ex-tags'); bannerEl=$q('.ex-banner'); legendEl=$q('.ex-legend');
+  host=container.querySelector('.ex-gl'); tagsEl=container.querySelector('.ex-tags'); bannerEl=container.querySelector('.ex-banner');
+  legendEl=container.querySelector('.ex-legend'); loadEl=container.querySelector('[data-load]'); cutEl=container.querySelector('.ex-cut select');
   container.querySelector('.ex-toolbar').addEventListener('click',function(ev){
     var b=ev.target.closest('[data-view]'); if(!b||!camera) return;
     var v=b.getAttribute('data-view');
-    if(v==='credit') goView(active&&OV[active]?OV[active].view:'overview'); else goView(v);
+    goView(v==='credit'?creditView(active):v);
   });
-  function fail(msg){ container.classList.add('ex-nogl'); host.innerHTML='<div class="ex-loading ex-fail">'+msg+'</div>'; container.querySelector('.ex-toolbar').hidden=true; return false; }
-  if(!THREE||!THREE.OrbitControls) return fail('The 3D viewer could not load. The credit list and panel still work.');
+  cutEl.addEventListener('change',function(){ setCut(cutEl.value); });
+  function fail(msg){ container.classList.add('ex-nogl'); loadEl.innerHTML='<div class="ex-fail">'+msg+'</div>'; container.querySelector('.ex-toolbar').hidden=true; return false; }
+  if(!THREE||!THREE.OrbitControls||!THREE.GLTFLoader) return fail('The 3D viewer could not load. The credit list and panel still work.');
   if(!webgl()) return fail('This browser or device has WebGL turned off, so the 3D model cannot be shown. The credit list and panel still work.');
   try{ build(); }catch(err){ console.error(err); renderer=null; scene=null; return fail('The 3D viewer could not start on this device. The credit list and panel still work.'); }
   render();
@@ -688,15 +763,17 @@ function mount(container){
 }
 function highlight(code,md){
   var prev=active;
-  active=OV[code]||code==='EAc4'||code==='EAc6'?code:null;
+  active=CREDIT[code]?code:null;
   mode=md==='today'?'today':'proposed';
   if(active==='SSc6'&&prev!=='SSc6') state.night=true;
   if(active==='EAc4'||active==='EAc6'){
     if(mode!==lastEnergyMode){ var pr=PRESETS[mode==='today'?'base':'b']; for(var f in pr) state[f]=pr[f]; lastEnergyMode=mode; }
   }
+  if(active==='EQc3'&&eqMode()!==mode) (mode==='today'?eqToday:eqProposed)();
   if(active!=='EAc6') state.outage=false;
+  if(prev!==active) setCut(active&&CREDIT[active].cut||'all');
   render();
-  if(camera&&(prev!==active||firstView)){ goView(active&&OV[active]?OV[active].view:'overview',firstView); firstView=false; }
+  if(camera&&(prev!==active||firstView)){ goView(creditView(active),firstView); firstView=false; }
 }
 function renderPanel(code,el){
   panelRoot=null; panelCode=null;
@@ -705,10 +782,13 @@ function renderPanel(code,el){
   return true;
 }
 function set(key,val){ state[key]=val; render(); }
-function energyMode(){ var m=presetMatch(); return m==='base'?'today':m==='b'?'proposed':null; }
+function energyMode(){
+  if(active==='EQc3') return eqMode();
+  var m=presetMatch(); return m==='base'?'today':m==='b'?'proposed':null;
+}
 function describe(code){ return DESC[code]||''; }
 function onChange(fn){ listeners.push(fn); }
 
-return { mount:mount, highlight:highlight, renderPanel:renderPanel, set:set, get:function(k){return state[k];},
-  energyMode:energyMode, describe:describe, onChange:onChange, score:score };
+return { mount:mount, highlight:highlight, renderPanel:renderPanel, hasTool:function(c){return c==='EAc4'||c==='EAc6'||c==='EQc3';},
+  set:set, get:function(k){return state[k];}, energyMode:energyMode, describe:describe, onChange:onChange, score:score };
 })();
