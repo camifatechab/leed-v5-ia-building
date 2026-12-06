@@ -597,3 +597,19 @@ a.go-card h3 { margin: 0 0 6px; }
 .ds-key { display: inline-block; width: 10px; height: 10px; border-radius: 2px; vertical-align: 0; }
 .pager .pager-link { font-weight: 600; color: var(--accent); text-decoration: none; }
 .pager .pager-link:hover { text-decoration: underline; }
+
+/* Home hero: photo carousel (crossfade) */
+.hero-car { position: relative; height: 480px; border-radius: 12px; overflow: hidden; box-shadow: 0 10px 30px rgba(29, 42, 36, .15); background: #1d2a24; }
+.hero-car img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 60%; border: 0; border-radius: 0; box-shadow: none; opacity: 0; transition: opacity .8s ease; }
+.hero-car img.on { opacity: 1; }
+.hero-car .hc-btn { position: absolute; top: 50%; transform: translateY(-50%); width: 40px; height: 40px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, .88); color: var(--ink); font-size: 1.5rem; line-height: 1; cursor: pointer; box-shadow: 0 2px 8px rgba(0, 0, 0, .2); }
+.hero-car .hc-btn:hover { background: #fff; }
+.hero-car .hc-btn:focus-visible, .hero-car .hc-dot:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.hero-car .hc-prev { left: 12px; } .hero-car .hc-next { right: 12px; }
+.hero-car figcaption { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 28px 14px 12px; background: linear-gradient(180deg, transparent, rgba(0, 0, 0, .55)); color: #fff; font-size: .875rem; margin: 0; }
+.hero-car .hc-dots { display: flex; gap: 6px; flex: none; }
+.hero-car .hc-dot { width: 10px; height: 10px; padding: 0; border-radius: 50%; border: 2px solid #fff; background: transparent; cursor: pointer; }
+.hero-car .hc-dot[aria-current="true"] { background: #fff; }
+@media (prefers-reduced-motion: reduce) { .hero-car img { transition: none; } }
+@media (max-width: 900px) { .hero-car { height: 320px; } }
+@media (max-width: 560px) { .hero-car { height: 240px; } .hero-car .hc-btn { width: 34px; height: 34px; font-size: 1.25rem; } }

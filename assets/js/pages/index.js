@@ -13,6 +13,13 @@ LEED.ready(function (credits) {
       '<span class="sr-only">' + e(c.code + " " + c.name + ": " + a + " to " + b + " of " + m) + "</span></a>";
   }).join("");
 
+  /* Hero carousel: Jenifer's photos (class Drive, "Images for General Use"). Add a photo by adding a line here. */
+  var HERO_PHOTOS = [
+    { img: "assets/img/home/ia-entrance-colonnade.jpg", alt: "Ground-floor entrance and colonnade of the IA Building", cap: "The ground-floor entrance and colonnade", pos: "center 38%" },
+    { img: "assets/img/home/ia-tower-street.jpg", alt: "The IA Building tower seen from the street", cap: "The IA tower seen from the street", pos: "center 30%" },
+    { img: "assets/img/EQc3/ia-entrance-ramp.jpg", alt: "Entrance and ramp of the IA Building, Taiwan Tech", cap: "The entrance ramp at street level", pos: "center 72%" }
+  ];
+
   document.getElementById("app").innerHTML =
     '<section class="hero"><div class="hero-text">' +
     '<p class="kicker">Green Building Rating Systems · Taiwan Tech · Fall 2026</p>' +
@@ -24,7 +31,12 @@ LEED.ready(function (credits) {
     '<div><span class="v gain-v" data-to="' + pr + '">' + pr + '</span><span class="l"><i class="dot gain-dot"></i>with our proposals</span></div>' +
     '<div><span class="v">' + max + '</span><span class="l">available in these ' + credits.length + " credits</span></div></div>" +
     '<p class="scorebar-hint"><span class="hint-wide">Each block is one credit, sized by its points. Select a block to open its credit.</span><span class="hint-narrow">Each block is one credit. See all ' + credits.length + ' in the <a href="ia.html#scorecard">scorecard</a>.</span></p></div></div>' +
-    '<figure class="hero-img"><img src="assets/img/EQc3/ia-entrance-ramp.jpg" alt="Entrance and ramp of the IA Building, Taiwan Tech"></figure></section>' +
+    '<figure class="hero-img hero-car" aria-roledescription="carousel" aria-label="Photos of the IA Building">' +
+    HERO_PHOTOS.map(function (p, i) { return '<img src="' + e(p.img) + '" alt="' + e(p.alt) + '" style="object-position:' + e(p.pos || "center") + '"' + (i ? ' loading="lazy" aria-hidden="true"' : ' class="on"') + ">"; }).join("") +
+    '<button type="button" class="hc-btn hc-prev" aria-label="Previous photo">&lsaquo;</button><button type="button" class="hc-btn hc-next" aria-label="Next photo">&rsaquo;</button>' +
+    '<figcaption><span class="hc-cap" aria-live="polite"></span><span class="hc-dots">' +
+    HERO_PHOTOS.map(function (p, i) { return '<button type="button" class="hc-dot" data-i="' + i + '" aria-label="Photo ' + (i + 1) + '"></button>'; }).join("") +
+    "</span></figcaption></figure></section>" +
 
     '<section class="leed60" aria-labelledby="guide"><h2 id="guide">LEED in 60 seconds</h2>' +
     '<p class="lead-in"><strong>LEED (Leadership in Energy and Environmental Design)</strong> is the U.S. Green Building Council&rsquo;s rating system for green buildings. A building earns points credit by credit, and the total decides its certification level. This site uses ' + e(P.edition.name) + ".</p>" +
@@ -73,4 +85,29 @@ LEED.ready(function (credits) {
     }, 40);
     setTimeout(finish, 1400);
   }
+
+  /* Hero carousel behaviour: arrows, dots, keyboard, slow auto-advance (off for reduced motion, stops once the visitor uses it). */
+  (function () {
+    var car = document.querySelector(".hero-car"); if (!car) return;
+    var imgs = car.querySelectorAll("img"), dots = car.querySelectorAll(".hc-dot"), cap = car.querySelector(".hc-cap"), cur = 0, timer = null;
+    function show(i) {
+      cur = (i + imgs.length) % imgs.length;
+      imgs.forEach(function (im, k) { im.classList.toggle("on", k === cur); if (k === cur) im.removeAttribute("aria-hidden"); else im.setAttribute("aria-hidden", "true"); });
+      dots.forEach(function (d, k) { d.setAttribute("aria-current", k === cur ? "true" : "false"); });
+      cap.textContent = HERO_PHOTOS[cur].cap + " · Photo: Jenifer";
+    }
+    function stop() { clearInterval(timer); timer = null; }
+    car.addEventListener("click", function (ev) {
+      if (ev.target.closest(".hc-prev")) { stop(); show(cur - 1); }
+      else if (ev.target.closest(".hc-next")) { stop(); show(cur + 1); }
+      else { var d = ev.target.closest(".hc-dot"); if (d) { stop(); show(+d.dataset.i); } }
+    });
+    car.addEventListener("keydown", function (ev) {
+      if (ev.key === "ArrowLeft") { stop(); show(cur - 1); } else if (ev.key === "ArrowRight") { stop(); show(cur + 1); }
+    });
+    show(0);
+    if (imgs.length > 1 && !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) {
+      timer = setInterval(function () { if (!car.matches(":hover") && !car.contains(document.activeElement)) show(cur + 1); }, 6000);
+    }
+  })();
 });

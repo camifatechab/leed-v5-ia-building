@@ -32,8 +32,8 @@ LEED.registerCredit({
       {
         "option": "Option 2 · Path 1 Public transit",
         "doc": "Vicinity map: project, transit stops, routes and walking route",
-        "status": "Partial",
-        "have": "Cancer Center / Keelung Road stop identified. The walking route from E01 is not drawn and the distance (≤ 400 m) is not measured.",
+        "status": "Available",
+        "have": "Route map from E01 to the Cancer Center / Keelung Road stop (6 Dec 2026). Map-measured walk: about 160 m to the campus-side stop, about 200 m to the far-side stop. Both are under 400 m. Not a site survey.",
         "need": "Required"
       },
       {
@@ -46,8 +46,8 @@ LEED.registerCredit({
       {
         "option": "Option 3 · Walkable location",
         "doc": "Walk Score screenshot for the project address",
-        "status": "Missing",
-        "have": "Not found in the case files.",
+        "status": "Partial",
+        "have": "Walk Score 68 (\"Somewhat Walkable\"), read on walkscore.com on 6 Dec 2026. The site marks Taiwan as an unsupported country, and no screenshot is saved yet. This study counts places instead.",
         "need": "Required"
       },
       {
@@ -58,7 +58,7 @@ LEED.registerCredit({
         "need": "Required"
       }
     ],
-    "src": "LEED v5 BD+C Reference Guide, July 2026, Documentation section; status read from the class files (3 Dec 2026)",
+    "src": "LEED v5 BD+C Reference Guide, July 2026, Documentation section; status read from the class files (3 Dec 2026), transit map and Walk Score rows updated 6 Dec 2026",
     "notCounted": "Option 2 Path 2 (project-sponsored transit), Option 4–5 (schools only) and Option 6 (data centers and warehouses only)."
   },
   "official": {
@@ -208,6 +208,16 @@ LEED.registerCredit({
         "src": "deck:IA_Presentation.pdf s19"
       },
       {
+        "t": "Walk from E01 to the Cancer Center / Keelung Road stop, measured on the map: about 160 m to the stop on the campus side of Keelung Road, about 200 m to the stop on the far side (one signalled crossing). Both are under the 400 m limit.",
+        "src": "OpenStreetMap footway routing (routing.openstreetmap.de), 6 Dec 2026; Google Maps walking directions gave 190 m",
+        "low": true
+      },
+      {
+        "t": "Walk Score for the IA location: 68 of 100, \"Somewhat Walkable\" (walkscore.com, 6 Dec 2026). The site marks Taiwan as an unsupported country, so the number is only indicative.",
+        "src": "walkscore.com, read 6 Dec 2026",
+        "low": true
+      },
+      {
         "t": "Six counted destinations: NTUST first student restaurant 350 m (restaurant); Shinemood waffles, NTU 760 m (restaurant); Hi-Life first dormitory, NTUST 450 m (convenience store); FamilyMart Zhoushan, NTU 790 m (convenience store); NTUST post office 190 m (post office); NTU hospital Cancer Center patient care 220 m (medical clinic/office). Walk distances are assumed. Gives 1 point if public access and the 800 m routes are confirmed.",
         "src": "deck:IA_Presentation.pdf s12"
       },
@@ -239,8 +249,8 @@ LEED.registerCredit({
       },
       {
         "t": "Cancer Center / Keelung Road bus stop",
-        "where": "Keelung Road (exact position to be marked on the plan)",
-        "src": "deck:IA_Presentation.pdf s19"
+        "where": "Keelung Road, just south-west of the Lane 155 junction. Two stop poles: campus side (about 160 m walk from E01) and far side (about 200 m, across Keelung Road). See the route map.",
+        "src": "OpenStreetMap stop positions, 6 Dec 2026"
       },
       {
         "t": "Four YouBike stations",
@@ -268,7 +278,7 @@ LEED.registerCredit({
     "score": {
       "existing": 5,
       "proposed": 6,
-      "note": "Estimate: transit 4 + walkable places 1 + density 0 = 5. Using published timetables only, the score would be 2. Two more qualifying places nearby would raise it to 6.",
+      "note": "Estimate: transit 4 + walkable places 1 + density 0 = 5. Using published timetables only, the score would be 2. Bus-stop walk about 160–200 m on the map (limit 400 m). Two more qualifying places nearby would raise it to 6.",
       "change": "No building work: the score comes from location. Two more nearby places could add a point."
     },
     "evidence": [
@@ -319,7 +329,7 @@ LEED.registerCredit({
         "src": "deck:IA_Presentation.pdf s5"
       },
       {
-        "t": "All six walking distances and the public-access eligibility of the destinations are assumptions.",
+        "t": "All six destination walking distances and the public-access eligibility of the destinations are assumptions.",
         "src": "deck:IA_Presentation.pdf s12"
       },
       {
@@ -329,6 +339,10 @@ LEED.registerCredit({
       {
         "t": "BND01-B is an academic boundary, not the official property line.",
         "src": "deck:IA_Presentation.pdf s6"
+      },
+      {
+        "t": "The bus-stop walk is measured on OpenStreetMap, not surveyed on site. The E01 position on the map is placed from the ground-floor plan. Expect an error of some tens of metres.",
+        "src": "Route map, 6 Dec 2026"
       }
     ],
     "toVerify": [
@@ -337,7 +351,7 @@ LEED.registerCredit({
         "src": "deck:IA_Presentation.pdf s8"
       },
       {
-        "t": "Actual walking routes from a usable door: ≤400 m to the bus stop, ≤800 m to destinations.",
+        "t": "Actual walking routes from a usable door to the six destinations (≤800 m). The bus-stop route is map-measured (160–200 m); confirm it on site.",
         "src": "deck:IA_Presentation.pdf s12"
       },
       {
@@ -349,7 +363,7 @@ LEED.registerCredit({
         "src": "deck:IA_Presentation.pdf s17"
       },
       {
-        "t": "Measured walking distance from the IA door to the Cancer Center / Keelung Road bus stop"
+        "t": "Which stop pole (campus side or far side of Keelung Road) each counted route uses"
       },
       {
         "t": "Official IA property boundary"
@@ -369,6 +383,11 @@ LEED.registerCredit({
         "img": "assets/img/LTc3/density-400m-map.jpg",
         "caption": "Density check: the 400 m ring around boundary BND01-B and the surrounding buildings counted (green), omitted (grey) or unmatched (orange).",
         "src": "deck:IA_Presentation.pdf s6"
+      },
+      {
+        "img": "assets/img/LTc3/bus-stop-route.jpg",
+        "caption": "Walking route from E01 to the Cancer Center / Keelung Road bus stop: about 160 m to the campus-side stop, about 200 m to the far-side stop, against the 400 m limit. Measured on the map, not surveyed. Map data © OpenStreetMap contributors.",
+        "src": "OpenStreetMap data and footway routing, 6 Dec 2026"
       }
     ]
   },
@@ -394,8 +413,8 @@ LEED.registerCredit({
   },
   "openItems": [
     {
-      "kind": "missing",
-      "t": "Measured walking distance from a usable entrance to the Cancer Center / Keelung Road bus stop (must be ≤ 400 m)."
+      "kind": "check",
+      "t": "Bus-stop walk is map-measured (about 160 m campus side, about 200 m far side; limit 400 m). Confirm on site, and check which side of Keelung Road each counted route stops on."
     },
     {
       "kind": "missing",
@@ -410,8 +429,8 @@ LEED.registerCredit({
       "t": "This study uses boundary BND01-B; Howard's site plan uses a different site boundary. Agree one boundary for the whole site."
     },
     {
-      "kind": "missing",
-      "t": "Mark the bus stop and the walking route from E01 on a plan (it is not on the entrance plan yet)."
+      "kind": "check",
+      "t": "Walk Score 68 (walkscore.com, 6 Dec 2026) is flagged \"Unsupported Country\" and no screenshot is saved. Check in the Reference Guide whether a Walk Score can be used for Option 3 here; this study counts places instead."
     }
   ],
   "learn": {
@@ -449,7 +468,7 @@ LEED.registerCredit({
         "def": "Measured along real walking routes from a usable entrance, not a straight line."
       }
     ],
-    "story": "IA sits on a busy street next to campus, with frequent buses and many shops nearby. Counting bus trips and nearby places gives an estimated 5 of 6 points without any construction, and 6 if two more places qualify. Still open: a measured walk to the bus stop and a complete density count.",
+    "story": "IA sits on a busy street next to campus, with frequent buses and many shops nearby. Counting bus trips and nearby places gives an estimated 5 of 6 points without any construction, and 6 if two more places qualify. The bus stop is about 160–200 m away on the map (limit 400 m). Still open: a complete density count.",
     "status": "draft by the coordinator, owner to approve"
   },
   "tool": {
@@ -507,7 +526,7 @@ LEED.registerCredit({
         "help": "At least 3 categories are needed."
       }
     ],
-    "sample": {"floorArea": 109846.78, "landArea": 55.671787, "wkTrips": 392, "weTrips": 294, "busWalk": null, "destCount": 6, "destCategories": 3},
+    "sample": {"floorArea": 109846.78, "landArea": 55.671787, "wkTrips": 392, "weTrips": 294, "busWalk": 200, "destCount": 6, "destCategories": 3},
     "evaluate": function (v, ctx) {
     var r = { points: 0, notes: [], flags: [] };
     var d = 0, t = 0, w = 0;

@@ -1,5 +1,13 @@
 # Changelog
 
+## 6 Dec 2026 · Home photo carousel
+- The home hero photo is now a carousel of Jenifer's photos (entrance colonnade, tower from the street, entrance ramp), with arrows, dots, keyboard arrows and a slow auto-advance (off for reduced motion). New images in `assets/img/home/`; add a photo in `HERO_PHOTOS` in `assets/js/pages/index.js`.
+
+## 6 Dec 2026 · LTc3 bus-stop walk and Walk Score
+- Bus-stop walk measured on the map (OpenStreetMap routing, checked against Google Maps): about 160 m from E01 to the campus-side Cancer Center / Keelung Road stop, about 200 m to the far-side stop. Both under the 400 m limit. Not a site survey.
+- New figure `assets/img/LTc3/bus-stop-route.jpg` (route map, © OpenStreetMap contributors). Documentation rows, open items and the Score Estimator sample (bus walk 200 m) updated.
+- Walk Score 68 recorded (walkscore.com, 6 Dec 2026; the site marks Taiwan as an unsupported country). No screenshot saved yet.
+
 ## 6 Dec 2026 · SSc6 updates from Jens
 - Compliance settled: Jens confirms the building complies (it holds the certification). The contradiction is removed; the certification's name is still to be added.
 - Costs: in Jens's doc file, being uploaded to his folder. BUG ratings stay missing (no luminaire fact sheets).
