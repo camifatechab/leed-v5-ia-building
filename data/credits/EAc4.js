@@ -62,7 +62,7 @@ LEED.registerCredit({
         "option": "Third-party systems",
         "doc": "Purchase letter or contract (PPA) for the targeted threshold",
         "status": "Missing",
-        "have": "Whether NTUST can sign a PPA for IA is unknown; no price.",
+        "have": "Whether Taiwan Tech can sign a PPA for IA is unknown; no price.",
         "need": "If pursued"
       }
     ],
@@ -258,7 +258,7 @@ LEED.registerCredit({
         "src": "deck:Minh EAc4+6 s30"
       },
       {
-        "t": "Whether NTUST can sign a wheeled PPA for IA; T-REC Green-e equivalence.",
+        "t": "Whether Taiwan Tech can sign a wheeled PPA for IA; T-REC Green-e equivalence.",
         "src": "deck:Minh EAc4+6 s11, s12"
       }
     ],

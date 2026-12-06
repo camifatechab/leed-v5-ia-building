@@ -175,7 +175,7 @@ LEED.registerCredit({
         "src": "deck:Minh EAc4+6 s31"
       },
       {
-        "t": "Enrol in Taipower's Demand Response & Load Management Program through the NTUST campus account.",
+        "t": "Enrol in Taipower's Demand Response & Load Management Program through the Taiwan Tech campus account.",
         "addresses": "Option 2, 1 pt",
         "src": "deck:Minh EAc4+6 s22, s31"
       },

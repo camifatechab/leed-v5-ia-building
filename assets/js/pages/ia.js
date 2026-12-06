@@ -131,7 +131,7 @@ LEED.ready(function (credits) {
     return '<h2 id="facts">Shared project facts</h2>' +
       '<p class="muted">Every credit uses these values, so the numbers on the site agree. Assumptions are marked so they are not read as verified information.</p>' +
       '<div class="table-wrap"><table class="facts-table"><thead><tr><th>Item</th><th>Value used</th><th>Status</th><th>Basis</th></tr></thead><tbody>' +
-      F.map(function (f) { return "<tr><td><strong>" + e(f.item) + "</strong></td><td>" + e(f.value) + '</td><td><span class="fact-status ' + cls(f.status) + '">' + e(f.status) + "</span></td><td class=\"muted\">" + e(f.basis) + "</td></tr>"; }).join("") +
+      F.map(function (f) { return "<tr><td><strong>" + e(f.item) + '</strong></td><td data-label="Value used">' + e(f.value) + '</td><td data-label="Status"><span class="fact-status ' + cls(f.status) + '">' + e(f.status) + '</span></td><td class="muted" data-label="Basis">' + e(f.basis) + "</td></tr>"; }).join("") +
       "</tbody></table></div>" + '<p class="muted"><small>' + LEED.src(P.factsSource) + " Each credit page also lists its required, available and missing documents (tab “On the IA Building”).</small></p>" +
       (LEED.classView && mm.length ? '<details class="needs" open><summary>Numbers to reconcile: ' + mm.length + " (as of " + e(P.mismatchesUpdated) + ")</summary><ul>" +
         mm.map(function (m) { return '<li><span class="kind conflict">' + e(m.who) + "</span><span>" + e(m.t) + "</span></li>"; }).join("") + "</ul></details>" : "");
@@ -156,7 +156,7 @@ LEED.ready(function (credits) {
 
   document.getElementById("app").innerHTML =
     "<h1>IA Building case study</h1>" +
-    '<p class="lead">How far could a renovation of NTUST\'s IA Building go on the ' + credits.length + " credits we studied? Points today, points with our proposals, and what it would cost.</p>" +
+    '<p class="lead">How far could a renovation of Taiwan Tech\'s IA Building go on the ' + credits.length + " credits we studied? Points today, points with our proposals, and what it would cost.</p>" +
     '<nav class="jump" aria-label="On this page"><a href="#facts">Project facts</a><a href="#scorecard">Scorecard</a><a href="#platinum">Platinum scenario</a><a href="#boundaries">Boundaries</a><a href="#documents">Documents</a><a href="explore.html">3D explorer →</a></nav>' +
 
     '<div class="grid cols-2 top">' +

@@ -561,7 +561,7 @@ a.go-card h3 { margin: 0 0 6px; }
 .go-link { font-weight: 600; color: var(--accent); }
 
 /* ---------- Credit page: sticky bar (Dec 2026) ---------- */
-.credit-bar { position: sticky; top: 0; z-index: 30; background: rgba(255,255,255,.97); border: 1px solid var(--line); border-radius: 10px; margin: 16px 0 18px; padding: 6px 12px; box-shadow: 0 4px 14px rgba(29,42,36,.06); }
+.credit-bar { position: sticky; top: 0; z-index: 30; background: #fff; border: 1px solid var(--line); border-radius: 10px; margin: 16px 0 18px; padding: 6px 12px; box-shadow: 0 4px 14px rgba(29,42,36,.06); }
 .cb-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .cb-row + .cb-row { border-top: 1px solid var(--line); margin-top: 6px; padding-top: 6px; }
 .cb-back { font-weight: 600; color: var(--accent); text-decoration: none; font-size: .9rem; }
@@ -613,3 +613,12 @@ a.go-card h3 { margin: 0 0 6px; }
 @media (prefers-reduced-motion: reduce) { .hero-car img { transition: none; } }
 @media (max-width: 900px) { .hero-car { height: 320px; } }
 @media (max-width: 560px) { .hero-car { height: 240px; } .hero-car .hc-btn { width: 34px; height: 34px; font-size: 1.25rem; } }
+
+/* Shared project facts: one card per row on phones, so the page never scrolls sideways */
+@media (max-width: 640px) {
+  .facts-table thead { display: none; }
+  .facts-table, .facts-table tbody, .facts-table tr, .facts-table td { display: block; width: 100%; }
+  .facts-table tr { padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .facts-table td { border: 0; padding: 2px 0; overflow-wrap: anywhere; }
+  .facts-table td[data-label]::before { content: attr(data-label) ": "; font-weight: 600; color: var(--muted, #666); }
+}

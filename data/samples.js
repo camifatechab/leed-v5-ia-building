@@ -5,8 +5,8 @@ window.LEED_SAMPLES = [
   {
     id: "tr",
     label: "TR Building (partial data)",
-    note: "Teaching & Research Building, NTUST. Only the EV parking data is known so far (from Marc's TR deck); other credits show what is still missing.",
-    project: { name: "TR Building, NTUST (Teaching & Research)", use: "Education / classroom", scope: "Major renovation", gfa: null, floors: null, windowArea: null },
+    note: "Teaching & Research Building, Taiwan Tech. Only the EV parking data is known so far (from Marc's TR deck); other credits show what is still missing.",
+    project: { name: "TR Building, Taiwan Tech (Teaching & Research)", use: "Education / classroom", scope: "Major renovation", gfa: null, floors: null, windowArea: null },
     credits: {
       LTc5: { totalSpaces: 58, evse: 3, evReady: 0, accessible: "no" }
     },

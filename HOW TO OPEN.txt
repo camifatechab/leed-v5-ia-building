@@ -2,23 +2,25 @@ LEED v5 · IA Building website (GBRS Fall 2026)
 
 HOW TO OPEN
 1. Unzip the whole folder (right-click > Extract All). Don't open it from inside the zip.
-2. Double-click index.html. It opens in your browser. No installation or internet needed
+2. Double-click index.html. It opens in your browser. No installation or internet needed.
+   Online version: https://camifatechab.github.io/leed-v5-ia-building/
 
 PAGES
 - LEED v5 Guide: what LEED is and how it works
 - Credits: one page per credit, in plain language, with the IA Building assessment
 - IA Case Study: scorecard, boundaries, drawings
-- Score Estimator: try "Load sample: IA Building", then change or delete a value
+- 3D Explorer: Minh's 3D model; pick a credit to see where it happens on the building
+- Score Estimator: starts with the IA Building sample; change or delete a value
 - Maintain & Expand: how to update the site and add credits
 
 FOR CLASS MEMBERS
 - Click "Class view (for team members)" at the bottom of any page to see what is
   still needed for each credit.
-- Send corrections, photos, plans and costs (NTD) to the coordinators (Camila, Yelly),
+- Send corrections, photos, plans and costs (NTD) to the coordinator (Camila),
   so one master copy stays up to date.
 
 FOR FUTURE CLASSES
 - Open maintain.html (Maintain & Expand) and README.md. Each credit is one file in
   data/credits/; copy data/credits/_TEMPLATE.js to add a credit.
 
-Version: 27 Nov 2026
+Version: 6 Dec 2026

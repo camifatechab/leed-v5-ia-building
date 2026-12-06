@@ -152,7 +152,7 @@ LEED.registerCredit({
   "ia": {
     "existing": [
       {
-        "t": "Building: Industry-Academia Operation Center (醫揚大樓 / Onyx), NTUST campus, Keelung Rd Sec.4; architect Hsiao Li-Jen Architects; 11F above + 2 basement; ~7,158 m2 GFA; ~618 m2 footprint; Taiwan Smart Building Bronze.",
+        "t": "Building: Industry-Academia Operation Center (醫揚大樓 / Onyx), Taiwan Tech campus, Keelung Rd Sec.4; architect Hsiao Li-Jen Architects; 11F above + 2 basement; ~7,158 m² GFA; ~618 m² footprint; Taiwan Smart Building Bronze.",
         "src": "deck:Jens_SSc6.pdf s11"
       },
       {

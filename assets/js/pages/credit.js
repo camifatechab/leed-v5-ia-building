@@ -14,7 +14,7 @@ LEED.ready(function (credits) {
   var cat = LEED.project.categories[c.category] || {};
   var max = c.points.nc == null ? "?" : c.points.nc;
 
-  function val(v) { return v == null ? '<span class="todo" title="Not assessed yet">?</span>' : v; }
+  function val(v) { return v == null ? '<span class="todo" title="Not assessed yet">–</span>' : v; }
   function slug(t) { return "sec-" + String(t).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
   function section(title, body, cls) { return '<section class="block' + (cls ? " " + cls : "") + '" id="' + slug(title) + '"><h2 class="sec">' + e(title) + "</h2>" + body + "</section>"; }
 
@@ -149,7 +149,7 @@ LEED.ready(function (credits) {
   /* ---------- Page ---------- */
   var tabs = [["guide", "What the credit is"], ["ia", "On the IA Building"]];
   if (CV) tabs.push(["team", "Team notes"]);
-  var pts = '<div class="points-box"><div class="big">' + max + '</div><small>points available (NC)</small>' +
+  var pts = '<div class="points-box"><div class="big">' + max + '</div><small>points available (New Construction)</small>' +
     (c.points.cs != null && c.points.cs !== c.points.nc ? '<small class="cs">Core &amp; Shell max: ' + c.points.cs + "</small>" : "") + "</div>";
 
   /* Sticky bar: back to the list, the two tabs, jump links for the open tab, 3D, previous / next. */

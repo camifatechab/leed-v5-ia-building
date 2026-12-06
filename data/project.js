@@ -7,7 +7,7 @@ window.LEED_PROJECT = {
     checked: "2026-11-26",
     note: "Points for all 11 class credits were checked against this edition. The November 2025 and February 2026 editions have the same scorecard points."
   },
-  openItemsUpdated: "27 Nov 2026",
+  openItemsUpdated: "6 Dec 2026",
   course: "Green Building Rating Systems (AD 5325701), Taiwan Tech, Fall 2026",
   scopeNote: "Partial course scope: 11 selected LEED v5 credits from 10 students (Minh covers EAc4 and EAc6), not a complete LEED assessment. A full Platinum assessment would also check minimum program requirements, all prerequisites, the full scorecard and the specific LEED v5 Platinum requirements.",
 
@@ -35,7 +35,7 @@ window.LEED_PROJECT = {
 
   building: {
     name: "IA Building (Industry-Academia Operation Center / Yi Yang Building)",
-    campus: "National Taiwan University of Science and Technology (NTUST), Taipei",
+    campus: "National Taiwan University of Science and Technology (Taiwan Tech), Taipei",
     gfa: 7158.31, footprint: 618.7, floorsAbove: 11, floorsBelow: 2,
     uses: "Meeting and exhibition spaces, incubator, offices, research rooms; ground-floor shops",
     boundary: "Drawn by Howard on the ground-floor plan (draft, not a survey): (1) site / LEED project boundary, used by the site credits; (2) building boundary, all floors, used by the energy, water, materials and indoor credits; (3) lighting boundary at the property line, may extend; (4) roof area for on-site PV; (5) parking, bicycle and transit stops are off this plan. LTc3 also uses boundary 1 (agreed 6 Dec 2026); its density map was drawn earlier around the academic boundary BND01-B (about 1,010 m², court excluded).",
@@ -78,7 +78,7 @@ window.LEED_PROJECT = {
     { item: "Floors and height", value: "11 floors above ground, 2 basements; height about 49.9 m", status: "From drawings", basis: "Floors from project data; height read from the elevations" },
     { item: "Rating system", value: "LEED v5 BD+C New Construction (proposed renovation), hypothetical 2027 registration", status: "Assumed", basis: "Teaching assumption. Use NC point maximums, not Core and Shell." },
     { item: "Climate zone", value: "2A (Taipei)", status: "Assumed", basis: "To confirm against the ASHRAE 90.1 climate table" },
-    { item: "Address", value: "Keelung Road Sec. 3, Lane 155 (NTUST campus), Taipei", status: "Project data", basis: "Used by most credits" },
+    { item: "Address", value: "Keelung Road Sec. 3, Lane 155 (Taiwan Tech campus), Taipei", status: "Project data", basis: "Used by most credits" },
     { item: "Assessment boundary", value: "Building, all floors, plus a draft site boundary; IA–TR link assumed", status: "Assumed", basis: "Howard's boundary plan, read from the ground-floor plan, not a survey" },
     { item: "Window-to-wall ratio", value: "About 15% overall (± 5 points)", status: "Estimate", basis: "Visual estimate from the elevations" },
     { item: "Facade, glazing and roof areas", value: "Facade about 5,190 m²; glazing about 780 m²; roof about 619 m²", status: "Estimate", basis: "Derived from the visual dimensions; used for cost estimates only" },

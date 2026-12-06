@@ -8,16 +8,18 @@ LEED.ready(function (credits) {
     '<nav class="toc" aria-label="On this page"><ol><li><a href="#open">Open the site</a></li><li><a href="#files">How the files are organised</a></li><li><a href="#edit">Edit a credit</a></li><li><a href="#add">Add a credit or category</a></li><li><a href="#revise">When USGBC releases a revision</a></li><li><a href="#model">The 3D model</a></li><li><a href="#tool">Score Estimator rules</a></li><li><a href="#credits">Credits on the site now</a></li><li><a href="#team">Team</a></li><li><a href="#refs">References</a></li></ol></nav>' +
 
     "<h2 id=\"open\">1. Open the site</h2>" +
-    "<p>Double-click <code>index.html</code>. No installation and no internet connection are needed. It works in Chrome, Edge, Firefox and Safari.</p>" +
+    "<p>Double-click <code>index.html</code>. No installation and no internet connection are needed. It works in Chrome, Edge, Firefox and Safari. The 3D Explorer then uses the offline copy of the model (<code>assets/models/ia-model.glb.js</code>).</p>" +
 
     "<h2 id=\"files\">2. How the files are organised</h2>" +
     "<pre>website/\n" +
-    "  index.html  credits.html  credit.html  ia.html  tool.html  maintain.html   ← pages (rarely edited)\n" +
-    "  assets/css/style.css        ← colours, fonts, layout for every page\n" +
+    "  index.html  credits.html  credit.html  ia.html  explore.html  tool.html  maintain.html   ← pages (rarely edited)\n" +
+    "  assets/css/style.css        ← colours, fonts, layout for every page (explore.css: 3D Explorer only)\n" +
     "  assets/js/core.js           ← loads the data, header/footer, helpers\n" +
     "  assets/js/pages/*.js        ← one script per page (credit.js is the shared credit template)\n" +
+    "  assets/js/minh-model.js     ← Minh's 3D model viewer (3D Explorer)\n" +
+    "  assets/vendor/              ← three.js r128, the 3D library (do not edit)\n" +
     "  assets/img/&lt;CODE&gt;/          ← images for each credit\n" +
-    "  assets/models/              ← 3D model (.glb)\n" +
+    "  assets/models/              ← 3D model (ia-model.glb, plus ia-model.glb.js for double-click opening)\n" +
     "  data/project.js             ← LEED edition, categories, levels, IA Building facts, team\n" +
     "  data/manifest.js            ← which credits are shown, in order\n" +
     "  data/credits/&lt;CODE&gt;.js       ← ONE FILE PER CREDIT: content, IA assessment, tool rules\n" +
@@ -46,7 +48,7 @@ LEED.ready(function (credits) {
     "<li>For each credit, compare intent, requirements, options and points with the new text; update the credit file and its <code>source.section</code>.</li>" +
     "<li>Update the tool rules in <code>tool.evaluate</code> if thresholds changed. Test with the IA sample.</li>" +
     "<li>Record what changed and when in <code>CHANGELOG.md</code>.</li>" +
-    "<li>Change the version tag <code>?v=…</code> on every script and stylesheet link in the six <code>.html</code> files (search and replace), so visitors' browsers load the new files instead of old cached copies.</li></ol>" +
+    "<li>Change the version tag <code>?v=…</code> on every script and stylesheet link in the seven <code>.html</code> files (search and replace), so visitors' browsers load the new files instead of old cached copies.</li></ol>" +
     "<p>Current edition: <strong>" + e(P.edition.name) + "</strong> (checked " + e(P.edition.checked) + ").</p>" +
 
     '<h2 id="model">6. The 3D model</h2>' +

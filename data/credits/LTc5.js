@@ -206,7 +206,7 @@ LEED.registerCredit({
         "src": "deck:Marc_LTC7 IA.pptx s5"
       },
       {
-        "t": "OCPP 2.0.1 link to NTUST campus EMS; automated load shifting to Taipower off-peak hours",
+        "t": "OCPP 2.0.1 link to the Taiwan Tech campus EMS; automated load shifting to Taipower off-peak hours",
         "addresses": "open protocol / smart-grid functionality, supports EAc6, avoids demand surcharges",
         "src": "deck:Marc_LTC7 IA.pptx s5"
       }

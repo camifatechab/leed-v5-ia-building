@@ -14,6 +14,8 @@
    - section 5 is ours: views, text and a few schematic overlays for the credits still waiting for input.
 
    TO UPDATE THE MODEL: replace assets/models/ia-model.glb with Minh's new model/ia-model.glb.
+   Then rebuild the offline copy assets/models/ia-model.glb.js (used when the site is opened by double-click):
+   python -c "import base64;open('assets/models/ia-model.glb.js','w').write('window.IA_MODEL_GLB_B64=\"'+base64.b64encode(open('assets/models/ia-model.glb','rb').read()).decode()+'\";')"
    Layers relied on (by name): 02_STRUCTURE, 04_FACADE, 05_ROOF_PV, 06_BRIDGE, 07_CLADDING,
    08_EQc3_Accessibility (incl. LEED_v5_strategies), 09_EQc2_Occupant_Experience, 10_SSc6_Light_Pollution, 11_MRc1_Material_Reuse.
 
@@ -324,14 +326,20 @@ function build(){
 function loadModel(){
   var bar=loadEl.querySelector('.ex-prog i'), txt=loadEl.querySelector('.ex-prog-t');
   function progress(got,tot){ if(bar) bar.style.width=Math.min(100,got/tot*100)+'%'; if(txt) txt.textContent=fmt(got/1e6,1)+' of '+fmt(tot/1e6,1)+' MB'; }
-  fetch(MODEL_URL).then(function(res){
+  /* Opened by double-click (file://): browsers block fetch() there, so load the offline copy instead. */
+  var start = location.protocol==='file:' ? new Promise(function(ok,no){
+    var sc=document.createElement('script'); sc.src=MODEL_URL+'.js';
+    sc.onload=function(){ var b=atob(window.IA_MODEL_GLB_B64||''), u=new Uint8Array(b.length); for(var i=0;i<b.length;i++) u[i]=b.charCodeAt(i); window.IA_MODEL_GLB_B64=null; progress(1,1); ok(u.buffer); };
+    sc.onerror=function(){ no(new Error('offline model missing')); }; document.head.appendChild(sc);
+  }) : fetch(MODEL_URL).then(function(res){
     if(!res.ok) throw new Error('HTTP '+res.status);
     var tot=+res.headers.get('Content-Length')||MODEL_BYTES;
     if(!res.body||!res.body.getReader) return res.arrayBuffer();
     var rd=res.body.getReader(), parts=[], got=0;
     function pump(){ return rd.read().then(function(r){ if(r.done) return new Blob(parts).arrayBuffer(); parts.push(r.value); got+=r.value.length; progress(got,tot); return pump(); }); }
     return pump();
-  }).then(function(ab){
+  });
+  start.then(function(ab){
     return new Promise(function(ok,no){ new THREE.GLTFLoader().parse(ab,'',ok,no); });
   }).then(function(gltf){
     gltf.scene.traverse(function(o){
@@ -404,7 +412,7 @@ function animate(){
     if(cutKey!=='all'&&t.pos.y>LV[cutKey]+1.7+4){t.el.hidden=true;return;}
     v.copy(t.pos).project(camera);
     if(v.z>1||Math.abs(v.x)>1.05||Math.abs(v.y)>1.05){t.el.hidden=true;return;}
-    t.el.hidden=false; t.el.style.left=((v.x+1)/2*w)+'px'; t.el.style.top=((1-v.y)/2*h-4)+'px';
+    t.el.hidden=false; var hw=t.el.offsetWidth/2+6, tx=(v.x+1)/2*w; t.el.style.left=Math.max(hw,Math.min(w-hw,tx))+'px'; t.el.style.top=Math.max(t.el.offsetHeight+6,(1-v.y)/2*h-4)+'px';
   });
 }
 
@@ -497,7 +505,7 @@ var DESC={
   EQc2:'Room RA0601 on 6F (AI Game Research Center), modelled with its walls, ceiling, desks, lights and plants. The floor is cut at 6F. Proposed adds the plants and operable shades.',
   SSc6:'Night view of the real exterior fixtures, the two shop signs and the window glow. Today: signs lit and spilling light after hours. Proposed: signs off and interiors dimmed after curfew by the BEMS.',
   SSc4:'The basement slab and the stair down to B1, cut at B1, under a translucent flood level at the street. Today the plant rooms are at risk (red); Proposed floodproofs them (green) with a barrier at street level.',
-  LTc3:'Location credit: no building work. Markers show the bus stop (about 300 m away, drawn closer than scale) and nearby shops and services. Proposed adds the two extra nearby places that could add a point.',
+  LTc3:'Location credit: no building work. Markers show the bus stop (about 160–200 m walk, drawn closer than scale) and nearby shops and services. Proposed adds the two extra nearby places that could add a point.',
   LTc5:'The half bridge to the TR Building (from the model) and the shared TR garage (B2, schematic): 2 charging bays and 10 EV-ready spaces. Bays are drawn at grade so they can be seen.',
   WEc2:'Restroom positions on every floor and the planting strips and terrace beds (from the model). Proposed: lower-flow toilets, urinals and taps, plus planting that needs no irrigation.',
   EAc3:'Energy efficiency covers the whole building: cladding, glazing, louvres and rooftop plant (all from the model). Proposed: about 12% below the LEED target with efficient equipment and plug-load control.'
@@ -551,7 +559,7 @@ function buildOurOverlays(){
   prism([[-890,-400],[37460,-400],[37460,15360],[5070,15360],[5070,14000],[-890,14000]],0,1000,fade(C.SS,0.45),barrier);
   OURS.SSc4.update=function(md){ var ok=md!=='today'; plantRoomM.color.setHex(ok?C.SS:C.bad); barrier.visible=ok; };
 
-  /* LTc3: bus stop (~300 m) and nearby shops */
+  /* LTc3: bus stop (about 160–200 m walk) and nearby shops */
   g=G('LTc3');
   var ring=new THREE.Mesh(new THREE.RingGeometry(99.4,100,96),fade(C.LT,0.5)); ring.rotation.x=-Math.PI/2; ring.position.y=0.08; g.add(ring);
   pin(g,-86,52,9,C.LT,2);
@@ -687,11 +695,11 @@ function applyScene(s){
       legend=today?[[C.LT,'Bridge to the TR Building'],[C.grey,'Parking bays, no EV provision']]:[[C.LT,'Bridge and 2 charging bays'],[0x9DB3D9,'10 EV-ready spaces']];
     } else lay.forEach(function(m){ m.visible=true; focus.set(m,HL(C.EQ)); });
   } else if(active==='LTc3'){
-    tag('Bus stop · about 300 m (not to scale)',new THREE.Vector3(-86,12,52),'warm');
+    tag('Bus stop · 160–200 m walk (not to scale)',new THREE.Vector3(-86,12,52),'warm');
     tag('Shops',new THREE.Vector3(30,7.5,34)); tag('Shops',new THREE.Vector3(-34,7.5,26)); tag('Services',new THREE.Vector3(44,7.5,-24));
     if(mode!=='today'){ tag('Possible new place',new THREE.Vector3(-58,7.5,-30)); tag('Possible new place',new THREE.Vector3(20,7.5,64)); }
     tag('IA Building',new THREE.Vector3(0,55,0));
-    legend=[[C.LT,'Bus stop (~300 m)'],[0x6F8FC4,'Nearby shops and services']].concat(mode!=='today'?[[C.accent,'Two more nearby places']]:[]);
+    legend=[[C.LT,'Bus stop (160–200 m walk)'],[0x6F8FC4,'Nearby shops and services']].concat(mode!=='today'?[[C.accent,'Two more nearby places']]:[]);
   }
   if(ghost) meshes.forEach(function(m){ if(m.visible&&!focus.has(m)) m.material=M.ghost; });
   focus.forEach(function(mat,m){ if(!out) m.material=mat; });

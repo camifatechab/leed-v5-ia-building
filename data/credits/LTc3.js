@@ -54,7 +54,7 @@ LEED.registerCredit({
         "option": "Option 3 · Walkable location",
         "doc": "Vicinity map and table of uses within 800 m walking distance",
         "status": "Partial",
-        "have": "Official listings and a Google Maps capture (13 Oct). Walking distances and public access to NTU/NTUST uses are assumptions.",
+        "have": "Official listings and a Google Maps capture (13 Oct). Walking distances and public access to NTU/Taiwan Tech uses are assumptions.",
         "need": "Required"
       }
     ],
@@ -174,7 +174,7 @@ LEED.registerCredit({
   "ia": {
     "existing": [
       {
-        "t": "IA = Yi Yang Building, NTUST, Taipei. The existing building is used as a classroom case.",
+        "t": "IA = Yi Yang Building, Taiwan Tech, Taipei. The existing building is used as a classroom case.",
         "src": "deck:IA_Presentation.pdf s1"
       },
       {
@@ -192,7 +192,7 @@ LEED.registerCredit({
         "low": true
       },
       {
-        "t": "Density inventory: 14 checked records = 109,846.78 m² floor space; whole mapped screening area 55.671787 ha; partial density 1,973.11 m²/ha. 0 density points claimed because the data is incomplete, not because the area fails.",
+        "t": "Density inventory: 14 checked records = about 109,850 m² floor space; whole mapped screening area about 55.7 ha; partial density about 1,970 m²/ha. 0 density points claimed because the data is incomplete, not because the area fails.",
         "src": "deck:IA_Presentation.pdf s8"
       },
       {
@@ -359,7 +359,7 @@ LEED.registerCredit({
         "src": "deck:IA_Presentation.pdf s11"
       },
       {
-        "t": "Public access to NTUST/NTU destinations; eligibility of the NTU farm shop and NTUST pool.",
+        "t": "Public access to Taiwan Tech/NTU destinations; eligibility of the NTU farm shop and NTUST pool.",
         "src": "deck:IA_Presentation.pdf s17"
       },
       {

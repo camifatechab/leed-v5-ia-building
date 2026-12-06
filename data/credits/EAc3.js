@@ -423,7 +423,7 @@ LEED.registerCredit({
         "def": "The building's energy index compared with the LEED target index."
       }
     ],
-    "story": "No energy model of IA exists yet, so today's score is unknown. The class example improves on the target by about 12% for 4 points; Platinum needs 8, which means roughly 24% better. Better glazing and shading, efficient lighting with controls and more efficient air conditioning are the candidate upgrades.",
+    "story": "No energy model of IA exists yet, so today's score is not assessed yet. The class example improves on the target by about 12% for 4 points; Platinum needs 8, which means roughly 24% better. Better glazing and shading, efficient lighting with controls and more efficient air conditioning are the candidate upgrades.",
     "status": "draft by the coordinator, owner to approve"
   },
   "tool": {

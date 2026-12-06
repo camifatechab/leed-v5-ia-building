@@ -13,7 +13,7 @@ LEED.ready(function (credits) {
     { id: "floors", label: "Floors above ground", unit: "floors", type: "number", required: false },
     { id: "windowArea", label: "Total window area", unit: "m²", type: "number", required: false }
   ];
-  var IA_PROJECT = { name: "IA Building, NTUST (class sample)", use: "Mixed use", scope: "Major renovation", gfa: 7158.31, floors: 11, windowArea: null };
+  var IA_PROJECT = { name: "IA Building, Taiwan Tech (class sample)", use: "Mixed use", scope: "Major renovation", gfa: 7158.31, floors: 11, windowArea: null };
 
   /* Starting points: the IA sample (built from each credit's tool.sample), extra samples, and a blank form. */
   var STARTS = [{ id: "ia", label: "IA sample", note: "IA Building as it is today, from the class studies. Change any value and watch the estimate." }]
@@ -290,6 +290,8 @@ LEED.ready(function (credits) {
 
   var stored = null;
   try { stored = JSON.parse(localStorage.getItem(STORE) || "null"); } catch (err) { stored = null; }
-  if (stored) { setStart(stored.start || "ia", stored); if (stored.edited) markEdited(true); }
-  else setStart("ia");
+  // Keep saved answers only if the user typed them; otherwise reload the sample fresh,
+  // so an old saved copy never hides newer sample data (e.g. the LTc3 bus-stop walk).
+  if (stored && stored.edited) { setStart(stored.start || "ia", stored); markEdited(true); }
+  else setStart((stored && stored.start) || "ia");
 });

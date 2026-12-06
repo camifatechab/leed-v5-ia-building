@@ -1,5 +1,5 @@
 /* =====================================================================
-   Explore in 3D (demo) — explore.html only. Loaded after style.css and uses its tokens
+   3D Explorer — explore.html only. Loaded after style.css and uses its tokens
    (--ink, --accent, --accent-soft, --line, ...). .ex-* = page layout and viewer chrome;
    .mm-* = Minh's EAc4 / EAc6 controls (assets/js/minh-model.js), restyled to the site.
    ===================================================================== */

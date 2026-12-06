@@ -1,4 +1,4 @@
-/* Explore the IA Building in 3D (demo page, not linked from the menu; open explore.html or explore.html?c=EAc4).
+/* Explore the IA Building in 3D (in the menu as "3D Explorer"; open explore.html or explore.html?c=EAc4).
    One screen: a row of credit chips on top, Minh's 3D model in the middle (assets/js/minh-model.js) with a
    floating Today / Proposed switch, and the credit panel on the right (only the panel scrolls).
    Keys: ← → step through the credits, T / P switch Today / Proposed. */
@@ -24,7 +24,7 @@ LEED.ready(function (credits) {
   }).join("");
 
   app.innerHTML =
-    '<div class="ex-bar"><h1>Explore in 3D</h1><span class="ex-kicker">Demo · 3D model by Minh</span>' +
+    '<div class="ex-bar"><h1>3D Explorer</h1><span class="ex-kicker">3D model by Minh</span>' +
     '<details class="ex-info"><summary aria-label="About this page">i</summary><div class="ex-info-pop">' +
     "<p>Pick a credit to see where it happens on the building, then switch between the building today and with our proposal.</p>" +
     '<p>The 3D model is Minh&rsquo;s Rhino model of the IA Building, with his EAc4 / EAc6 calculator and Jenifer&rsquo;s EQc3 strategies (<a href="https://lycongminh197.github.io/ia-energy-model" target="_blank" rel="noopener">Minh&rsquo;s first version</a>). Credits still waiting for input show the parts of the model they concern; a few markers (bus stop, garage, flood level) are schematic, not surveyed.</p>' +

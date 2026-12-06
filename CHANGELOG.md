@@ -1,5 +1,14 @@
 # Changelog
 
+## 6 Dec 2026 · UI/UX audit quick fixes
+- 3D Explorer: LTc3 bus stop now "160–200 m walk" (was about 300 m); labels stay inside the frame; "Demo" removed, heading "3D Explorer".
+- 3D Explorer works when the site is opened by double-click: offline copy of the model in `assets/models/ia-model.glb.js` (rebuild it when `ia-model.glb` changes; see `minh-model.js`).
+- Score Estimator reloads the current sample unless the visitor typed their own values (old saved copies no longer hide new sample data).
+- Wording: Taiwan Tech instead of NTUST in general text; unknown scores read "not assessed" / "–" everywhere; LTc3 density figures rounded; "points available (New Construction)"; open-items date 6 Dec.
+- IA case study: the shared facts table shows one card per row on phones (no sideways scrolling).
+- Home: removed the edition note that repeated the footer. Credit pages: solid sticky bar.
+- HOW TO OPEN.txt and "For next year" file list updated (3D Explorer, explore files, vendor, offline model).
+
 ## 6 Dec 2026 · LTc3 uses Howard's site boundary
 - Camila and Howard agreed one boundary: LTc3 now uses Howard's site boundary (boundary 1, court included) like the other site credits. The density map still shows the earlier ring around BND01-B and will be redrawn with the density total. The contradiction is removed from LTc3 and from the class-view "Numbers to reconcile" list.
 

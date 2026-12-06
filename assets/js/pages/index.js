@@ -10,7 +10,7 @@ LEED.ready(function (credits) {
     var s = c.ia.score || {}, m = c.points.nc || 0, a = s.existing || 0, b = Math.max(s.proposed || 0, a);
     return '<a class="seg" href="credit.html?c=' + e(c.code) + '#ia" style="flex-grow:' + m + '" title="' + e(c.code + " " + c.name + ": " + (s.existing == null ? "–" : s.existing) + " → " + (s.proposed == null ? "–" : s.proposed) + " of " + m + " points (" + c.owner + ")") + '">' +
       '<span class="gain" data-w="' + (m ? 100 * b / m : 0) + '"></span><span class="now" data-w="' + (m ? 100 * a / m : 0) + '"></span>' +
-      '<span class="sr-only">' + e(c.code + " " + c.name + ": " + a + " to " + b + " of " + m) + "</span></a>";
+      '<span class="sr-only">' + e(c.code + " " + c.name + ": " + (s.existing == null ? "not assessed today" : a) + " to " + b + " of " + m) + "</span></a>";
   }).join("");
 
   /* Hero carousel: Jenifer's photos (class Drive, "Images for General Use"). Add a photo by adding a line here. */
@@ -58,9 +58,7 @@ LEED.ready(function (credits) {
     '<p class="muted">Pick a credit and switch between the building today and with our proposals. Model by Minh.</p><span class="go-link">Open the 3D explorer →</span></a>' +
     '<a class="card go-card" href="ia.html"><p class="go-kicker">IA case study</p><h3>' + ex + ' points today · ' + pr + ' with our proposals</h3>' +
     '<p class="muted">Credit by credit: evidence, costs, documents still missing, and the Platinum scenario.</p><span class="go-link">Open the case study →</span></a>' +
-    "</div></section>" +
-
-    '<p class="muted"><small>Every page uses <a href="' + e(P.edition.url) + '" target="_blank" rel="noopener">' + e(P.edition.name) + "</a>. " + e(P.edition.note) + "</small></p>";
+    "</div></section>";
 
 
   /* Grow the score bar from 0 and count the numbers up (skipped if the visitor prefers reduced motion).
