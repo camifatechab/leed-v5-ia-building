@@ -1,5 +1,9 @@
 # Changelog
 
+## 6 Dec 2026 · SSc6 updates from Jens
+- Compliance settled: Jens confirms the building complies (it holds the certification). The contradiction is removed; the certification's name is still to be added.
+- Costs: in Jens's doc file, being uploaded to his folder. BUG ratings stay missing (no luminaire fact sheets).
+
 ## 6 Dec 2026 · Tool renamed "Score Estimator"
 - The assessment tool is now called "Score Estimator" (menu, page title, heading, maintenance guide, HOW TO OPEN). Same page (tool.html) and same behaviour.
 

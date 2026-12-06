@@ -94,7 +94,7 @@ window.LEED_PROJECT = {
     { who: "Scorecard slides", t: "Some maximums are Core and Shell values (WEc2 7, EAc3 7, EAc4 4, MRc1 5). The site uses New Construction: WEc2 8, EAc3 10, EAc4 5, MRc1 3." },
     { who: "Scorecard slides", t: "LTc3: the 'two more places' point is on the wrong row. EQc3: the status does not match its row. SSc1 is listed but is not one of our 11 credits." },
     { who: "Minh", t: "EAc4 uses the low energy case (566 MWh) while EAc6 uses the high peak demand (369 kW). Use the same case in both credits." },
-    { who: "Jens", t: "SSc6: the summary says the building complies at night; the 3D-model brief says it fails (interior light spill, lit shop sign). The address is written as Keelung Rd Sec. 4." },
+    { who: "Jens", t: "SSc6: the address is written as Keelung Rd Sec. 4; other credits use Sec. 3 Lane 155." },
     { who: "Camila / Howard", t: "LTc3 uses boundary BND01-B; Howard's site plan uses a different site boundary. Agree one boundary." }
   ],
 
