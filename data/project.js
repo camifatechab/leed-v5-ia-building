@@ -38,7 +38,7 @@ window.LEED_PROJECT = {
     campus: "National Taiwan University of Science and Technology (NTUST), Taipei",
     gfa: 7158.31, footprint: 618.7, floorsAbove: 11, floorsBelow: 2,
     uses: "Meeting and exhibition spaces, incubator, offices, research rooms; ground-floor shops",
-    boundary: "Drawn by Howard on the ground-floor plan (draft, not a survey): (1) site / LEED project boundary, used by the site credits; (2) building boundary, all floors, used by the energy, water, materials and indoor credits; (3) lighting boundary at the property line, may extend; (4) roof area for on-site PV; (5) parking, bicycle and transit stops are off this plan. The LTc3 study used a similar academic boundary, BND01-B (about 1,010 m², court excluded).",
+    boundary: "Drawn by Howard on the ground-floor plan (draft, not a survey): (1) site / LEED project boundary, used by the site credits; (2) building boundary, all floors, used by the energy, water, materials and indoor credits; (3) lighting boundary at the property line, may extend; (4) roof area for on-site PV; (5) parking, bicycle and transit stops are off this plan. LTc3 also uses boundary 1 (agreed 6 Dec 2026); its density map was drawn earlier around the academic boundary BND01-B (about 1,010 m², court excluded).",
     trLink: "Both drawings place the IA–TR connection on the east side. Yelly's SSc4 linking plan describes it as an underground link at B1/B2, reported by the client and not surveyed; Howard's boundary plan draws the same route as an assumed bridge (boundary 6), to be included only if it is shared with TR. Still to be confirmed: the level on site, and whether the link is inside the project boundary.",
     framework: "LEED v5 BD+C (New Construction), proposed renovation, class exercise",
     drawingsSource: "Completion drawings, Hsiao Li-Jen Architect & Associates (2019); boundaries marked by Howard (Nov 2026)",
@@ -94,8 +94,7 @@ window.LEED_PROJECT = {
     { who: "Scorecard slides", t: "Some maximums are Core and Shell values (WEc2 7, EAc3 7, EAc4 4, MRc1 5). The site uses New Construction: WEc2 8, EAc3 10, EAc4 5, MRc1 3." },
     { who: "Scorecard slides", t: "LTc3: the 'two more places' point is on the wrong row. EQc3: the status does not match its row. SSc1 is listed but is not one of our 11 credits." },
     { who: "Minh", t: "EAc4 uses the low energy case (566 MWh) while EAc6 uses the high peak demand (369 kW). Use the same case in both credits." },
-    { who: "Jens", t: "SSc6: the address is written as Keelung Rd Sec. 4; other credits use Sec. 3 Lane 155." },
-    { who: "Camila / Howard", t: "LTc3 uses boundary BND01-B; Howard's site plan uses a different site boundary. Agree one boundary." }
+    { who: "Jens", t: "SSc6: the address is written as Keelung Rd Sec. 4; other credits use Sec. 3 Lane 155." }
   ],
 
   team: [

@@ -1,5 +1,8 @@
 # Changelog
 
+## 6 Dec 2026 · LTc3 uses Howard's site boundary
+- Camila and Howard agreed one boundary: LTc3 now uses Howard's site boundary (boundary 1, court included) like the other site credits. The density map still shows the earlier ring around BND01-B and will be redrawn with the density total. The contradiction is removed from LTc3 and from the class-view "Numbers to reconcile" list.
+
 ## 6 Dec 2026 · Home photo carousel
 - The home hero photo is now a carousel of Jenifer's photos (entrance colonnade, tower from the street, entrance ramp), with arrows, dots, keyboard arrows and a slow auto-advance (off for reduced motion). New images in `assets/img/home/`; add a photo in `HERO_PHOTOS` in `assets/js/pages/index.js`.
 

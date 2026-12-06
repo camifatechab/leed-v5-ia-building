@@ -19,7 +19,7 @@ LEED.registerCredit({
         "option": "Option 1 · Density",
         "doc": "Vicinity map: buildable land, project site and footprints of existing buildings",
         "status": "Partial",
-        "have": "Footprints from Taipei building permit records. Boundary BND01-B is an academic boundary, not the official property line.",
+        "have": "Footprints from Taipei building permit records. The project boundary is now Howard's site boundary (boundary 1 on his plan), agreed 6 Dec 2026; the density map still uses the earlier study boundary BND01-B. Neither is the official property line.",
         "need": "Required"
       },
       {
@@ -183,8 +183,8 @@ LEED.registerCredit({
         "low": true
       },
       {
-        "t": "Selected academic project boundary BND01-B: study land about 1,010 m², excluding the court. Not an official property boundary.",
-        "src": "deck:IA_Presentation.pdf s6"
+        "t": "Project boundary: Howard's site boundary (boundary 1 on his plan), which includes the court. Agreed with Howard on 6 Dec 2026 so all site credits use the same boundary. The earlier LTc3 study boundary BND01-B (about 1,010 m², court excluded) was used for the density map. Neither is the official property line.",
+        "src": "Howard, D1_plan_boundaries.png; deck:IA_Presentation.pdf s6"
       },
       {
         "t": "Density was checked on a map of the buildings within 400 m of the project boundary (October 2026).",
@@ -243,7 +243,7 @@ LEED.registerCredit({
         "src": "deck:IA_Presentation.pdf s5"
       },
       {
-        "t": "Project boundary BND01-B (~1,010 m², excluding the court) and 400 m density offset ring",
+        "t": "Project boundary: Howard's site boundary (boundary 1, court included). The 400 m density ring on the map is drawn around the earlier boundary BND01-B",
         "where": "Site / campus context map",
         "src": "deck:IA_Presentation.pdf s6"
       },
@@ -337,7 +337,7 @@ LEED.registerCredit({
         "src": "deck:IA_Presentation.pdf s11"
       },
       {
-        "t": "BND01-B is an academic boundary, not the official property line.",
+        "t": "Howard's site boundary is drawn on the ground-floor plan, not surveyed; it is not the official property line.",
         "src": "deck:IA_Presentation.pdf s6"
       },
       {
@@ -370,8 +370,8 @@ LEED.registerCredit({
       }
     ],
     "boundary": {
-      "t": "The study treats IA alone as the project. Boundary BND01-B (about 1,010 m²) excludes the court; the link to TR is not part of this credit.",
-      "src": "deck:IA_Presentation.pdf s2"
+      "t": "The study treats IA alone as the project, inside Howard's site boundary (boundary 1 on his plan), which includes the court. The link to TR is not part of this credit. The density map was drawn around the earlier boundary BND01-B (about 1,010 m², court excluded); redraw the 400 m ring from Howard's boundary when the density total is completed.",
+      "src": "Howard, D1_plan_boundaries.png; deck:IA_Presentation.pdf s2"
     },
     "figures": [
       {
@@ -381,7 +381,7 @@ LEED.registerCredit({
       },
       {
         "img": "assets/img/LTc3/density-400m-map.jpg",
-        "caption": "Density check: the 400 m ring around boundary BND01-B and the surrounding buildings counted (green), omitted (grey) or unmatched (orange).",
+        "caption": "Density check: the 400 m ring around the earlier study boundary BND01-B and the surrounding buildings counted (green), omitted (grey) or unmatched (orange). The project now uses Howard's site boundary, so the ring will move slightly when it is redrawn.",
         "src": "deck:IA_Presentation.pdf s6"
       },
       {
@@ -395,15 +395,15 @@ LEED.registerCredit({
     "floorPlan": [
       "Ground floor: mark E01 core lobby (R0101, west core by the elevators and Stair A) as the assumed LTc3 walking-origin door (s5)",
       "Ground floor: mark E04 (south door of shop FA0101) and E06 (north-east door by Stair B) as shop doors, noting they do not prove access to the rest of IA (s5)",
-      "Site plan: draw academic boundary BND01-B (~1,010 m², excluding the court) and note it is not the official property line (s6)",
-      "Context map: 400 m density offset ring around BND01-B (plus the 396 m sensitivity ring) (s6)",
+      "Site plan: use Howard's site boundary (boundary 1, court included) as the LTc3 project boundary; note it is not the official property line",
+      "Context map: 400 m density offset ring around Howard's site boundary (the current map uses BND01-B, s6)",
       "Context map: walking route from E01 to the Cancer Center / Keelung Road bus stop with the 400 m limit; list routes 907, 673, 棕12, 棕22, 綠11, 基隆路幹線, 1, 672, 688 (s10, s11, s19)",
       "Context map: six destinations with assumed walk distances (post office 190 m, Cancer Center 220 m, first student restaurant 350 m, Hi-Life 450 m, Shinemood 760 m, FamilyMart Zhoushan 790 m) and the 800 m walk limit (s12)",
       "Optional: NTU farm shop and NTUST pool as unverified extra destinations (s17); four YouBike stations (s14)"
     ],
     "rhino": [
       "Layer LTc3_Entrances: E01 core lobby door and E04/E06 shop doors on the IA ground floor (existing)",
-      "Layer LTc3_Boundary: BND01-B site boundary polygon (~1,010 m², court excluded)",
+      "Layer LTc3_Boundary: Howard's site boundary (boundary 1, court included)",
       "Layer LTc3_Density400m: 400 m offset ring; surrounding buildings coloured retained / omitted / unmatched as on s6",
       "Layer LTc3_WalkRoutes: walking-path curves from E01 to the bus stop and to the six destinations",
       "Layer LTc3_Transit: Keelung Road bus stop marker and YouBike station markers",
@@ -425,8 +425,8 @@ LEED.registerCredit({
       "t": "Transit 4/4 relies on estimated trips for 4 routes; published timetables alone give 1/4 (conservative case 2/6)."
     },
     {
-      "kind": "conflict",
-      "t": "This study uses boundary BND01-B; Howard's site plan uses a different site boundary. Agree one boundary for the whole site."
+      "kind": "check",
+      "t": "Boundary agreed (6 Dec): LTc3 now uses Howard's site boundary. Redraw the 400 m density ring from it when the density total is completed."
     },
     {
       "kind": "check",
