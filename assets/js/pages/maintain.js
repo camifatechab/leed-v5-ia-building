@@ -5,7 +5,7 @@ LEED.ready(function (credits) {
   document.getElementById("app").innerHTML =
     "<h1>Maintain &amp; expand this website</h1>" +
     '<p class="lead">For future GBRS classes. Always review the latest official USGBC requirements before updating content or adding credits.</p>' +
-    '<nav class="toc" aria-label="On this page"><ol><li><a href="#open">Open the site</a></li><li><a href="#files">How the files are organised</a></li><li><a href="#edit">Edit a credit</a></li><li><a href="#add">Add a credit or category</a></li><li><a href="#revise">When USGBC releases a revision</a></li><li><a href="#model">The 3D model</a></li><li><a href="#tool">Assessment tool rules</a></li><li><a href="#credits">Credits on the site now</a></li><li><a href="#team">Team</a></li><li><a href="#refs">References</a></li></ol></nav>' +
+    '<nav class="toc" aria-label="On this page"><ol><li><a href="#open">Open the site</a></li><li><a href="#files">How the files are organised</a></li><li><a href="#edit">Edit a credit</a></li><li><a href="#add">Add a credit or category</a></li><li><a href="#revise">When USGBC releases a revision</a></li><li><a href="#model">The 3D model</a></li><li><a href="#tool">Score Estimator rules</a></li><li><a href="#credits">Credits on the site now</a></li><li><a href="#team">Team</a></li><li><a href="#refs">References</a></li></ol></nav>' +
 
     "<h2 id=\"open\">1. Open the site</h2>" +
     "<p>Double-click <code>index.html</code>. No installation and no internet connection are needed. It works in Chrome, Edge, Firefox and Safari.</p>" +
@@ -32,14 +32,14 @@ LEED.ready(function (credits) {
     "<li><code>learn</code> holds the plain-language part: one-line summary (shown in the credit list), a short explanation under “Why it matters”, how to earn points and the short IA story. The official intent, point ranges and LEED v5 impact areas go in <code>official</code>, copied as written in the Reference Guide. Keep it short and jargon-free; detailed notes go in <code>requirements</code>, <code>options</code> and <code>ia</code>.</li>" +
     "<li>Update <code>openItems</code>: the list shown in the \"What's still needed\" box at the top of the page. Remove an item once it is resolved; an empty list shows \"Nothing open\". Update the date in <code>data/project.js → openItemsUpdated</code>.</li>" +
     "<li>Change <code>status</code> from <code>draft</code> to <code>reviewed</code> or <code>final</code>.</li>" +
-    "<li>Reload the page. If the file has a typo, a red banner names the file; press F12 → Console for the line number.</li><li>After every edit, check three places: the credit page (both tabs), the IA scorecard row and totals, and the assessment tool with the IA sample.</li></ol>" +
+    "<li>Reload the page. If the file has a typo, a red banner names the file; press F12 → Console for the line number.</li><li>After every edit, check three places: the credit page (both tabs), the IA scorecard row and totals, and the Score Estimator with the IA sample.</li></ol>" +
 
     "<h3>Class view</h3><p>Add <code>?class=1</code> to any address (or use \"Show class working notes\" in the footer) to see the team's working information: the \"What's still needed\" box, draft status and team notes. <code>?class=0</code> turns it off. Visitors never see these unless they turn class view on.</p>" +
     "<h2 id=\"add\">4. Add a new credit or category</h2><ol>" +
     "<li>Copy <code>data/credits/_TEMPLATE.js</code> to <code>data/credits/&lt;CODE&gt;.js</code> and fill it in.</li>" +
     "<li>Add <code>\"&lt;CODE&gt;\"</code> to the list in <code>data/manifest.js</code>.</li>" +
     "<li>A new category only needs one line in <code>data/project.js → categories</code> (and a colour in <code>style.css</code>).</li>" +
-    "<li>The credit list, IA scorecard and assessment tool pick it up automatically.</li></ol>" +
+    "<li>The credit list, IA scorecard and Score Estimator pick it up automatically.</li></ol>" +
 
     "<h2 id=\"revise\">5. When USGBC releases a revision</h2><ol>" +
     "<li>Update <code>data/project.js → edition</code> (name, link, date checked).</li>" +
@@ -54,7 +54,7 @@ LEED.ready(function (credits) {
     "The building is Minh's Rhino model, exported as <code>assets/models/ia-model.glb</code>; every part keeps its Rhino layer name, and each credit highlights its layers. To update the building, re-export it with the tools in Minh's package (README in his Drive folder \"Interactive 3d package\") and replace that file, keeping the layer names. EQc3 strategies are the <code>EQ</code> list in section 2b; credits still waiting for input are set up in section 5 (<code>CREDIT</code> and <code>DESC</code>).</p>" +
     "<p>The older Rhino export (<code>assets/models/ia-building.glb.js</code>, viewer <code>assets/js/hero3d.js</code>) is no longer shown on the home page; it is kept in case it is needed again.</p>" +
 
-    "<h2 id=\"tool\">7. Assessment tool rules</h2>" +
+    "<h2 id=\"tool\">7. Score Estimator rules</h2>" +
     "<p>Each credit file has a <code>tool</code> block: <code>inputs</code> (questions with labels and units), <code>sample</code> (IA values for the sample button) and <code>evaluate(v, ctx)</code>, which returns <code>{ points, notes, flags }</code>. " +
     "Return <code>points: null</code> when there is not enough information. Use <code>flags</code> for uncertainty and assumptions, so users can see why a result is provisional.</p>" +
 

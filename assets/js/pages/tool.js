@@ -48,7 +48,7 @@ LEED.ready(function (credits) {
   }
 
   app.innerHTML =
-    "<h1>Building assessment tool</h1>" +
+    "<h1>Score Estimator</h1>" +
     '<p class="lead">Enter what you know. Get an estimate for ' + credits.length + " LEED v5 credits, see what is missing and what to improve.</p>" +
     '<div class="card tool-bar"><div class="start"><span class="start-label">Start from</span><div class="seg-switch" role="group" aria-label="Start from">' +
     STARTS.map(function (s) { return '<button type="button" data-start="' + e(s.id) + '" aria-pressed="false">' + e(s.label) + "</button>"; }).join("") +

@@ -8,7 +8,7 @@ PAGES
 - LEED v5 Guide: what LEED is and how it works
 - Credits: one page per credit, in plain language, with the IA Building assessment
 - IA Case Study: scorecard, boundaries, drawings
-- Assessment Tool: try "Load sample: IA Building", then change or delete a value
+- Score Estimator: try "Load sample: IA Building", then change or delete a value
 - Maintain & Expand: how to update the site and add credits
 
 FOR CLASS MEMBERS

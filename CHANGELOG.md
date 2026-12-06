@@ -1,5 +1,9 @@
 # Changelog
 
+## 6 Dec 2026 · Tool renamed "Score Estimator"
+- The assessment tool is now called "Score Estimator" (menu, page title, heading, maintenance guide, HOW TO OPEN). Same page (tool.html) and same behaviour.
+
+
 ## 4 Dec 2026 · Minh's new 3D model in the 3D Explorer
 
 - The 3D Explorer now uses Minh's Rhino model of the IA Building (`assets/models/ia-model.glb`, from his "Interactive 3d package") instead of the massing model.

@@ -18,7 +18,7 @@ window.LEED = (function () {
     ["credits.html", "Credit guide", "Credits"],
     ["ia.html", "IA Case Study", "Case study"],
     ["explore.html", "3D Explorer", "3D"],
-    ["tool.html", "Assessment Tool", "Tool"],
+    ["tool.html", "Score Estimator", "Estimator"],
     ["maintain.html", "For next year", "Next year", "secondary"]
   ];
 
