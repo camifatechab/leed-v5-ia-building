@@ -301,7 +301,10 @@ function build(){
   controls.enableZoom=false;
   host.addEventListener('pointerdown',function(){controls.enableZoom=true;});
   host.addEventListener('pointerleave',function(){controls.enableZoom=false;});
-  controls.addEventListener('start',function(){viewAnim=null;});
+  /* Slow auto-spin (about 2 minutes per turn) until the visitor drags the model; off for reduced motion. */
+  controls.autoRotate=!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  controls.autoRotateSpeed=0.5;
+  controls.addEventListener('start',function(){viewAnim=null; controls.autoRotate=false;});
 
   hemi=new THREE.HemisphereLight(0xFFFFFF,0xB8C4BC,0.9); scene.add(hemi);
   sun=new THREE.DirectionalLight(0xFFF4E2,0.65); sun.position.set(-40,90,70); scene.add(sun);

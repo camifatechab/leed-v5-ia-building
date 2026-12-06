@@ -1,5 +1,8 @@
 # Changelog
 
+## 7 Dec 2026 · 3D Explorer auto-spin
+- The 3D model turns slowly on its own (about 2 minutes per turn) until the visitor drags it; off for reduced motion. Speed: `controls.autoRotateSpeed` in `assets/js/minh-model.js`.
+
 ## 6 Dec 2026 · Layout: IA case study and credit pages
 - IA case study order: intro, scorecard, Platinum scenario, shared project facts, "What is still missing" (main gaps plus documentation status), boundaries. The "The building today" card is removed; its name line now heads the facts table.
 - Credit pages, "On the IA Building": Evidence, Assumptions and open questions, and Boundary and TR link start folded (Show / Hide; the jump links open them). "Also on the building" folds under the figures. LTc3's repeated boundary text trimmed.
