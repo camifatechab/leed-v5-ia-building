@@ -117,7 +117,7 @@ LEED.ready(function (credits) {
         '<span class="ds-code">' + LEED.catBadge(c.category) + " " + e(c.code) + '</span><span class="ds-bar">' + seg("Available", "a") + seg("Partial", "p") + seg("Missing", "m") + "</span>" +
         '<span class="ds-num">' + n.Available + " · " + n.Partial + " · " + n.Missing + "</span></a>";
     }).join("");
-    return '<h2 id="documents">Documentation status</h2>' +
+    return '<h3 id="documents">Documentation status</h3>' +
       '<p class="muted">For each credit, the documents the LEED v5 Reference Guide asks for on our route: <span class="ds-key ds-a"></span> available, <span class="ds-key ds-p"></span> partly available, <span class="ds-key ds-m"></span> missing. ' +
       "In total " + tot.Available + " available, " + tot.Partial + " partly, " + tot.Missing + " missing. Select a credit to see its list.</p>" +
       '<div class="ds-list">' + lines + "</div>";
@@ -129,6 +129,7 @@ LEED.ready(function (credits) {
     var cls = function (st) { return st.toLowerCase().replace(/[^a-z]+/g, "-"); };
     var mm = P.mismatches || [];
     return '<h2 id="facts">Shared project facts</h2>' +
+      '<p><strong>' + e(B.name) + "</strong>, " + e(B.campus) + ".</p>" +
       '<p class="muted">Every credit uses these values, so the numbers on the site agree. Assumptions are marked so they are not read as verified information.</p>' +
       '<div class="table-wrap"><table class="facts-table"><thead><tr><th>Item</th><th>Value used</th><th>Status</th><th>Basis</th></tr></thead><tbody>' +
       F.map(function (f) { return "<tr><td><strong>" + e(f.item) + '</strong></td><td data-label="Value used">' + e(f.value) + '</td><td data-label="Status"><span class="fact-status ' + cls(f.status) + '">' + e(f.status) + '</span></td><td class="muted" data-label="Basis">' + e(f.basis) + "</td></tr>"; }).join("") +
@@ -138,10 +139,10 @@ LEED.ready(function (credits) {
   }
 
   function dataHtml() {
-    return '<div class="card data-card"><h3 class="first">What we know, and what is missing</h3>' +
-      '<p class="muted"><small>The facts on the left are project data from the drawings and the owner. Many documents for the IA Building are not available, so the credits work with assumptions. These are the main gaps:</small></p>' +
+    return '<h2 id="missing">What is still missing</h2>' +
+      '<p class="muted">The facts above are project data from the drawings and the owner. Many documents for the IA Building are not available, so the credits work with assumptions. These are the main gaps:</p>' +
       '<ul class="gaps">' + MISSING.map(function (m) { return '<li><span class="gap-tag">Missing</span> <strong>' + e(m[0]) + '</strong> <span class="muted">· ' + e(m[1]) + "</span><br><small class=\"muted\">" + e(m[2]) + "</small></li>"; }).join("") +
-      '</ul><p class="muted"><small>Each credit page lists its own assumptions under &ldquo;Assumptions and open questions&rdquo;.</small></p></div>';
+      '</ul><p class="muted"><small>Each credit page lists its own assumptions under &ldquo;Assumptions and open questions&rdquo;.</small></p>';
   }
   function galleryHtml() {
     return '<figure class="gallery" aria-roledescription="carousel" aria-label="Photos of the IA Building">' +
@@ -157,18 +158,8 @@ LEED.ready(function (credits) {
   document.getElementById("app").innerHTML =
     "<h1>IA Building case study</h1>" +
     '<p class="lead">How far could a renovation of Taiwan Tech\'s IA Building go on the ' + credits.length + " credits we studied? Points today, points with our proposals, and what it would cost.</p>" +
-    '<nav class="jump" aria-label="On this page"><a href="#facts">Project facts</a><a href="#scorecard">Scorecard</a><a href="#platinum">Platinum scenario</a><a href="#boundaries">Boundaries</a><a href="#documents">Documents</a><a href="explore.html">3D explorer →</a></nav>' +
+    '<nav class="jump" aria-label="On this page"><a href="#scorecard">Scorecard</a><a href="#platinum">Platinum scenario</a><a href="#facts">Project facts</a><a href="#missing">What is missing</a><a href="#boundaries">Boundaries</a><a href="explore.html">3D explorer →</a></nav>' +
 
-    '<div class="grid cols-2 top">' +
-    '<div class="card"><h3 class="first">The building today</h3><ul class="facts">' +
-    "<li><strong>" + e(B.name) + "</strong>, " + e(B.campus) + "</li>" +
-    "<li>Gross floor area ≈ " + LEED.fmt(B.gfa, 0) + " m²; footprint ≈ " + LEED.fmt(B.footprint, 0) + " m²</li>" +
-    "<li>" + B.floorsAbove + " floors above ground, " + B.floorsBelow + " basement levels</li>" +
-    "<li>" + e(B.uses) + "</li>" +
-    "<li>Assessed with " + e(B.framework) + "</li></ul></div>" +
-    dataHtml() + "</div>" +
-    factsHtml() +
-    docOverviewHtml() +
 
     '<h2 id="scorecard">Partial course scorecard</h2>' +
     '<div class="stats"><div class="stat"><div class="v">' + tot.ex + '</div><div class="l">points today' + unknown(tot.exUnknown) + "</div></div>" +
@@ -183,6 +174,8 @@ LEED.ready(function (credits) {
     '<p class="muted"><small>Points are the students\' estimates; maximum points are checked against ' + e(P.edition.name) + '. "–" = not assessed yet. ' +
     "This is a partial course scorecard: the selected credits are worth " + tot.max + " of " + P.totalPoints + " points, so it cannot show a certification level.</small></p>" +
     platinumHtml() +
+    factsHtml() +
+    '<section class="missing-sec">' + dataHtml() + docOverviewHtml() + "</section>" +
 
     '<h2 id="boundaries">Assessment boundaries</h2>' +
     '<div class="grid cols-2"><div>' + numbered(B.boundary) + "<h3>Link to the TR Building</h3>" +

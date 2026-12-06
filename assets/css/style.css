@@ -622,3 +622,14 @@ a.go-card h3 { margin: 0 0 6px; }
   .facts-table td { border: 0; padding: 2px 0; overflow-wrap: anywhere; }
   .facts-table td[data-label]::before { content: attr(data-label) ": "; font-weight: 600; color: var(--muted, #666); }
 }
+.missing-sec ul.gaps { max-width: 80ch; }
+
+/* Credit pages: long sections start folded (Evidence, Assumptions, Boundary) */
+details.fold { border-top: 1px solid var(--line); padding-top: 4px; }
+details.fold > summary { cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+details.fold > summary::-webkit-details-marker { display: none; }
+details.fold > summary h2.sec { margin: .6em 0; }
+details.fold > summary::after { content: "Show"; flex: none; font-size: .85rem; font-weight: 600; color: var(--accent); border: 1px solid var(--accent-line, var(--line)); border-radius: 999px; padding: 3px 12px; }
+details.fold[open] > summary::after { content: "Hide"; }
+details.fold > summary:hover h2.sec { color: var(--accent); }
+.fold-n { font-weight: 400; color: var(--muted); font-size: .8em; }

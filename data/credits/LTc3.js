@@ -183,7 +183,7 @@ LEED.registerCredit({
         "low": true
       },
       {
-        "t": "Project boundary: Howard's site boundary (boundary 1 on his plan), which includes the court. Agreed with Howard on 6 Dec 2026 so all site credits use the same boundary. The earlier LTc3 study boundary BND01-B (about 1,010 m², court excluded) was used for the density map. Neither is the official property line.",
+        "t": "Project boundary: Howard's site boundary (boundary 1 on his plan), which includes the court. Agreed with Howard on 6 Dec 2026 (details under “Boundary and TR link”).",
         "src": "Howard, D1_plan_boundaries.png; deck:IA_Presentation.pdf s6"
       },
       {
@@ -243,7 +243,7 @@ LEED.registerCredit({
         "src": "deck:IA_Presentation.pdf s5"
       },
       {
-        "t": "Project boundary: Howard's site boundary (boundary 1, court included). The 400 m density ring on the map is drawn around the earlier boundary BND01-B",
+        "t": "400 m density ring around the project boundary (currently drawn around the earlier boundary BND01-B)",
         "where": "Site / campus context map",
         "src": "deck:IA_Presentation.pdf s6"
       },

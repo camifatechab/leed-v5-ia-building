@@ -16,6 +16,8 @@ LEED.ready(function (credits) {
 
   function val(v) { return v == null ? '<span class="todo" title="Not assessed yet">–</span>' : v; }
   function slug(t) { return "sec-" + String(t).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
+  /* A section that starts folded (click the heading to open). Jump links open it too. */
+  function fold(title, body, n) { return '<details class="block fold" id="' + slug(title) + '"><summary><h2 class="sec">' + e(title) + (n ? ' <span class="fold-n">(' + n + ")</span>" : "") + "</h2></summary>" + body + "</details>"; }
   function section(title, body, cls) { return '<section class="block' + (cls ? " " + cls : "") + '" id="' + slug(title) + '"><h2 class="sec">' + e(title) + "</h2>" + body + "</section>"; }
 
   /* ---------- Credit guide tab ---------- */
@@ -89,10 +91,10 @@ LEED.ready(function (credits) {
     docHtml() +
     section("Cost estimate (NTD)", costs) +
     section("Where it is on the building", (figures ? '<div class="grid cols-2">' + figures + "</div>" : "") +
-      (locs.length ? (figures ? "<h4>Also on the building</h4>" : "") + LEED.list(locs) : "") + boundaryHtml()) +
-    section("Evidence", LEED.list(ia.evidence)) +
-    section("Assumptions and open questions", LEED.list(unsure, "Nothing listed.")) +
-    (ia.boundary ? section("Boundary and TR link", "<p>" + LEED.fact(ia.boundary) + "</p>") : "");
+      (locs.length ? (figures ? '<details class="more"><summary>Also on the building (' + locs.length + ")</summary>" + LEED.list(locs) + "</details>" : LEED.list(locs)) : "") + boundaryHtml()) +
+    fold("Evidence", LEED.list(ia.evidence), (ia.evidence || []).length) +
+    fold("Assumptions and open questions", LEED.list(unsure, "Nothing listed."), unsure.length) +
+    (ia.boundary ? fold("Boundary and TR link", "<p>" + LEED.fact(ia.boundary) + "</p>") : "");
 
   /* Required / Available / Missing documentation (data: c.documentation, from the Reference Guide's Documentation table) */
   function docHtml() {
@@ -198,7 +200,9 @@ LEED.ready(function (credits) {
   });
   app.querySelector(".cb-jumps").addEventListener("click", function (ev) {
     var b = ev.target.closest("[data-jump]"); if (!b) return;
-    var t = document.getElementById(b.getAttribute("data-jump")); if (t) t.scrollIntoView({ behavior: "smooth", block: "start" });
+    var t = document.getElementById(b.getAttribute("data-jump")); if (!t) return;
+    if (t.tagName === "DETAILS") t.open = true;
+    t.scrollIntoView({ behavior: "smooth", block: "start" });
   });
   show(location.hash ? location.hash.slice(1) : "guide");
   // Links such as "#ia" on the same page switch the tab too.
