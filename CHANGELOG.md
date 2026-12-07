@@ -1,5 +1,11 @@
 # Changelog
 
+## 7 Dec 2026 · 3D Explorer: Minh's new model with all 11 credits
+- The 3D Explorer now runs Minh's interactive model of 7 Dec (`assets/js/minh-app.js`): every credit has its own tool (switches, sliders, live score), plus his new Rhino model and an OpenStreetMap ground map with LTc3 walking routes.
+- Kept the site's look: our header, credit chips, viewer frame and panel; his controls restyled with the site colours (`assets/css/explore.css`). Kept our auto-spin, labels inside the frame, ?c= links, keys (← → T P) and an "Open the credit page" link.
+- Scores in the 3D panels are Minh's calculations; where they differ from a credit page, the credit page is the team's current position (noted in the page's info box).
+- Removed the old viewer `assets/js/minh-model.js`; model files replaced (`ia-model.glb`, `ia-model.glb.js`).
+
 ## 7 Dec 2026 · MRc1: Mary's USGBC calculator and review notes
 - USGBC Materials Reuse Calculator (Mary): 86.4% of structure and enclosure kept by area (11,665 of 13,500 m²) = 3 points; ceilings 15.6% and interior walls 15.2% reused = 2 points; capped at 3. Replaces the simple 88% average (contradiction resolved). Summary image `assets/img/MRc1/usgbc-calculator-summary.jpg` and a link to the calculator in the documentation box.
 - Mary's FigJam notes applied: new "In short", score note and proposals wording; the existing-structure evidence (her markups) is Available; salvage assessment is not proposed for IA (moved to "Not counted here"); cap now says 3 points NC / 5 points C&S; new table "Reuse material types and their units" on the "What the credit is" tab.

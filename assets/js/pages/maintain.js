@@ -16,7 +16,7 @@ LEED.ready(function (credits) {
     "  assets/css/style.css        ← colours, fonts, layout for every page (explore.css: 3D Explorer only)\n" +
     "  assets/js/core.js           ← loads the data, header/footer, helpers\n" +
     "  assets/js/pages/*.js        ← one script per page (credit.js is the shared credit template)\n" +
-    "  assets/js/minh-model.js     ← Minh's 3D model viewer (3D Explorer)\n" +
+    "  assets/js/minh-app.js       ← Minh's 3D model and its 11 credit tools (3D Explorer)\n" +
     "  assets/vendor/              ← three.js r128, the 3D library (do not edit)\n" +
     "  assets/img/&lt;CODE&gt;/          ← images for each credit\n" +
     "  assets/models/              ← 3D model (ia-model.glb, plus ia-model.glb.js for double-click opening)\n" +
@@ -52,8 +52,9 @@ LEED.ready(function (credits) {
     "<p>Current edition: <strong>" + e(P.edition.name) + "</strong> (checked " + e(P.edition.checked) + ").</p>" +
 
     '<h2 id="model">6. The 3D model</h2>' +
-    "<p>The <a href=\"explore.html\">3D Explorer</a> page shows Minh's model (<code>assets/js/minh-model.js</code>, with three.js in <code>assets/vendor/</code>), and the page around it is <code>assets/js/pages/explore.js</code> and <code>assets/css/explore.css</code>. " +
-    "The building is Minh's Rhino model, exported as <code>assets/models/ia-model.glb</code>; every part keeps its Rhino layer name, and each credit highlights its layers. To update the building, re-export it with the tools in Minh's package (README in his Drive folder \"Interactive 3d package\") and replace that file, keeping the layer names. EQc3 strategies are the <code>EQ</code> list in section 2b; credits still waiting for input are set up in section 5 (<code>CREDIT</code> and <code>DESC</code>).</p>" +
+    "<p>The <a href=\"explore.html\">3D Explorer</a> page runs Minh's interactive model: <code>assets/js/minh-app.js</code> (his <code>app.js</code> of 7 Dec 2026, with three.js in <code>assets/vendor/</code>). It holds the 3D scene and the tool for every credit (strategies, switches, scores). " +
+    "The page around it is <code>assets/js/pages/explore.js</code>, and <code>assets/css/explore.css</code> gives his panels the site's look. The building is <code>assets/models/ia-model.glb</code> (plus <code>ia-model.glb.js</code> for double-click opening); every part keeps its Rhino layer name. " +
+    "To update: take Minh's new <code>site/app.js</code> from his Drive folder (3D model › interactive model), re-apply the few site changes marked <code>/* SITE</code> in the current file, and replace both model files (see the note at the top of <code>minh-app.js</code>).</p>" +
     "<p>The older Rhino export (<code>assets/models/ia-building.glb.js</code>, viewer <code>assets/js/hero3d.js</code>) is no longer shown on the home page; it is kept in case it is needed again.</p>" +
 
     "<h2 id=\"tool\">7. Score Estimator rules</h2>" +
