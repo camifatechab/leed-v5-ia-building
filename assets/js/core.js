@@ -41,16 +41,8 @@ window.LEED = (function () {
     if (n == null || isNaN(n)) return "–";
     return Number(n).toLocaleString("en-US", { maximumFractionDigits: d == null ? 0 : d });
   }
-  /* Class view: extra working information for team members (to-do boxes, draft status, team notes).
-     Turn on with ?class=1, off with ?class=0; remembered in this browser. */
-  var classView = (function () {
-    var p = new URLSearchParams(location.search).get("class");
-    try {
-      if (p === "1") localStorage.setItem("leedClassView", "1");
-      if (p === "0") localStorage.removeItem("leedClassView");
-      return localStorage.getItem("leedClassView") === "1";
-    } catch (e) { return p === "1"; }
-  })();
+  /* The class view (to-do boxes, draft status, team notes) was removed on 7 Dec 2026; forget any saved setting. */
+  try { localStorage.removeItem("leedClassView"); } catch (e) {}
 
   /* Sources: each distinct source on a page gets a number [n]; refList() prints them.
      File names are shown as readable labels (see SOURCE_NAMES), not raw file names. */
@@ -135,10 +127,7 @@ window.LEED = (function () {
     document.body.insertBefore(header, document.body.firstChild);
     var footer = document.createElement("footer");
     footer.className = "site-footer";
-    var toggle = location.pathname.split("/").pop() || "index.html";
-    var q = new URLSearchParams(location.search); q.set("class", classView ? "0" : "1");
-    footer.innerHTML = '<div class="wrap">' + esc(P.course) + " · Source edition: <a href=\"" + esc(P.edition.url) + '" target="_blank" rel="noopener">' + esc(P.edition.name) + "</a> (checked " + esc(P.edition.checked) + ")<br>" + esc(P.scopeNote) +
-      '<br><a class="class-toggle" href="' + esc(toggle + "?" + q.toString() + location.hash) + '">' + (classView ? "Hide class working notes" : "Show class working notes") + "</a></div>";
+    footer.innerHTML = '<div class="wrap">' + esc(P.course) + " · Source edition: <a href=\"" + esc(P.edition.url) + '" target="_blank" rel="noopener">' + esc(P.edition.name) + "</a> (checked " + esc(P.edition.checked) + ")<br>" + esc(P.scopeNote) + "</div>";
     document.body.appendChild(footer);
     /* Back to top: appears after one screen of scrolling. */
     var top = document.createElement("button");
@@ -147,13 +136,6 @@ window.LEED = (function () {
     top.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
     document.body.appendChild(top);
     window.addEventListener("scroll", function () { top.hidden = window.scrollY < window.innerHeight; }, { passive: true });
-    if (classView) {
-      document.body.classList.add("class-view");
-      var bar = document.createElement("div");
-      bar.className = "class-bar";
-      bar.innerHTML = '<div class="wrap">Class view is on: showing to-do boxes, draft status and team notes. <a href="' + esc(toggle + "?" + q.toString() + location.hash) + '">Turn off</a></div>';
-      document.body.insertBefore(bar, header.nextSibling);
-    }
   }
 
   function loadScript(url) {
@@ -211,7 +193,7 @@ window.LEED = (function () {
 
   return {
     registerCredit: registerCredit, ready: ready, get: function (code) { return registry[code]; },
-    classView: classView, refList: refList, prettySource: prettySource,
+    refList: refList, prettySource: prettySource,
     esc: esc, fmt: fmt, src: src, fact: fact, list: list, catColor: catColor, catBadge: catBadge,
     statusBadge: statusBadge, param: param, project: P, costTotal: costTotal
   };

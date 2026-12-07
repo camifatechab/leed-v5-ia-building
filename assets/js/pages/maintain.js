@@ -1,6 +1,5 @@
 /* Page 4: maintenance and expansion guide for future classes. */
 LEED.ready(function (credits) {
-  var CV = LEED.classView;
   var P = LEED.project, e = LEED.esc;
   document.getElementById("app").innerHTML =
     "<h1>Maintain &amp; expand this website</h1>" +
@@ -32,11 +31,10 @@ LEED.ready(function (credits) {
     "<li>Each fact is <code>{ \"t\": \"text\", \"src\": \"source\" }</code>. Add <code>\"low\": true</code> when a value is uncertain.</li>" +
     "<li>Update <code>ia.score</code> (existing / proposed points) and <code>ia.costs</code> (quantity, unit rate, total, source).</li>" +
     "<li><code>learn</code> holds the plain-language part: one-line summary (shown in the credit list), a short explanation under “Why it matters”, how to earn points and the short IA story. The official intent, point ranges and LEED v5 impact areas go in <code>official</code>, copied as written in the Reference Guide. Keep it short and jargon-free; detailed notes go in <code>requirements</code>, <code>options</code> and <code>ia</code>.</li>" +
-    "<li>Update <code>openItems</code>: the list shown in the \"What's still needed\" box at the top of the page. Remove an item once it is resolved; an empty list shows \"Nothing open\". Update the date in <code>data/project.js → openItemsUpdated</code>.</li>" +
-    "<li>Change <code>status</code> from <code>draft</code> to <code>reviewed</code> or <code>final</code>.</li>" +
+    "<li><code>openItems</code> is the coordinator's to-do list for the credit (not shown on the site). Remove an item once it is resolved.</li>" +
+    "<li>Change <code>status</code> from <code>draft</code> to <code>reviewed</code> or <code>final</code> (kept in the file for the team; not shown on the site).</li>" +
     "<li>Reload the page. If the file has a typo, a red banner names the file; press F12 → Console for the line number.</li><li>After every edit, check three places: the credit page (both tabs), the IA scorecard row and totals, and the Score Estimator with the IA sample.</li></ol>" +
 
-    "<h3>Class view</h3><p>Add <code>?class=1</code> to any address (or use \"Show class working notes\" in the footer) to see the team's working information: the \"What's still needed\" box, draft status and team notes. <code>?class=0</code> turns it off. Visitors never see these unless they turn class view on.</p>" +
     "<h2 id=\"add\">4. Add a new credit or category</h2><ol>" +
     "<li>Copy <code>data/credits/_TEMPLATE.js</code> to <code>data/credits/&lt;CODE&gt;.js</code> and fill it in.</li>" +
     "<li>Add <code>\"&lt;CODE&gt;\"</code> to the list in <code>data/manifest.js</code>.</li>" +
@@ -62,9 +60,9 @@ LEED.ready(function (credits) {
     "Return <code>points: null</code> when there is not enough information. Use <code>flags</code> for uncertainty and assumptions, so users can see why a result is provisional.</p>" +
 
     "<h2 id=\"credits\">8. Credits on the site now</h2>" +
-    '<div class="table-scroll"><table><tr><th>Credit</th><th>Owner</th>' + (CV ? "<th>Status</th>" : "") + "<th>File</th></tr>" +
+    '<div class="table-scroll"><table><tr><th>Credit</th><th>Owner</th>' + "<th>File</th></tr>" +
     credits.map(function (c) {
-      return '<tr><td><a href="credit.html?c=' + e(c.code) + '">' + e(c.code) + " " + e(c.name) + "</a></td><td>" + e(c.owner) + "</td>" + (CV ? "<td>" + LEED.statusBadge(c.status) + "</td>" : "") + "<td><code>data/credits/" + e(c.code) + ".js</code></td></tr>";
+      return '<tr><td><a href="credit.html?c=' + e(c.code) + '">' + e(c.code) + " " + e(c.name) + "</a></td><td>" + e(c.owner) + "</td>" + "<td><code>data/credits/" + e(c.code) + ".js</code></td></tr>";
     }).join("") + "</table></div>" +
 
     "<h2 id=\"team\">9. Team (Fall 2026)</h2>" +

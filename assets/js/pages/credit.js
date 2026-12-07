@@ -1,8 +1,7 @@
 /* The shared credit template. Every credit page is drawn by this one file from data/credits/<CODE>.js.
-   Public view: learning content first, then the IA assessment. Class view (?class=1) adds the to-do box,
-   draft status and team notes. */
+   Learning content first, then the IA assessment. */
 LEED.ready(function (credits) {
-  var e = LEED.esc, app = document.getElementById("app"), CV = LEED.classView;
+  var e = LEED.esc, app = document.getElementById("app");
   var code = LEED.param("c") || (credits[0] && credits[0].code);
   var c = LEED.get(code);
   if (!c) { app.innerHTML = '<div class="banner error">No credit called "' + e(code) + '". <a href="credits.html">Back to the list</a>.</div>'; return; }
@@ -58,8 +57,7 @@ LEED.ready(function (credits) {
     section("Source", '<p><a href="' + e(c.source.url) + '" target="_blank" rel="noopener">' + e(c.source.edition) + "</a>" +
       (c.source.section ? " — " + e(c.source.section) : "") + "</p>" +
       ((c.source.references || []).length ? '<ul class="facts">' + c.source.references.map(function (r) { return "<li>" + e(r) + "</li>"; }).join("") + "</ul>" : "")) +
-    (detail ? '<details class="more"><summary>More detail: requirement notes and official options</summary>' + detail + "</details>" : "") +
-    (CV && L.status ? '<p class="class-note">Plain-language text: ' + e(L.status) + ".</p>" : "");
+    (detail ? '<details class="more"><summary>More detail: requirement notes and official options</summary>' + detail + "</details>" : "");
 
   /* ---------- IA Building assessment tab ---------- */
   var costRows = ia.costs || [];
@@ -135,29 +133,8 @@ LEED.ready(function (credits) {
       "<figcaption>" + e(img.caption) + LEED.src(img.src) + "</figcaption></figure></details>";
   }
 
-  /* ---------- Class view only ---------- */
-  function needsHtml() {
-    if (!CV) return "";
-    var items = c.openItems || [];
-    var when = LEED.project.openItemsUpdated ? " (as of " + e(LEED.project.openItemsUpdated) + ")" : "";
-    if (!items.length) return '<div class="needs done"><h3>✓ Nothing open for this credit' + when + "</h3></div>";
-    var label = { missing: "Missing", conflict: "Contradiction", check: "To check" };
-    var order = { conflict: 1, missing: 2, check: 3 };
-    var sorted = items.slice().sort(function (a, b) { return (order[a.kind] || 9) - (order[b.kind] || 9); });
-    return '<details class="needs" open><summary>What\'s still needed for this credit: ' + items.length + " item" + (items.length > 1 ? "s" : "") + when + "</summary><ul>" +
-      sorted.map(function (x) { return '<li><span class="kind ' + e(x.kind) + '">' + e(label[x.kind] || x.kind) + "</span><span>" + e(x.t) + "</span></li>"; }).join("") +
-      '</ul><div class="foot">' + e(c.owner) + ": please upload what's missing to the class Drive folder, or send it to the coordinator (Camila).</div></details>";
-  }
-  var t = c.team || {};
-  var teamHtml =
-    '<p class="muted">Working notes for the class team.</p>' +
-    section("For the floor-plan team", LEED.list(t.floorPlan)) +
-    section("For the 3D model team", LEED.list(t.rhino)) +
-    section("Notes", t.notes ? "<p>" + e(t.notes) + "</p>" : '<p class="empty">None.</p>');
-
   /* ---------- Page ---------- */
   var tabs = [["guide", "What the credit is"], ["ia", "On the IA Building"]];
-  if (CV) tabs.push(["team", "Team notes"]);
   var pts = '<div class="points-box"><div class="big">' + max + '</div><small>points available (New Construction)</small>' +
     (c.points.cs != null && c.points.cs !== c.points.nc ? '<small class="cs">Core &amp; Shell max: ' + c.points.cs + "</small>" : "") + "</div>";
 
@@ -179,12 +156,10 @@ LEED.ready(function (credits) {
     '<div class="credit-head"><div>' +
     "<div>" + LEED.catBadge(c.category) + ' <span class="muted">' + e(cat.name || "") + "</span></div>" +
     "<h1>" + e(c.code) + " " + e(c.name) + "</h1>" +
-    '<div class="muted">Prepared by ' + e(c.owner) + (CV ? " · " + LEED.statusBadge(c.status) : "") + "</div></div>" + pts + "</div>" +
+    '<div class="muted">Prepared by ' + e(c.owner) + "</div></div>" + pts + "</div>" +
     bar +
-    needsHtml() +
     '<section class="panel" role="tabpanel" aria-labelledby="t-guide" id="tab-guide">' + guide + "</section>" +
     '<section class="panel" role="tabpanel" aria-labelledby="t-ia" id="tab-ia" hidden>' + iaHtml + "</section>" +
-    (CV ? '<section class="panel" id="tab-team" hidden>' + teamHtml + "</section>" : "") +
     LEED.refList() +
     '<nav class="pager"><span>' + (prev ? '<a class="pager-link" data-pager href="credit.html?c=' + e(prev.code) + '">← ' + e(prev.code) + " " + e(prev.name) + "</a>" : "") + "</span>" +
     "<span>" + (next ? '<a class="pager-link" data-pager href="credit.html?c=' + e(next.code) + '">' + e(next.code) + " " + e(next.name) + " →</a>" : "") + "</span></nav>";

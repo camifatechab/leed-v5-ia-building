@@ -34,8 +34,8 @@ LEED.ready(function (credits) {
 
   /* The page fills the window below the site header. */
   function fit() {
-    var h = document.querySelector(".site-header"), bar = document.querySelector(".class-bar");
-    var top = (h ? h.offsetHeight : 0) + (bar ? bar.offsetHeight : 0);
+    var h = document.querySelector(".site-header");
+    var top = h ? h.offsetHeight : 0;
     document.documentElement.style.setProperty("--ex-top", top + "px");
   }
   fit(); window.addEventListener("resize", fit);

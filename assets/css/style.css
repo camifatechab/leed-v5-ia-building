@@ -380,23 +380,7 @@ details.credit-fields .fields { padding: 0 20px 10px; }
 .toc ol { columns: 2; column-gap: 32px; margin: 0; }
 .toc li { margin: .15em 0; break-inside: avoid; }
 
-/* 6. Class view (?class=1) ---------------------------------------------- */
-.class-bar { background: var(--warn-soft); border-bottom: 1px solid var(--warn-line); font-size: .85rem; padding: 6px 0; color: #6e4800; }
-.class-toggle { display: inline-block; margin-top: 6px; }
-.class-note { font-size: .82rem; color: var(--warn); margin-top: 14px; }
-.needs { border: 1px solid var(--warn-line); background: var(--warn-soft); border-radius: var(--radius); padding: 10px 16px; margin: 18px 0 0; }
-.needs.done { border-color: var(--accent-line); background: var(--accent-soft); }
-.needs > summary { cursor: pointer; font-weight: 700; }
-.needs h3 { margin: 0 0 6px; font-size: 1rem; }
-.needs ul { list-style: none; margin: 8px 0 0; padding: 0; }
-.needs li { display: flex; gap: 8px; align-items: flex-start; padding: 4px 0; font-size: .92rem; border-top: 1px dashed #ecd9b5; }
-.needs li:first-child { border-top: 0; }
-.needs .kind { flex: none; font-size: .8125rem; font-weight: 600; border-radius: 99px; padding: 1px 8px; margin-top: 2px; text-transform: uppercase; letter-spacing: .3px; }
-.kind.missing { background: var(--bad-soft); color: var(--bad); }
-.kind.conflict { background: #fde3c4; color: #8a4b00; }
-.kind.check { background: var(--info-soft); color: var(--info); }
-.needs .foot { font-size: .8rem; color: var(--muted); margin-top: 6px; }
-.open-count { font-size: .8125rem; color: var(--warn); margin-top: 6px; }
+/* 6. (Class view removed 7 Dec 2026) */
 
 /* 5g. Feedback round (29 Nov): jump links, legend, Platinum scenario, tool prompts ---------- */
 .jump { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 28px; }

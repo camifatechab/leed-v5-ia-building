@@ -1,5 +1,9 @@
 # Changelog
 
+## 7 Dec 2026 · Class view removed
+- The class view is gone: no "Show class working notes" link in the footer, no "What's still needed" boxes, draft badges, open-item counts, "Team notes" tab or "Numbers to reconcile" list. Old ?class=1 links now show the normal site.
+- The data stays in the files (`openItems`, `status`, `team`, `mismatches`) as the coordinator's notes; it is not shown on the site.
+
 ## 7 Dec 2026 · EAc4 and EAc6: Minh's answers
 - EAc4: the new-plant PPA has no reliable price estimate (no published price in Taiwan); both energy cases (566 and 1,131 MWh/yr) are kept, and the proposal earns 5 points in both. Both open items closed.
 - EAc6: both peak-demand cases kept (2 points either way with 150 kWh); battery location confirmed in B2 with the mechanical and electrical equipment. Ventilation and fire safety still to check.

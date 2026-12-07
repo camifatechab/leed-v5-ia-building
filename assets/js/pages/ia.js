@@ -127,15 +127,12 @@ LEED.ready(function (credits) {
     var F = P.facts || [];
     if (!F.length) return "";
     var cls = function (st) { return st.toLowerCase().replace(/[^a-z]+/g, "-"); };
-    var mm = P.mismatches || [];
     return '<h2 id="facts">Shared project facts</h2>' +
       '<p><strong>' + e(B.name) + "</strong>, " + e(B.campus) + ".</p>" +
       '<p class="muted">Every credit uses these values, so the numbers on the site agree. Assumptions are marked so they are not read as verified information.</p>' +
       '<div class="table-wrap"><table class="facts-table"><thead><tr><th>Item</th><th>Value used</th><th>Status</th><th>Basis</th></tr></thead><tbody>' +
       F.map(function (f) { return "<tr><td><strong>" + e(f.item) + '</strong></td><td data-label="Value used">' + e(f.value) + '</td><td data-label="Status"><span class="fact-status ' + cls(f.status) + '">' + e(f.status) + '</span></td><td class="muted" data-label="Basis">' + e(f.basis) + "</td></tr>"; }).join("") +
-      "</tbody></table></div>" + '<p class="muted"><small>' + LEED.src(P.factsSource) + " Each credit page also lists its required, available and missing documents (tab “On the IA Building”).</small></p>" +
-      (LEED.classView && mm.length ? '<details class="needs" open><summary>Numbers to reconcile: ' + mm.length + " (as of " + e(P.mismatchesUpdated) + ")</summary><ul>" +
-        mm.map(function (m) { return '<li><span class="kind conflict">' + e(m.who) + "</span><span>" + e(m.t) + "</span></li>"; }).join("") + "</ul></details>" : "");
+      "</tbody></table></div>" + '<p class="muted"><small>' + LEED.src(P.factsSource) + " Each credit page also lists its required, available and missing documents (tab “On the IA Building”).</small></p>";
   }
 
   function dataHtml() {
