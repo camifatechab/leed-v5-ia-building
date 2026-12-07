@@ -633,3 +633,11 @@ details.fold > summary::after { content: "Show"; flex: none; font-size: .85rem; 
 details.fold[open] > summary::after { content: "Hide"; }
 details.fold > summary:hover h2.sec { color: var(--accent); }
 .fold-n { font-weight: 400; color: var(--muted); font-size: .8em; }
+
+/* Documentation box: optional image of a document (e.g. MRc1 calculator summary) */
+details.doc-img { margin: 6px 0 2px; }
+details.doc-img > summary { cursor: pointer; font-size: .85rem; font-weight: 600; color: var(--accent); }
+details.doc-img img { display: block; margin-top: 8px; max-width: 100%; border: 1px solid var(--line); border-radius: 6px; }
+
+.doc-link { display: inline-block; margin-top: 4px; font-size: .85rem; font-weight: 600; color: var(--accent); }
+.units-table td:last-child { white-space: nowrap; }

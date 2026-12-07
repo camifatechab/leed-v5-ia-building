@@ -18,26 +18,25 @@ LEED.registerCredit({
       {
         "option": "All",
         "doc": "USGBC calculator",
-        "status": "Partial",
-        "have": "88% retention from a simple average of three percentages; recalculate by area.",
+        "status": "Available",
+        "have": "USGBC Materials Reuse Calculator filled in by Mary (7 Dec): structure and enclosure kept 86.4% by area (11,665 of 13,500 m²) = 3 points (Option 1); ceilings 15.6% and interior walls 15.2% reused = 2 points (Option 2); capped at 3. Areas are estimates from the drawings.",
+        "img": "assets/img/MRc1/usgbc-calculator-summary.jpg",
+        "imgLabel": "Show the calculator summary",
+        "link": "https://docs.google.com/spreadsheets/d/1LkSA6j7lAbQep_fPLr-BocA9NLpuyWlwfNf3r08H0Cw/htmlview",
+        "linkLabel": "Open the calculator",
+        "imgAlt": "USGBC LEED v5 Materials Reuse Calculator summary for the IA Building: 86.4% of structure and enclosure reused, Option 1 3 points, Option 2 2 points",
         "need": "Required"
       },
       {
         "option": "Option 1",
         "doc": "Evidence of the existing structure, decking and enclosure to be retained",
-        "status": "Partial",
-        "have": "Interior walls about 10,494 m² and ceilings 6,072 m² estimated from drawing markups; no survey or structural assessment.",
+        "status": "Available",
+        "have": "Mary's plan and elevation markups (north elevation, B1–B2, 6F–11F) show what is kept; they are under \u201cWhere it is on the building\u201d. Areas are estimated from the drawings, not surveyed.",
         "need": "Required"
       },
-      {
-        "option": "Option 2",
-        "doc": "Salvage assessment before deconstruction",
-        "status": "Missing",
-        "have": "No salvage assessment or material schedule.",
-        "need": "If pursued"
-      }
     ],
-    "src": "LEED v5 BD+C Reference Guide, July 2026, Documentation section; status read from the class files (3 Dec 2026)"
+    "notCounted": "Salvage assessment before deconstruction: not proposed for the IA Building (Mary, 7 Dec). The walls and ceilings are reused in place, not taken down and salvaged.",
+    "src": "LEED v5 BD+C Reference Guide, July 2026, Documentation section; status read from the class files (3 Dec 2026; USGBC calculator 7 Dec 2026)"
   },
   "official": {
     "range": "New Construction (1–3 points) · Core and Shell (1–5 points)",
@@ -64,6 +63,18 @@ LEED.registerCredit({
       "Case studies: Everitt Laboratory (University of Illinois), Pizitz (KPS Group), Fay House (Harvard)"
     ]
   },
+  "extraTables": [
+    {
+      "title": "Reuse material types and their units",
+      "intro": "Option 2 measures each material type in its own unit. Targeted materials count more than other materials.",
+      "head": ["Material type", "Unit"],
+      "groups": [
+        {"name": "Targeted materials", "rows": [["Carpeting", "Surface area"], ["Ceilings", "Surface area"], ["Furniture (ancillary and systems)", "Pieces, weight, volume or floor area"], ["Interior walls", "Linear or surface area"]]},
+        {"name": "Other materials", "rows": [["Dimensional lumber", "Board foot or linear"], ["Doors", "Count"], ["Casework", "Linear"], ["Floor-covering materials (not including carpet)", "Surface area"], ["Lighting fixtures", "Count"], ["Plumbing fixtures", "Count"], ["Mechanical equipment", "Count"], ["Door hardware", "Count"], ["Project defined other", "Project defined"]]}
+      ],
+      "src": "LEED v5 BD+C Reference Guide, July 2026, MRc1 (via Mary's notes and the USGBC Materials Reuse Calculator)"
+    }
+  ],
   "officialOptions": [
     {
       "name": "Option 1. Building Reuse",
@@ -155,12 +166,12 @@ LEED.registerCredit({
     ],
     "proposals": [
       {
-        "t": "Retain foundations 100%, superstructure 90%, enclosure 75% (avg 88%); minor openings for new stairs/lifts allowed; upgrade glazing/seals only if needed",
+        "t": "Retain 90% of the structural elements, 100% of the foundations and 75% of the exterior walls, for 86.4% overall reuse (11,665 of 13,500 m²): 3 points under the New Construction Building Reuse option.",
         "addresses": "Option 1 - target 3 pts (NC, >=50%)",
         "src": "deck:Su Myat_MRc1.pdf s15"
       },
       {
-        "t": "Reuse 15% of interior walls (1,600 / 10,494 m2) and 15% of ceilings (950 / 6,072 m2)",
+        "t": "Reuse 15% of the interior walls (1,600 / 10,494 m²) and 15% of the ceiling materials (950 / 6,072 m²): 2 points under the Materials Reuse option.",
         "addresses": "Option 2 - 2 pts (15% of 2 targeted types)",
         "src": "deck:Su Myat_MRc1.pdf s16"
       }
@@ -168,10 +179,15 @@ LEED.registerCredit({
     "score": {
       "existing": 0,
       "proposed": 3,
-      "note": "88% retention (needs area-weighted recalculation, windows excluded) + 15% reuse of walls and ceilings; capped at 3 (NC).",
-      "change": "Keep 88% of the structure and facade, and reuse 15% of interior walls and ceilings."
+      "note": "86.4% retention of the existing structural and enclosure elements (area, excluding windows), combined with 15% reuse of interior walls and 15% of ceilings, targets up to 3 points under the New Construction (NC) pathway (USGBC calculator).",
+      "change": "Keep about 86% of the structure and facade, and reuse 15% of interior walls and ceilings."
     },
     "evidence": [
+      {
+        "t": "USGBC Materials Reuse Calculator (BD+C New Construction, Options 1 + 2): floor decking 5,580 of 6,200 m², roof decking 585 of 650 m², load-bearing walls 1,080 of 1,200 m², columns 360 of 400 m², beams 810 of 900 m², foundation and slab 550 of 550 m², exterior wall 2,700 of 3,600 m² = 86.4% kept; ceilings 950 of 6,072 m² (15.6%) and interior walls 1,600 of 10,494 m² (15.2%) reused. Result: Option 1 3 points, Option 2 2 points, credit capped at 3.",
+        "src": "Mary, USGBC LEED v5 Materials Reuse Calculator for IA (Dec 2026)",
+        "low": true
+      },
       {
         "t": "Interior wall total 10,494 m2 (midpoint estimate of 8,625-12,363 m2 range).",
         "src": "deck:Su Myat_MRc1.pdf s16",
@@ -187,17 +203,19 @@ LEED.registerCredit({
       {
         "item": "Reused interior partitions",
         "quantity": "1,600 m²",
-        "unit_rate": "",
-        "total": "",
-        "source": "Included in the total below",
+        "unit_rate": "NT$965–1,300/m²",
+        "total": "NT$1.54–2.08 M",
+        "source": "Low: gypsum-board light partition (PCCES reference); high: double-sided calcium silicate with acoustic wool",
+        "subtotal": true,
         "avoided": true
       },
       {
         "item": "Reused modular ceilings",
         "quantity": "950 m²",
-        "unit_rate": "",
-        "total": "",
-        "source": "Included in the total below",
+        "unit_rate": "NT$700–880/m²",
+        "total": "NT$0.67–0.84 M",
+        "source": "Low: exposed T-bar modular ceiling; high: semi-exposed rock-wool acoustic ceiling (public tender references)",
+        "subtotal": true,
         "avoided": true
       },
       {
@@ -205,14 +223,14 @@ LEED.registerCredit({
         "quantity": "",
         "unit_rate": "",
         "total": "NT$2.21–2.92 M",
-        "source": "Taiwan public-construction price references (Mary, 3D model brief)",
+        "source": "Taiwan public-construction price references (Mary, LEED-DOC-INFORMATION, Dec 2026). Kept in place, so the real outlay is about NT$0 plus minor touch-up work.",
         "avoided": true
       }
     ],
     "assumptions": [
       {
-        "t": "Reuse % = simple average (100+90+75)/3 = 88% - not area-weighted.",
-        "src": "deck:Su Myat_MRc1.pdf s15"
+        "t": "Element areas in the calculator (for example floor decking 6,200 m², exterior wall 3,600 m²) are estimates from the drawings, not a survey. The presentation's 88% was a simple average; the calculator replaces it with 86.4% by area.",
+        "src": "Mary, USGBC LEED v5 Materials Reuse Calculator for IA (Dec 2026)"
       },
       {
         "t": "Scored as New Construction; if no qualifying major renovation, project is O+M and MRc1 is unavailable.",
@@ -225,7 +243,7 @@ LEED.registerCredit({
         "src": "deck:Su Myat_MRc1.pdf s17"
       },
       {
-        "t": "Salvage assessment, material schedule, quantity take-off by material type.",
+        "t": "Material schedule and quantity take-off by material type (no salvage assessment: nothing is taken down for salvage).",
         "src": "deck:Su Myat_MRc1.pdf s17"
       },
       {
@@ -278,12 +296,12 @@ LEED.registerCredit({
       "Layer MR1_Retained_Enclosure: cladding panels, mullions, aluminium framing (exclude glazing).",
       "Layer MR1_Proposed_Reused_Interiors: demountable partitions + ceilings (indicative)."
     ],
-    "notes": "Applies only if a major renovation of IA is the scenario. Retention to be recalculated by area, without windows."
+    "notes": "Applies only if a major renovation of IA is the scenario. Retention recalculated by area in the USGBC calculator (86.4%, windows excluded)."
   },
   "openItems": [
     {
-      "kind": "conflict",
-      "t": "88% retention is a simple average of three percentages. Recalculate it by area (windows already excluded in the markups)."
+      "kind": "check",
+      "t": "Resolved 7 Dec: Mary's USGBC calculator gives 86.4% by area (was a simple 88% average). The element areas are estimated from drawings; confirm them if a survey becomes available."
     },
     {
       "kind": "check",
@@ -305,7 +323,7 @@ LEED.registerCredit({
         "points": "1–2"
       }
     ],
-    "cap": "Options add up, to a maximum of 3 points (New Construction).",
+    "cap": "Options add up, to a maximum of 3 points for New Construction and 5 points for Core and Shell.",
     "terms": [
       {
         "term": "Structure",
@@ -320,7 +338,7 @@ LEED.registerCredit({
         "def": "A material taken from a building and used again."
       }
     ],
-    "story": "Renovating IA instead of rebuilding keeps its foundations, frame and most of its facade, which alone reaches the 3-point cap. Reusing partitions and ceilings adds margin, at about NT$1.9–3.0 million. The share kept still has to be measured by area.",
+    "story": "Renovating the IA Building preserves part of its existing structural and enclosure elements, targeting 3 points under Option 1. Alternatively, reusing two targeted interior material categories (ceilings and partitions) targets 2 points under Option 2.",
     "status": "draft by the coordinator, owner to approve"
   },
   "tool": {

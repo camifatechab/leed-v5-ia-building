@@ -1,5 +1,11 @@
 # Changelog
 
+## 7 Dec 2026 · MRc1: Mary's USGBC calculator and review notes
+- USGBC Materials Reuse Calculator (Mary): 86.4% of structure and enclosure kept by area (11,665 of 13,500 m²) = 3 points; ceilings 15.6% and interior walls 15.2% reused = 2 points; capped at 3. Replaces the simple 88% average (contradiction resolved). Summary image `assets/img/MRc1/usgbc-calculator-summary.jpg` and a link to the calculator in the documentation box.
+- Mary's FigJam notes applied: new "In short", score note and proposals wording; the existing-structure evidence (her markups) is Available; salvage assessment is not proposed for IA (moved to "Not counted here"); cap now says 3 points NC / 5 points C&S; new table "Reuse material types and their units" on the "What the credit is" tab.
+- Cost rows now show Mary's unit rates (partitions NT$965–1,300/m², ceilings NT$700–880/m²) from her Word document.
+- Credit pages can now show a document image and link in a documentation row (`img`, `link`) and extra tables on the guide tab (`extraTables`).
+
 ## 7 Dec 2026 · 3D Explorer auto-spin
 - The 3D model turns slowly on its own (about 2 minutes per turn) until the visitor drags it; off for reduced motion. Speed: `controls.autoRotateSpeed` in `assets/js/minh-model.js`.
 

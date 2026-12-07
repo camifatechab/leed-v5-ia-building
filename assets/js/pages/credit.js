@@ -50,6 +50,11 @@ LEED.ready(function (credits) {
   var guide =
     intro +
     (howTable ? section("How you earn points", howTable) : "") +
+    (c.extraTables || []).map(function (t) {
+      return section(t.title, (t.intro ? "<p>" + e(t.intro) + "</p>" : "") + '<div class="table-scroll"><table class="units-table"><tr>' + t.head.map(function (h) { return "<th>" + e(h) + "</th>"; }).join("") + "</tr>" +
+        t.groups.map(function (g) { return '<tr class="subtotal"><td colspan="' + t.head.length + '">' + e(g.name) + "</td></tr>" + g.rows.map(function (r) { return "<tr>" + r.map(function (x) { return "<td>" + e(x) + "</td>"; }).join("") + "</tr>"; }).join(""); }).join("") +
+        "</table></div>" + (t.src ? '<p class="muted"><small>' + LEED.src(t.src) + "</small></p>" : ""));
+    }).join("") +
     section("Source", '<p><a href="' + e(c.source.url) + '" target="_blank" rel="noopener">' + e(c.source.edition) + "</a>" +
       (c.source.section ? " — " + e(c.source.section) : "") + "</p>" +
       ((c.source.references || []).length ? '<ul class="facts">' + c.source.references.map(function (r) { return "<li>" + e(r) + "</li>"; }).join("") + "</ul>" : "")) +
@@ -109,7 +114,9 @@ LEED.ready(function (credits) {
       return '<div class="doc-group ' + g[0].toLowerCase() + '"><h4>' + e(g[1]) + ' <span class="muted">· ' + e(g[2]) + "</span></h4><ul>" +
         rows.map(function (r) {
           return '<li><div class="doc-name">' + e(r.doc) + (r.need && r.need !== "Required" ? ' <span class="doc-need">' + e(r.need) + "</span>" : "") +
-            '</div><div class="doc-meta"><span class="doc-opt">' + e(r.option) + "</span> " + e(r.have || "") + "</div></li>";
+            '</div><div class="doc-meta"><span class="doc-opt">' + e(r.option) + "</span> " + e(r.have || "") + "</div>" +
+            (r.link ? ' <a class="doc-link" href="' + e(r.link) + '" target="_blank" rel="noopener">' + e(r.linkLabel || "Open the document") + " ↗</a>" : "") +
+            (r.img ? '<details class="doc-img"><summary>' + e(r.imgLabel || "Show the document") + '</summary><a href="' + e(r.img) + '" target="_blank"><img src="' + e(r.img) + '" alt="' + e(r.imgAlt || r.doc) + '" loading="lazy"></a></details>' : "") + "</li>";
         }).join("") + "</ul></div>";
     }).join("");
     var lib = "https://www.usgbc.org/credits?Version=%22v5%22&Rating+System=%22New+Construction%22";
