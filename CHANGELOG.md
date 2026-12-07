@@ -1,5 +1,8 @@
 # Changelog
 
+## 7 Dec 2026 · EAc6: battery moved outdoors
+- Minh moved the battery from B2 to an outdoor cabinet on a raised plinth at the east end of the site (no exhaust shaft, explosion venting or room sprinklers needed; fire access from the lane). Location, proposal, B2 plan caption and the remaining check (space and cable route) updated. Score unchanged.
+
 ## 7 Dec 2026 · Class view removed
 - The class view is gone: no "Show class working notes" link in the footer, no "What's still needed" boxes, draft badges, open-item counts, "Team notes" tab or "Numbers to reconcile" list. Old ?class=1 links now show the normal site.
 - The data stays in the files (`openItems`, `status`, `team`, `mismatches`) as the coordinator's notes; it is not shown on the site.

@@ -158,8 +158,8 @@ LEED.registerCredit({
     ],
     "locations": [
       {
-        "t": "Battery / storage and controls",
-        "where": "B2, on the same floor as the mechanical and electrical equipment",
+        "t": "Battery storage",
+        "where": "Outdoor cabinet on a raised plinth, east end of the site",
         "src": "Minh, 7 Dec 2026"
       },
       {
@@ -170,7 +170,7 @@ LEED.registerCredit({
     ],
     "proposals": [
       {
-        "t": "About 150 kWh battery (2 points need 74–148 kWh at 0.4 kWh/kW of a 184–369 kW peak). Alternative: ice storage, which Taipower rewards with a preferential rate.",
+        "t": "About 150 kWh battery (2 points need 74–148 kWh at 0.4 kWh/kW of a 184–369 kW peak). In an outdoor cabinet on a raised plinth at the east end of the site: vented gas goes straight to open air, so no exhaust shaft, explosion venting or room sprinklers are needed, and firefighters reach it from the lane. The cheapest and easiest option to approve (Minh, 7 Dec 2026). Alternative: ice storage, which Taipower rewards with a preferential rate.",
         "addresses": "Option 1, 2 pts",
         "src": "deck:Minh EAc4+6 s31"
       },
@@ -240,7 +240,7 @@ LEED.registerCredit({
         "src": "deck:Minh EAc4+6 s22"
       },
       {
-        "t": "Ventilation and fire safety for the battery in B2 (location confirmed by Minh).",
+        "t": "Space for the battery cabinet and plinth at the east end of the site, and the cable route to the B2 electrical rooms.",
         "src": "Minh, 7 Dec 2026"
       }
     ],
@@ -251,14 +251,14 @@ LEED.registerCredit({
     "figures": [
       {
         "img": "assets/img/EAc6/B2-plan.jpg",
-        "caption": "B2 plan: the Taipower substation (台電變電室), fire pump, air-handling and RO water rooms, where a battery and grid controls would go.",
+        "caption": "B2 plan: the Taipower substation (台電變電室), fire pump, air-handling and RO water rooms, where the grid controls and the battery cable would connect. The battery itself is in an outdoor cabinet at the east end of the site.",
         "src": "Completion drawings (Hsiao Li-Jen Architect & Associates, 2019)"
       }
     ]
   },
   "team": {
     "floorPlan": [
-      "B2: mark battery / storage location and electrical rooms"
+      "Site plan: mark the outdoor battery cabinet at the east end; B2: mark the electrical rooms"
     ],
     "rhino": [
       "Minh's interactive model already shows battery, DR and islanding: https://lycongminh197.github.io/ia-energy-model"
@@ -268,7 +268,7 @@ LEED.registerCredit({
   "openItems": [
     {
       "kind": "check",
-      "t": "Ventilation and fire safety for the battery in B2 (location settled: B2, next to the mechanical equipment)."
+      "t": "Space for the outdoor battery cabinet at the east end of the site (Minh moved it out of B2 on 7 Dec)."
     }
   ],
   "learn": {
