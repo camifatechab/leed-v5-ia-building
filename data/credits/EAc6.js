@@ -159,8 +159,8 @@ LEED.registerCredit({
     "locations": [
       {
         "t": "Battery / storage and controls",
-        "where": "B2 electrical rooms",
-        "src": "drive:LEED-DOC-INFORMATION.docx"
+        "where": "B2, on the same floor as the mechanical and electrical equipment",
+        "src": "Minh, 7 Dec 2026"
       },
       {
         "t": "Interval meter and automatic transfer switch",
@@ -224,6 +224,10 @@ LEED.registerCredit({
         "t": "Peak demand 184 kW (low) to 369 kW (high), from an assumed load factor.",
         "src": "deck:Minh EAc4+6 s29",
         "low": true
+      },
+      {
+        "t": "Both cases are kept, as in EAc4: the 150 kWh battery gives 0.41 kWh/kW at the high peak and 0.82 at the low peak, so 2 points either way.",
+        "src": "Minh, 7 Dec 2026"
       }
     ],
     "toVerify": [
@@ -236,8 +240,8 @@ LEED.registerCredit({
         "src": "deck:Minh EAc4+6 s22"
       },
       {
-        "t": "Space, ventilation and fire safety for a battery in B2.",
-        "src": "TODO"
+        "t": "Ventilation and fire safety for the battery in B2 (location confirmed by Minh).",
+        "src": "Minh, 7 Dec 2026"
       }
     ],
     "boundary": {
@@ -264,11 +268,7 @@ LEED.registerCredit({
   "openItems": [
     {
       "kind": "check",
-      "t": "Uses the high peak demand (369 kW) while EAc4 uses the low energy case; make the two credits use the same assumptions."
-    },
-    {
-      "kind": "check",
-      "t": "Battery location, ventilation and fire safety in B2."
+      "t": "Ventilation and fire safety for the battery in B2 (location settled: B2, next to the mechanical equipment)."
     }
   ],
   "learn": {

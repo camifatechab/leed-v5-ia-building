@@ -1,5 +1,10 @@
 # Changelog
 
+## 7 Dec 2026 · EAc4 and EAc6: Minh's answers
+- EAc4: the new-plant PPA has no reliable price estimate (no published price in Taiwan); both energy cases (566 and 1,131 MWh/yr) are kept, and the proposal earns 5 points in both. Both open items closed.
+- EAc6: both peak-demand cases kept (2 points either way with 150 kWh); battery location confirmed in B2 with the mechanical and electrical equipment. Ventilation and fire safety still to check.
+- The EAc4 / EAc6 "same case" item is removed from "Numbers to reconcile".
+
 ## 7 Dec 2026 · 3D Explorer: Minh's new model with all 11 credits
 - The 3D Explorer now runs Minh's interactive model of 7 Dec (`assets/js/minh-app.js`): every credit has its own tool (switches, sliders, live score), plus his new Rhino model and an OpenStreetMap ground map with LTc3 walking routes.
 - Kept the site's look: our header, credit chips, viewer frame and panel; his controls restyled with the site colours (`assets/css/explore.css`). Kept our auto-spin, labels inside the frame, ?c= links, keys (← → T P) and an "Open the credit page" link.

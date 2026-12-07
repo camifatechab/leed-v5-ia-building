@@ -7,7 +7,7 @@ window.LEED_PROJECT = {
     checked: "2026-11-26",
     note: "Points for all 11 class credits were checked against this edition. The November 2025 and February 2026 editions have the same scorecard points."
   },
-  openItemsUpdated: "6 Dec 2026",
+  openItemsUpdated: "7 Dec 2026",
   course: "Green Building Rating Systems (AD 5325701), Taiwan Tech, Fall 2026",
   scopeNote: "Partial course scope: 11 selected LEED v5 credits from 10 students (Minh covers EAc4 and EAc6), not a complete LEED assessment. A full Platinum assessment would also check minimum program requirements, all prerequisites, the full scorecard and the specific LEED v5 Platinum requirements.",
 
@@ -87,13 +87,12 @@ window.LEED_PROJECT = {
     { item: "Parking baseline", value: "30 spaces (prorated share of shared campus parking)", status: "Assumed", basis: "LTc5; derivation not shown" }
   ],
   /* Numbers that differ between credits or files. Shown in class view only; delete a row when it is fixed. */
-  mismatchesUpdated: "3 Dec 2026",
+  mismatchesUpdated: "7 Dec 2026",
   mismatches: [
     { who: "Vincent", t: "EQc2 proposed points: the 3D-model brief says about 5, the site says 6. Which is right?" },
     { who: "Amelia", t: "WEc2: the scorecard slide gives 2 points and also 1 point at 24.7%. At 24.7% the first threshold (30%) is not met, so today is 0; the proposed 1 point needs 30%." },
     { who: "Scorecard slides", t: "Some maximums are Core and Shell values (WEc2 7, EAc3 7, EAc4 4, MRc1 5). The site uses New Construction: WEc2 8, EAc3 10, EAc4 5, MRc1 3." },
     { who: "Scorecard slides", t: "LTc3: the 'two more places' point is on the wrong row. EQc3: the status does not match its row. SSc1 is listed but is not one of our 11 credits." },
-    { who: "Minh", t: "EAc4 uses the low energy case (566 MWh) while EAc6 uses the high peak demand (369 kW). Use the same case in both credits." },
     { who: "Jens", t: "SSc6: the address is written as Keelung Rd Sec. 4; other credits use Sec. 3 Lane 155." }
   ],
 

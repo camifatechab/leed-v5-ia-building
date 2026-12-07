@@ -233,7 +233,7 @@ LEED.registerCredit({
         "quantity": "≈ 93–97% of 566–1,131 MWh/yr",
         "unit_rate": "",
         "total": "",
-        "source": "No reliable rate yet: contract price to be quoted"
+        "source": "No reliable estimate: no published price for a new-plant PPA in Taiwan (Minh, 7 Dec 2026)"
       }
     ],
     "assumptions": [
@@ -241,6 +241,10 @@ LEED.registerCredit({
         "t": "EUI 79 (university average) to 158 kWh/m²·yr (office mid-point); annual load factor 0.35.",
         "src": "deck:Minh EAc4+6 s29",
         "low": true
+      },
+      {
+        "t": "Both energy cases are kept, low (566 MWh/yr) and high (1,131 MWh/yr), until meter data exist; the proposal earns 5 points in both.",
+        "src": "Minh, 7 Dec 2026"
       },
       {
         "t": "Modules 210 W/m² covering 75% of each roof zone; shading from the roof screen not modelled.",
@@ -283,16 +287,7 @@ LEED.registerCredit({
     ],
     "notes": "Minh presents EAc4 and EAc6 together (7 points max)."
   },
-  "openItems": [
-    {
-      "kind": "missing",
-      "t": "Price of the renewable power purchase agreement (Tier 2), or mark it 'no reliable estimate'."
-    },
-    {
-      "kind": "check",
-      "t": "Uses the low energy case (566 MWh); confirm with meter data or show both cases."
-    }
-  ],
+  "openItems": [],
   "learn": {
     "oneLine": "Cover the building's energy use with renewable energy, made on site or bought.",
     "why": "Renewable supply cuts the carbon from the electricity a building uses. LEED v5 Platinum now requires 100% renewable energy.",
