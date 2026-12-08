@@ -268,7 +268,12 @@ let weView = 'whole';
    Lighting: glazing VLT ≥40% = 1, CRI ≥90 = 1, sDA <55 / ≥55 / ≥75% = 0/1/3 · capped at 7 (LEED v5 NC max). */
 const q2 = {};
 const q2Today = () => Object.assign(q2, {view: 'lt50', plants: false, temp: 't28', noise: 'n35', stc: false, nrc: false, vlt: false, cri: false, sda: 'lt55'});
-const q2Proposed = () => Object.assign(q2, {view: 'v100', plants: true, temp: 't20', noise: 'n30', stc: true, nrc: true, vlt: true, cri: true, sda: 's75'});
+/* Proposed = Vincent's pick (6 / 7): indoor plants only · 20–24 °C · quiet room + STC and NRC together · sDA ≥ 55% + CRI 90.
+   "All improvements" switches on every feature at its maximum (capped at 7). */
+const Q2PROP = {view: 'lt50', plants: true, temp: 't20', noise: 'n30', stc: true, nrc: true, vlt: false, cri: true, sda: 's55'};
+const Q2MAX = {view: 'v100', plants: true, temp: 't20', noise: 'n30', stc: true, nrc: true, vlt: true, cri: true, sda: 's75'};
+const q2Proposed = () => Object.assign(q2, Q2PROP);
+const q2Max = () => Object.assign(q2, Q2MAX);
 q2Today();
 function q2Score() {
   const bio = ({lt50: 0, v50: 1, v100: 2})[q2.view] + (q2.plants ? 1 : 0);
@@ -348,9 +353,10 @@ const S4ROWS = [
   {id: 'mat', hz: 'f', t: 'Flood-resistant materials below flood level', w: 'B1 + B2 (about 545 m² each): structure, finishes and connectors that survive flooding.', tg: 'Strategy 2', tc: 'pr'},
   {id: 'rooms', hz: 'f', t: 'Watertight doors on 5 critical rooms', w: 'B2: substation, fire pump, IT BR0207, AC BR0205, RO BR0204.', tg: 'Strategy 1', tc: 'pr'},
   {id: 'tanks', hz: 'f', t: 'Anchor the water tanks', w: 'B2: fire water tank, water tank BR0202, 2 rainwater tanks.', tg: 'Strategy 1', tc: 'pr'},
-  {id: 'barr', hz: 'f', t: 'Flood barriers at the lobby and Stair B', w: 'Adds to the existing stop-log gate at the entrance. Helps, but earns no points.', tg: 'Support', tc: 'tbd'},
+  {id: 'link', hz: 'f', t: 'Flood isolation at the IA–TR link', w: 'Reported by client, route not verified. Flood doors at both ends of the B1 link (F2).', tg: 'Strategy 1', tc: 'pr'},
+  {id: 'barr', hz: 'f', t: 'Flood barriers at the lobby and Stair B', w: 'Adds to the existing stop-log gate at the north stair (detail A6). Helps, but earns no points.', tg: 'Support', tc: 'tbd'},
   {id: 'wind', hz: 'w', t: 'Roof and facade wind check', w: 'Roof edge, rooftop equipment, cladding and glazing to the Taiwan wind code (Taipei 42.5 m/s).', tg: 'Wind code', tc: 'pr'},
-  {id: 'brk', hz: 'w', t: 'Windbreak planting', w: 'Rows of trees and shrubs on the exposed east and west ends.', tg: 'Windbreak', tc: 'pr'},
+  {id: 'brk', hz: 'w', t: 'Windbreak planting', w: 'Trees and shrubs north-east, near Stair B.', tg: 'Windbreak', tc: 'pr'},
   {id: 'gen', hz: 'w', t: 'Generator above flood level + transfer switch', w: 'Today in the basement. Moves to the roof (location to confirm), so it also protects a critical utility from flooding.', tg: 'Wind + flood', tc: 'pr'}
 ];
 const S4HZ = [
@@ -370,7 +376,7 @@ const s4Proposed = () => S4ROWS.forEach(r => s4[r.id] = true);
 s4Today();
 let s4View = 'all';
 function s4Score() {
-  const f = s4.mat && s4.rooms && s4.tanks && s4.gen, w = s4.wind && s4.brk && s4.gen;
+  const f = s4.mat && s4.rooms && s4.tanks && s4.link && s4.gen, w = s4.wind && s4.brk && s4.gen;
   return {f, w, total: f && w ? 2 : 0};
 }
 
@@ -887,11 +893,20 @@ function buildS4() {
   S.water.rotation.x = -Math.PI / 2; S.water.position.set(0, 0.32, 0); S.water.renderOrder = 4; S.g.add(S.water);
   /* entry points: existing stop-log gate at the entrance steps, proposed barriers at the lift lobby and Stair B */
   const gateMat = lam(0x2E7D9A, {emissive: 0x0C2630}), arrow = lam(0xD8584A, {emissive: 0x4A1410});
-  [['gate', 9800, -2230, 0], ['lobby', 6500, 3400, 1], ['stairB', 30000, 15050, 1]].forEach(([k, x, y, prop]) => {
+  [['gate', 8650, 15150, 0], ['lobby', 6500, 3400, 1], ['stairB', 30000, 15050, 1]].forEach(([k, x, y, prop]) => {
     const bar = boxAt(x - 1000, x + 1000, y - 90, y + 90, 500, 1300, prop ? S.doorOk : gateMat); bar.renderOrder = 8;
     const ar = new T3.Mesh(new T3.ConeGeometry(0.45, 1.1, 14), arrow); ar.rotation.x = Math.PI; ar.position.copy(W(x, y, 2200));
     S.g.add(bar, ar); S.entries.push({k, bar, ar, prop, pos: W(x, y, 2400)});
   });
+  /* IA–TR link at B1, reported by client (route not verified): tunnel from grid 6 at Stair B to the nearest TR wall, flood door at each end */
+  S.link = boxAt(37050, 41900, 10300, 12900, -3700, -1000, see(0x9AA5AE, 0.3)); S.link.renderOrder = 5;
+  S.linkEdge = new T3.LineSegments(new T3.EdgesGeometry(S.link.geometry), new T3.LineDashedMaterial({color: 0x5E6B75, dashSize: 0.5, gapSize: 0.35, depthTest: false, transparent: true}));
+  S.linkEdge.position.copy(S.link.position); S.linkEdge.computeLineDistances(); S.linkEdge.renderOrder = 20;
+  S.linkDoors = [37150, 41800].map(x => { const d = boxAt(x - 120, x + 120, 10800, 12400, -3700, -1500, S.doorRisk); d.renderOrder = 7; return d; });
+  S.g.add(S.link, S.linkEdge, ...S.linkDoors);
+  /* TR footprint outline for context */
+  S.tr = new T3.LineLoop(new T3.BufferGeometry().setFromPoints(TR_FP.map(enScene).map(([x, z]) => new T3.Vector3(x, 0.45, z))), new T3.LineBasicMaterial({color: 0x5E6B75}));
+  S.g.add(S.tr);
   /* generator: existing in B1 (approximate), proposed on the main roof with a transfer switch */
   const genMat = lam(0x6C7A86, {emissive: 0x161C22}), genNew = lam(0x2FA55A, {emissive: 0x0D3A1E});
   S.genOld = boxAt(13000, 15400, 1800, 3000, -3700, -2000, genMat);
@@ -901,12 +916,12 @@ function buildS4() {
   S.g.add(S.genOld, S.genNew, S.genLine);
   /* windbreak rows on the exposed east and west ends */
   const trunk = lam(0x6B4A2E), crown = lam(0x4E8F4A, {emissive: 0x10240F});
-  [[-3200, [1000, 4500, 8000, 11500, 15000]], [40000, [1000, 4500, 8000, 11500, 15000]]].forEach(([x, ys]) => ys.forEach((y, i) => {
+  [[[38600, 15800], [40800, 16600], [37400, 18200], [39700, 19000], [41900, 19600], [38500, 21000]]].forEach(xy => xy.forEach(([x, y], i) => {
     const t = new T3.Group(), h = 4 + (i % 2) * 1.2;
     const tr = new T3.Mesh(new T3.CylinderGeometry(0.18, 0.22, h * 0.45, 8), trunk); tr.position.y = h * 0.22;
     const cr = new T3.Mesh(new T3.ConeGeometry(1.5, h * 0.75, 12), crown); cr.position.y = h * 0.62;
     t.add(tr, cr); t.position.copy(W(x, y, 0)); S.trees.add(t);
-    const sh = new T3.Mesh(new T3.SphereGeometry(0.8, 12, 8), crown); sh.scale.y = 0.6; sh.position.copy(W(x + (x < 0 ? 1400 : -1400), y + 1700, 300)); S.trees.add(sh);
+    const sh = new T3.Mesh(new T3.SphereGeometry(0.8, 12, 8), crown); sh.scale.y = 0.6; sh.position.copy(W(x - 1300, y - 900, 300)); S.trees.add(sh);
   }));
   /* typhoon wind streaks blowing along the building */
   const N = 260, pos = new Float32Array(N * 6), seed = [];
@@ -945,6 +960,7 @@ const VIEWS = {
   s4Flood: {p: [26, 24, 52], t: [0, -8, 1]},
   s4Wind: {p: [-58, 72, 78], t: [0, 40, 0]},
   s4Entry: {p: [-6, 12, 30], t: [-4, 0.5, 6]},
+  s4Link: {p: [46, 16, 30], t: [20, -3, -4]},
   evB1: {p: [16, 10, 24], t: [1, -3.5, 0]},
   evIA: {p: [-24, 14, 44], t: [-8, 0, 21]},
   ea3: {p: [-84, 52, 96], t: [0, 22, 0]}
@@ -1165,6 +1181,7 @@ function applyScene() {
     S.basements.forEach(m => m.material = s4.mat ? S.basOk : S.bas);
     S.rooms.forEach(r => { r.b.material = s4.rooms ? S.safe : S.risk; r.d.material = s4.rooms ? S.doorOk : S.doorRisk; });
     S.anchors.visible = s4.tanks;
+    S.linkDoors.forEach(d => d.material = s4.link ? S.doorOk : S.doorRisk);
     S.entries.forEach(e => { e.bar.visible = !e.prop || s4.barr; e.ar.visible = e.prop && !s4.barr; });
     S.genOld.visible = !s4.gen; S.genNew.visible = S.genLine.visible = s4.gen;
     S.trees.visible = s4.brk; S.wind.visible = !base; S.water.visible = true;
@@ -1176,12 +1193,14 @@ function applyScene() {
       tag(s4.tanks ? 'Tanks anchored' : 'Tanks not anchored', W(32000, 11500, -4800), s4.tanks ? '' : 'warm');
       tag(s4.mat ? 'B1 + B2 · flood-resistant materials' : 'B1 + B2 · below flood level', W(2500, 12000, -4200), s4.mat ? '' : 'alert');
       if (!s4.gen) tag('Generator · B1 (approx.) · below flood level', W(14200, 2400, -1600), 'alert');
+      tag('IA–TR link · ' + (s4.link ? 'flood doors both ends' : 'no flood doors') + ' · route not verified', W(39500, 11600, -800), s4.link ? '' : 'warm');
     } else {
-      tag('±0 · lane 155', W(18500, -6500, 300)); tag('+0.50 · IA 1F floor', W(24000, -1200, 900));
-      S.entries.forEach(e => tag(e.k === 'gate' ? 'Stop-log flood gate · existing' : (e.k === 'lobby' ? 'Lobby' : 'Stair B') + (s4.barr ? ' · flood barrier' : ' · water can enter'), e.pos, e.prop && !s4.barr ? 'alert' : ''));
-      tag(s4.gen ? 'Generator + transfer switch · roof (location to confirm)' : 'Generator · basement, below flood level', s4.gen ? W(20500, 6200, 51200) : W(14200, 2400, -1600), s4.gen ? '' : 'alert');
+      tag('±0 · lane 155', W(10000, -8000, 300)); tag('+0.50 · IA 1F floor', W(27000, -900, 3200));
+      S.entries.forEach(e => tag(e.k === 'gate' ? 'Stop-log flood gate · north stair (A6) · existing' : (e.k === 'lobby' ? 'Lobby' : 'Stair B') + (s4.barr ? ' · flood barrier' : ' · water can enter'), e.pos, e.prop && !s4.barr ? 'alert' : ''));
+      tag(s4.gen ? 'Generator + transfer switch · roof (location to confirm)' : 'Generator · basement, below flood level', s4.gen ? W(20500, 6200, 51200) : W(16000, 2400, -7000), s4.gen ? '' : 'alert');
+      tag('TR (研揚大樓)', W(47000, 9000, 1500));
       tag(s4.wind ? 'Roof + facade checked · 42.5 m/s' : 'Typhoon wind · not checked to code', W(30000, 4000, 46000), s4.wind ? '' : 'warm');
-      if (s4.brk) tag('Windbreak rows', W(40000, 8000, 6500));
+      if (s4.brk) tag('Windbreak · north-east near Stair B', W(40500, 20500, 9500));
     }
     legend = [['#3F86C4', 'Flood water'], [s4.rooms ? '#2FA55A' : '#E07B39', s4.rooms ? 'Critical room · watertight' : 'Critical room at risk'], ['#2E86C1', 'Water tank']]
       .concat(s4.wind ? [['#2FA55A', 'Checked to wind code']] : []).concat(base ? [] : [['#8FB3CC', 'Typhoon wind']]);
@@ -1295,7 +1314,7 @@ function panelHTML(cr) {
     return head(cr) +
     '<div class="score" style="--c:var(--EQ)"><div><div class="sub">This scenario</div><div class="big" id="pts">0<small> / 7</small></div></div><div class="blocks" id="blocks"></div></div>' +
     '<p class="help" id="q2-help"></p>' +
-    '<div class="row" style="align-items:center"><div class="t"><b>All improvements</b></div><button type="button" class="sw" role="switch" data-q2all="1" aria-checked="false" aria-label="Turn all EQc2 improvements on or off"></button></div>' +
+    '<div class="row" style="align-items:center"><div class="t"><b>All improvements</b><p class="help">Every feature at its maximum.</p></div><button type="button" class="sw" role="switch" data-q2all="1" aria-checked="false" aria-label="Turn all EQc2 improvements on or off"></button></div>' +
     grp('Biophilic', 'q2-bio', '<div class="chips">' + chip('q2view', 'lt50', 'View < 50%') + chip('q2view', 'v50', '50%') + chip('q2view', 'v100', '100%') + '</div>' + sw2('plants', 'Indoor plants ≥ 10%')) +
     grp('Thermal', 'q2-th', '<div class="chips">' + chip('q2temp', 't18', '18°C') + chip('q2temp', 't20', '20–24°C') + chip('q2temp', 't28', '28°C') + '</div>') +
     grp('Sound', 'q2-snd', '<div class="chips">' + chip('q2noise', 'n30', '< 30 dBA') + chip('q2noise', 'n35', '35–40 dBA') + chip('q2noise', 'n55', '55 dBA') + '</div>' + sw2('stc', 'Walls STC ≥ 45') + sw2('nrc', 'Ceiling NRC ≥ 0.75') + '<p class="help">Walls and ceiling together = 1 point.</p>') +
@@ -1450,10 +1469,9 @@ function updatePanel() {
     T('q2-help', sc.sum > 7 ? sc.sum + ' points in total, capped at 7.' : sc.sum ? sc.sum + ' points.' : 'Conventional room: no improvements.');
     ['q2view', 'q2temp', 'q2noise', 'q2sda'].forEach(g => el.querySelectorAll('[data-g="' + g + '"]').forEach(b => b.setAttribute('aria-pressed', String(q2[g.slice(2)] === b.dataset.v))));
     el.querySelectorAll('[data-q2sw]').forEach(b => b.setAttribute('aria-checked', String(!!q2[b.dataset.q2sw])));
-    const P = {view: 'v100', plants: true, temp: 't20', noise: 'n30', stc: true, nrc: true, vlt: true, cri: true, sda: 's75'}, Tq = {view: 'lt50', plants: false, temp: 't28', noise: 'n35', stc: false, nrc: false, vlt: false, cri: false, sda: 'lt55'};
-    const all = Object.keys(P).every(k => q2[k] === P[k]), none = Object.keys(Tq).every(k => q2[k] === Tq[k]);
-    el.querySelectorAll('[data-q2all]').forEach(b => b.setAttribute('aria-checked', String(all)));
-    mode = none ? 'today' : all ? 'proposed' : 'custom';
+    const Tq = {view: 'lt50', plants: false, temp: 't28', noise: 'n35', stc: false, nrc: false, vlt: false, cri: false, sda: 'lt55'}, eq = O => Object.keys(O).every(k => q2[k] === O[k]);
+    el.querySelectorAll('[data-q2all]').forEach(b => b.setAttribute('aria-checked', String(eq(Q2MAX))));
+    mode = eq(Tq) ? 'today' : eq(Q2PROP) ? 'proposed' : 'custom';
   } else if (active === 'WEc2') {
     const sc = weScore();
     q('pts').innerHTML = sc.total + '<small> / 8</small>';
@@ -1613,6 +1631,7 @@ function zoomTo(b) {
   if (active === 'SSc4') { const k = b.dataset.s4; if (!k || !s4[k]) return;
     if (k === 'mat' || k === 'rooms' || k === 'tanks') s4Go('flood');
     else if (k === 'barr') { s4View = 'all'; setCut('all'); goView(VIEWS.s4Entry); }
+    else if (k === 'link') { s4View = 'flood'; setCut('B1'); cutPlane.constant = LV['B1'] + 2.6; goView(VIEWS.s4Link); }
     else if (k === 'wind' || k === 'gen') s4Go('wind'); else s4Go('all');
     return; }
   if (active === 'EAc3') { const k = b.dataset.e3; if (k && ea3[k] && EA3Z[k]) { const [f, h, v] = EA3Z[k]; if (f) { setCut(f); cutPlane.constant = LV[f] + h; } else setCut('all'); goView(v); } else if (b.dataset.g === 'e3opt') { setCut('all'); goView(VIEWS.ea3); } return; }
@@ -1654,7 +1673,7 @@ $('panel').addEventListener('click', e => {
   else if (b.dataset.evall) { const ids = evRows().map(r => r.id), v = !ids.every(k => ev[k]); ids.forEach(k => ev[k] = v); }
   else if (['q2view', 'q2temp', 'q2noise', 'q2sda'].includes(b.dataset.g)) q2[b.dataset.g.slice(2)] = b.dataset.v;
   else if (b.dataset.q2sw) q2[b.dataset.q2sw] = !q2[b.dataset.q2sw];
-  else if (b.dataset.q2all) { const P = q2.view === 'v100' && q2.plants && q2.temp === 't20' && q2.noise === 'n30' && q2.stc && q2.nrc && q2.vlt && q2.cri && q2.sda === 's75'; (P ? q2Today : q2Proposed)(); }
+  else if (b.dataset.q2all) { (Object.keys(Q2MAX).every(k => q2[k] === Q2MAX[k]) ? q2Today : q2Max)(); }
   else if (b.dataset.g === 'werw') we.rw = b.dataset.v;
   else if (b.dataset.g === 'weview') { weView = b.dataset.v;
     if (weView === 'wc') { setCut('5F'); cutPlane.constant = LV['5F'] + 2.9; goView(VIEWS.we5); }

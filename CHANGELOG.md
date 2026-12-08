@@ -1,5 +1,10 @@
 # Changelog
 
+## 8 Dec 2026 · 3D Explorer: Minh's update (Yelly's and Vincent's feedback)
+- EQc2: the 3D "Proposed" is now Vincent's pick, 6 / 7: indoor plants only, 20–24 °C, quiet room plus walls STC and ceiling NRC together (either alone gives 0), sDA ≥ 55% and CRI 90. "All improvements" turns on every feature at its maximum (capped at 7).
+- SSc4: new item "Flood isolation at the IA–TR link" (B1 link from Stair B to the TR wall, flood doors at both ends; reported by the client, route not verified), now needed for the flooding points. Stop-log gate moved to the north stair (detail A6); windbreak moved north-east near Stair B; TR outline and labels added.
+- Cache version bumped to 20261208a.
+
 ## 7 Dec 2026 · EAc6: battery moved outdoors
 - Minh moved the battery from B2 to an outdoor cabinet on a raised plinth at the east end of the site (no exhaust shaft, explosion venting or room sprinklers needed; fire access from the lane). Location, proposal, B2 plan caption and the remaining check (space and cable route) updated. Score unchanged.
 
