@@ -39,17 +39,17 @@ const LV = Object.fromEntries(LEVELS);
 /* ---------------------------------------------------------------- credits */
 const CAT = {LT:'Location and Transportation', SS:'Sustainable Sites', WE:'Water Efficiency', EA:'Energy and Atmosphere', MR:'Materials and Resources', EQ:'Indoor Environmental Quality'};
 const CREDITS = [
-  {code:'LTc3', name:'Compact and Connected Development', owner:'Camila', cat:'LT', max:6, ready:true},
-  {code:'LTc5', name:'Electric Vehicles', owner:'Marc', cat:'LT', max:2, ready:true},
-  {code:'SSc4', name:'Enhanced Resilient Site Design', owner:'Yelly', cat:'SS', max:2, ready:true},
-  {code:'SSc6', name:'Light Pollution Reduction', owner:'Jens', cat:'SS', max:1, ready:true, focus:['10_SSc6_Light_Pollution'], night:true, has:'Exterior fixtures and lenses, both shop signs with their LED faces and light spill, and the window glow before and after the curfew.'},
-  {code:'WEc2', name:'Enhanced Water Efficiency', owner:'Amelia', cat:'WE', max:8, ready:true, has:'Restrooms are not modelled yet; the planting strips and terrace planting beds are.'},
-  {code:'EAc3', name:'Enhanced Energy Efficiency', owner:'Howard', cat:'EA', max:10, ready:true},
-  {code:'EAc4', name:'Renewable Energy', owner:'Minh', cat:'EA', max:5, ready:true},
-  {code:'EAc6', name:'Grid Interactive', owner:'Minh', cat:'EA', max:2, ready:true},
-  {code:'MRc1', name:'Building and Materials Reuse', owner:'Mary', cat:'MR', max:3, ready:true, focus:['11_MRc1_Material_Reuse','02_STRUCTURE::Slabs','02_STRUCTURE::Columns','02_STRUCTURE::Beams_assumed'], has:'Foundation raft, slabs, columns, beams and the typical 8F partitions. Ceilings for 6F–9F still need modelling.'},
-  {code:'EQc2', name:'Occupant Experience', owner:'Vincent', cat:'EQ', max:7, ready:true, focus:['09_EQc2_Occupant_Experience'], cut:'6F', has:'Room RA0601 on 6F with its walls, ceiling, desks, lights and plants.'},
-  {code:'EQc3', name:'Accessibility and Inclusion', owner:'Jenifer', cat:'EQ', max:1, ready:true}
+  {code:'LTc3', name:'Compact and Connected Development', cat:'LT', max:6, ready:true},
+  {code:'LTc5', name:'Electric Vehicles', cat:'LT', max:2, ready:true},
+  {code:'SSc4', name:'Enhanced Resilient Site Design', cat:'SS', max:2, ready:true},
+  {code:'SSc6', name:'Light Pollution Reduction', cat:'SS', max:1, ready:true, focus:['10_SSc6_Light_Pollution'], night:true, has:'Exterior fixtures and lenses, both shop signs with their LED faces and light spill, and the window glow before and after the curfew.'},
+  {code:'WEc2', name:'Enhanced Water Efficiency', cat:'WE', max:8, ready:true, has:'Restrooms are not modelled yet; the planting strips and terrace planting beds are.'},
+  {code:'EAc3', name:'Enhanced Energy Efficiency', cat:'EA', max:10, ready:true},
+  {code:'EAc4', name:'Renewable Energy', cat:'EA', max:5, ready:true},
+  {code:'EAc6', name:'Grid Interactive', cat:'EA', max:2, ready:true},
+  {code:'MRc1', name:'Building and Materials Reuse', cat:'MR', max:3, ready:true, focus:['11_MRc1_Material_Reuse','02_STRUCTURE::Slabs','02_STRUCTURE::Columns','02_STRUCTURE::Beams_assumed'], has:'Foundation raft, slabs, columns, beams and the typical 8F partitions. Ceilings for 6F–9F still need modelling.'},
+  {code:'EQc2', name:'Occupant Experience', cat:'EQ', max:7, ready:true, focus:['09_EQc2_Occupant_Experience'], cut:'6F', has:'Room RA0601 on 6F with its walls, ceiling, desks, lights and plants.'},
+  {code:'EQc3', name:'Accessibility and Inclusion', cat:'EQ', max:1, ready:true}
 ];
 const CC = {LT:0x43629A, SS:0x4A7230, WE:0x1F7386, EA:0xB45309, MR:0x6B4A3A, EQ:0x7C4C99};
 
@@ -1250,7 +1250,7 @@ const ENERGY = '<div class="field"><div class="lab">Building energy use</div><di
 const PRESET = '<div class="field"><div class="lab">Start from a strategy</div><div class="chips">' + chip('preset', 'base', 'Baseline') + chip('preset', 'a', 'A · On-site max') + chip('preset', 'b', 'B · Recommended') + '</div></div>';
 const NOTES = '<details><summary>How the numbers work</summary><p>A = 4F + 5F + 6F = 1,840 m², so 2 Tier 1 points need 39.8 kWp. PV: 0.1575 kWp per m² of roof and 1,005 kWh per kWp per year (Taipei, 2025). Peak demand assumes a 0.35 load factor: 184 kW (low) or 369 kW (high). The battery 72-hour check is conservative and assumes no sun.</p><p>Teaching estimates, not a LEED submission. Panels are drawn schematically on the real roof outline.</p><p>Sources: U.S. Green Building Council (2026), EAc4 pp. 319–335, EAc6 pp. 349–356; Taiwan Power Company; Wang (2016); Chang et al. (2025); Hsiao Li-Jen Architect &amp; Associates (2019).</p></details>';
 function head(cr) {
-  return '<div class="ph" style="--c:var(--' + cr.cat + ')"><span class="cat">' + cr.cat + '</span>' + CAT[cr.cat] + ' · ' + esc(cr.owner) + '</div><h2>' + cr.code + ' · ' + esc(cr.name) + '</h2>';
+  return '<div class="ph" style="--c:var(--' + cr.cat + ')"><span class="cat">' + cr.cat + '</span>' + CAT[cr.cat] + '</div><h2>' + cr.code + ' · ' + esc(cr.name) + '</h2>';
 }
 function panelHTML(cr) {
   if (cr.code === 'EAc4') return head(cr) +
@@ -1326,10 +1326,10 @@ function panelHTML(cr) {
     '<div class="field"><div class="lab">View</div><div class="chips">' + chip('weview', 'whole', 'Whole building') + chip('weview', 'wc', 'Restroom 5F') + chip('weview', 'tank', 'Basement tank') + '</div></div>' +
     '<div class="row" style="align-items:center"><div class="t"><b>All three</b></div><button type="button" class="sw" role="switch" data-weall="1" aria-checked="false" aria-label="Turn all WEc2 measures on or off"></button></div>' +
     '<div class="row"><i class="dot" style="background:#5E9B57"></i><div class="t"><b>1. Plants that need less watering<span class="tg ok">Option 4 · 2 pts</span></b><p class="help">Planting strip, planters and 11F terrace: Taipei-suited plants, no permanent irrigation after the 2-year establishment.</p></div><button type="button" class="sw" role="switch" data-wesw="irr" aria-checked="false" aria-label="Plants that need less watering"></button></div>' +
-    '<div class="row"><i class="dot" style="background:#BFD3DE"></i><div class="t"><b>2. Water-saving toilets and urinals<span class="tg pr">Option 2</span></b><p class="help">Toilet 6.0 → 4.8 L, urinal 3.8 → 1.9 L. Amelia’s example: 300 users a day.</p><div class="mbar" style="position:relative;margin-top:6px"><div id="we-bar" style="background:var(--WE)"></div><i style="position:absolute;left:60%;top:-3px;bottom:-3px;width:2px;background:var(--ink,#1b2521)"></i></div><p class="help" id="we-fixhelp" style="margin-top:4px"></p></div><button type="button" class="sw" role="switch" data-wesw="fix" aria-checked="false" aria-label="Water-saving toilets and urinals"></button></div>' +
+    '<div class="row"><i class="dot" style="background:#BFD3DE"></i><div class="t"><b>2. Water-saving toilets and urinals<span class="tg pr">Option 2</span></b><p class="help">Toilet 6.0 → 4.8 L, urinal 3.8 → 1.9 L. Example: 300 users a day.</p><div class="mbar" style="position:relative;margin-top:6px"><div id="we-bar" style="background:var(--WE)"></div><i style="position:absolute;left:60%;top:-3px;bottom:-3px;width:2px;background:var(--ink,#1b2521)"></i></div><p class="help" id="we-fixhelp" style="margin-top:4px"></p></div><button type="button" class="sw" role="switch" data-wesw="fix" aria-checked="false" aria-label="Water-saving toilets and urinals"></button></div>' +
     '<div class="row"><i class="dot" style="background:#2E86C1"></i><div class="t"><b>3. Rainwater reuse<span class="tg pr">Option 6</span></b><p class="help">Roof → B1 tank → toilet flushing and planting. Proposal until pipes and supply are verified.</p><div class="chips" style="margin-top:6px">' + chip('werw', 'none', 'None') + chip('werw', 'ready', 'Reuse-ready · 1') + chip('werw', 'active', 'Active reuse · 2') + '</div></div></div>';
   if (cr.code === 'MRc1') return head(cr) +
-    '<div class="score" style="--c:var(--MR)"><div><div class="sub">Mary’s score</div><div class="big" id="pts">0<small> / 3</small></div></div><div class="blocks" id="blocks"></div></div>' +
+    '<div class="score" style="--c:var(--MR)"><div><div class="sub">Study score</div><div class="big" id="pts">0<small> / 3</small></div></div><div class="blocks" id="blocks"></div></div>' +
     '<div class="stats"><div class="stat"><b id="mr-o1">0</b><span>Building reuse</span></div><div class="stat"><b id="mr-o2">0</b><span>Materials reuse</span></div><div class="stat"><b id="mr-t">0</b><span>Total (max 3)</span></div></div>' +
     '<p class="help" id="mr-help"></p>' +
     '<div class="field"><div class="lab">View</div><div class="chips">' + chip('mrview', 'whole', 'Whole building') + chip('mrview', 'inside', 'Inside 8F') + '</div></div>' +
@@ -1338,7 +1338,7 @@ function panelHTML(cr) {
     '<div class="field" style="margin-top:10px"><div class="lab">LEED check <span class="val" id="mr-leed"></span></div><p class="help" id="mr-leedhelp" style="margin:0"></p></div>';
   if (cr.code === 'SSc4') {
     const row = r => '<div class="row"><div class="t"><b>' + esc(r.t) + '<span class="tg ' + r.tc + '">' + esc(r.tg) + '</span></b><p class="help">' + esc(r.w) + '</p></div><button type="button" class="sw" role="switch" data-s4="' + r.id + '" aria-checked="false" aria-label="' + esc(r.t) + '"></button></div>';
-    const hz = S4HZ.map(h => '<div class="row"' + (h[2] ? '' : ' style="opacity:.55"') + '><div class="t"><b>' + esc(h[0]) + (h[2] ? '<span class="tg ok">Yelly’s pick</span>' : '') + '</b><p class="help">' + esc(h[1]) + '</p></div></div>').join('');
+    const hz = S4HZ.map(h => '<div class="row"' + (h[2] ? '' : ' style="opacity:.55"') + '><div class="t"><b>' + esc(h[0]) + (h[2] ? '<span class="tg ok">Proposed</span>' : '') + '</b><p class="help">' + esc(h[1]) + '</p></div></div>').join('');
     return head(cr) +
       '<div class="score" style="--c:var(--SS)"><div><div class="sub">This scenario</div><div class="big" id="pts">0<small> / 2</small></div></div><div class="blocks" id="blocks"></div></div>' +
       '<div class="stats"><div class="stat"><b id="s4-f">–</b><span>Flooding</span></div><div class="stat"><b id="s4-w">–</b><span>Typhoon winds</span></div></div><p class="help" id="s4-help"></p>' +
@@ -1361,13 +1361,13 @@ function panelHTML(cr) {
       return '<div class="row"><i class="dot" style="background:' + hex6(st.col) + '"></i><div class="t"><b>' + (st.src === 'J' ? (i + 1) + '. ' : '') + esc(st.t) + '<span class="tg ' + st.st + '">' + (st.st === 'ex' ? 'existing' : 'proposed') + '</span>' + vt + '</b><p class="help">' + esc(st.w) + ' · <button type="button" class="go" data-go="' + st.id + '">Show</button></p>' + (st.why ? '<p class="help" style="font-size:11.5px">' + esc(st.why) + '</p>' : '') + '</div><button type="button" class="sw" role="switch" data-eq="' + st.id + '" aria-checked="false" aria-label="' + esc(st.t) + '"></button></div>';
     };
     return head(cr) +
-    '<div class="score" style="--c:var(--EQ)"><div><div class="sub">Jenifer’s strategies</div><div class="big" id="eqn">0<small> / 10 needed</small></div></div><div style="text-align:right"><div class="sub">Points</div><div class="big" id="pts">0<small> / 1</small></div></div></div>' +
+    '<div class="score" style="--c:var(--EQ)"><div><div class="sub">Strategies</div><div class="big" id="eqn">0<small> / 10 needed</small></div></div><div style="text-align:right"><div class="sub">Points</div><div class="big" id="pts">0<small> / 1</small></div></div></div>' +
     '<div class="mbar" aria-hidden="true" id="eqbar"></div><p class="help" id="eqhelp"></p>' +
     '<div class="field" style="margin-top:10px"><div class="lab">LEED check <span class="val" id="leedn"></span></div><p class="help" id="leedhelp" style="margin:0"></p></div>' +
     '<div class="row"><div class="t"><b>Meets Taiwan’s accessibility code</b><p class="help">Required first.</p></div><button type="button" class="sw" role="switch" data-code="1" aria-checked="true" aria-label="Complies with local code"></button></div>' +
-    '<div class="row" style="align-items:center"><div class="t"><b>Jenifer’s strategies · all</b></div><button type="button" class="sw" role="switch" data-all="J" aria-checked="false" aria-label="Turn all of Jenifer’s strategies on or off"></button></div>' +
+    '<div class="row" style="align-items:center"><div class="t"><b>All strategies</b></div><button type="button" class="sw" role="switch" data-all="J" aria-checked="false" aria-label="Turn all strategies on or off"></button></div>' +
     EQ.filter(s => s.src === 'J').map(row).join('') +
-    '<details id="eqx"><summary>Extra LEED options (not in Jenifer’s sheet)</summary><p class="help">Off by default. They don’t change Jenifer’s score.</p><div class="row" style="align-items:center"><div class="t"><b>All extra options</b></div><button type="button" class="sw" role="switch" data-all="X" aria-checked="false" aria-label="Turn all extra options on or off"></button></div>' + EQ.filter(s => s.src === 'X').map(row).join('') + '</details>';
+    '<details id="eqx"><summary>Extra LEED options (not in the study)</summary><p class="help">Off by default. They don’t change the study score.</p><div class="row" style="align-items:center"><div class="t"><b>All extra options</b></div><button type="button" class="sw" role="switch" data-all="X" aria-checked="false" aria-label="Turn all extra options on or off"></button></div>' + EQ.filter(s => s.src === 'X').map(row).join('') + '</details>';
   }
   return head(cr) + '<div class="score" style="--c:var(--' + cr.cat + ')"><div><div class="sub">Available</div><div class="big">' + cr.max + '<small> pts</small></div></div><div class="blocks">' + '<span class="blk"></span>'.repeat(cr.max) + '</div></div>' +
     '<div class="wait"><b>Waiting for ' + esc(cr.owner) + '’s input</b>Controls come once the sheet is filled in.</div>' +

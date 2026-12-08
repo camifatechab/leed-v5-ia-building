@@ -1,6 +1,6 @@
 /* Explore the IA Building in 3D (in the menu as "3D Explorer"; open explore.html or explore.html?c=EAc4).
-   One screen: a row of credit chips on top, Minh's 3D model in the middle and the credit panel on the right
-   (only the panel scrolls). The model, the 11 credit tools and their panels are Minh's (assets/js/minh-app.js);
+   One screen: a row of credit chips on top, the 3D model in the middle and the credit panel on the right
+   (only the panel scrolls). The model, the 11 credit tools and their panels are in (assets/js/ia-app.js);
    this file builds the page around them in the site's style. Keys: ← → step through the credits, T / P Today / Proposed. */
 LEED.ready(function (credits) {
   var P = LEED.project, e = LEED.esc;
@@ -11,11 +11,11 @@ LEED.ready(function (credits) {
   credits.forEach(function (c) { byCode[c.code] = c; });
 
   app.innerHTML =
-    '<div class="ex-bar"><h1>3D Explorer</h1><span class="ex-kicker">3D model by Minh</span>' +
+    '<div class="ex-bar"><h1>3D Explorer</h1>' +
     '<a class="ex-open" id="ex-open" href="credits.html" hidden></a>' +
     '<details class="ex-info"><summary aria-label="About this page">i</summary><div class="ex-info-pop">' +
     "<p>Pick a credit to see where it happens on the building. Switch between the building today and with our proposal, or turn single strategies on and off in the panel: the points update as you go.</p>" +
-    "<p>The 3D model, the tools for all 11 credits and their numbers are Minh&rsquo;s (Rhino model of 7 Dec 2026), built from each owner&rsquo;s notes and checked against the LEED v5 Reference Guide. Where his result differs from the credit page, the credit page is the team&rsquo;s current position. Map data &copy; OpenStreetMap contributors.</p>" +
+    "<p>The 3D model and the tools for all 11 credits (Rhino model of 7 Dec 2026) were built from each credit&rsquo;s notes and checked against the LEED v5 Reference Guide. Where a 3D result differs from the credit page, the credit page is the team&rsquo;s current position. Map data &copy; OpenStreetMap contributors.</p>" +
     "<p><strong>Keys:</strong> ← → next credit · T today · P proposed. Drag to orbit, click the model then scroll to zoom.</p></div></details></div>" +
     '<nav class="ex-chips" aria-label="Credits"><div class="ex-seg" id="tabs" role="tablist"></div></nav>' +
     '<div class="ex-body">' +
@@ -63,12 +63,12 @@ LEED.ready(function (credits) {
   });
 
   var sc = document.createElement("script");
-  sc.src = "assets/js/minh-app.js?v=" + (document.querySelector('script[src*="explore.js"]').src.split("v=")[1] || "");
+  sc.src = "assets/js/ia-app.js?v=" + (document.querySelector('script[src*="explore.js"]').src.split("v=")[1] || "");
   sc.onload = function () {
     var last = null;
     document.querySelectorAll("#tabs .tab").forEach(function (t) {
       var c = byCode[t.getAttribute("data-c")], cat = c ? c.category : null;
-      if (c) t.title = c.code + " " + c.name + " · " + (c.owner || "");
+      if (c) t.title = c.code + " " + c.name;
       if (last && cat && cat !== last) t.parentNode.insertBefore(Object.assign(document.createElement("span"), { className: "ex-seg-sep" }), t);
       last = cat || last;
     });
@@ -89,7 +89,7 @@ LEED.ready(function (credits) {
   document.addEventListener("keydown", function (ev) {
     var t = ev.target, tag = (t && t.tagName) || "";
     if (/INPUT|TEXTAREA|SELECT/.test(tag) || ev.altKey || ev.ctrlKey || ev.metaKey || document.body.classList.contains("search-open")) return;
-    if (t && t.closest && t.closest("#tabs")) return;   /* Minh's tabs handle their own arrows */
+    if (t && t.closest && t.closest("#tabs")) return;   /* The 3D tabs handle their own arrows */
     if (ev.key === "ArrowRight") { ev.preventDefault(); step(1); }
     else if (ev.key === "ArrowLeft") { ev.preventDefault(); step(-1); }
     else if (ev.key === "t" || ev.key === "T") { var a = app.querySelector('[data-mode="today"]'); if (a) a.click(); }

@@ -1,5 +1,13 @@
 # Changelog
 
+## 8 Dec 2026 · Slides link, old 3D files removed
+- Footer on every page: link "How to use this website (slides)" (`guideDeck` in `data/project.js`).
+- Removed the unused old 3D viewer (`assets/js/hero3d.js`, `assets/models/ia-building.glb.js`, its CSS). Cache version 20261208c.
+
+## 8 Dec 2026 · Student names only in the Team list
+- Names are no longer shown on the pages: credit headers ("Prepared by"), credit guide cards, home score bar, IA scorecard, source labels, photo captions, credit texts and the 3D Explorer (tabs, panels, "3D model by …"). They stay in the Team list on the For next year page, and in the data files and code comments for maintainers.
+- The 3D script is renamed `assets/js/ia-app.js` (was `minh-app.js`). Cache version 20261208b.
+
 ## 8 Dec 2026 · 3D Explorer: Minh's update (Yelly's and Vincent's feedback)
 - EQc2: the 3D "Proposed" is now Vincent's pick, 6 / 7: indoor plants only, 20–24 °C, quiet room plus walls STC and ceiling NRC together (either alone gives 0), sDA ≥ 55% and CRI 90. "All improvements" turns on every feature at its maximum (capped at 7).
 - SSc4: new item "Flood isolation at the IA–TR link" (B1 link from Stair B to the TR wall, flood doors at both ends; reported by the client, route not verified), now needed for the flooding points. Stop-log gate moved to the north stair (detail A6); windbreak moved north-east near Stair B; TR outline and labels added.

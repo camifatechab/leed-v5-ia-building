@@ -225,7 +225,7 @@ LEED.registerCredit({
         "quantity": "40 kWp",
         "unit_rate": "≈ NT$60,000 per kWp",
         "total": "≈ NT$2,400,000",
-        "source": "Illustrative figure (Minh, IA Model Credit Brief)",
+        "source": "Illustrative figure (IA Model Credit Brief)",
         "src": "3D model/IA_Model_Credit_Brief.xlsx"
       },
       {
@@ -233,7 +233,7 @@ LEED.registerCredit({
         "quantity": "≈ 93–97% of 566–1,131 MWh/yr",
         "unit_rate": "",
         "total": "",
-        "source": "No reliable estimate: no published price for a new-plant PPA in Taiwan (Minh, 7 Dec 2026)"
+        "source": "No reliable estimate: no published price for a new-plant PPA in Taiwan (7 Dec 2026)"
       }
     ],
     "assumptions": [
@@ -283,9 +283,9 @@ LEED.registerCredit({
       "Roof plan: main roof PV zone (125 m²), 11F terrace (128 m²), planting beds (215 m²), water tanks, stair B structure"
     ],
     "rhino": [
-      "Minh's interactive model already shows PV layouts: https://lycongminh197.github.io/ia-energy-model"
+      "The IA energy model already shows PV layouts: https://lycongminh197.github.io/ia-energy-model"
     ],
-    "notes": "Minh presents EAc4 and EAc6 together (7 points max)."
+    "notes": "EAc4 and EAc6 are presented together (7 points max)."
   },
   "openItems": [],
   "learn": {

@@ -170,7 +170,7 @@ LEED.registerCredit({
     ],
     "proposals": [
       {
-        "t": "About 150 kWh battery (2 points need 74–148 kWh at 0.4 kWh/kW of a 184–369 kW peak). In an outdoor cabinet on a raised plinth at the east end of the site: vented gas goes straight to open air, so no exhaust shaft, explosion venting or room sprinklers are needed, and firefighters reach it from the lane. The cheapest and easiest option to approve (Minh, 7 Dec 2026). Alternative: ice storage, which Taipower rewards with a preferential rate.",
+        "t": "About 150 kWh battery (2 points need 74–148 kWh at 0.4 kWh/kW of a 184–369 kW peak). In an outdoor cabinet on a raised plinth at the east end of the site: vented gas goes straight to open air, so no exhaust shaft, explosion venting or room sprinklers are needed, and firefighters reach it from the lane. The cheapest and easiest option to approve (7 Dec 2026). Alternative: ice storage, which Taipower rewards with a preferential rate.",
         "addresses": "Option 1, 2 pts",
         "src": "deck:Minh EAc4+6 s31"
       },
@@ -208,7 +208,7 @@ LEED.registerCredit({
         "quantity": "150 kWh",
         "unit_rate": "≈ NT$20,000 per kWh",
         "total": "≈ NT$3,000,000",
-        "source": "Illustrative figure (Minh, IA Model Credit Brief)",
+        "source": "Illustrative figure (IA Model Credit Brief)",
         "src": "3D model/IA_Model_Credit_Brief.xlsx"
       },
       {
@@ -261,14 +261,14 @@ LEED.registerCredit({
       "Site plan: mark the outdoor battery cabinet at the east end; B2: mark the electrical rooms"
     ],
     "rhino": [
-      "Minh's interactive model already shows battery, DR and islanding: https://lycongminh197.github.io/ia-energy-model"
+      "The IA energy model already shows battery, DR and islanding: https://lycongminh197.github.io/ia-energy-model"
     ],
-    "notes": "Minh presents EAc4 and EAc6 together (7 points max)."
+    "notes": "EAc4 and EAc6 are presented together (7 points max)."
   },
   "openItems": [
     {
       "kind": "check",
-      "t": "Space for the outdoor battery cabinet at the east end of the site (Minh moved it out of B2 on 7 Dec)."
+      "t": "Space for the outdoor battery cabinet at the east end of the site (moved out of B2 on 7 Dec)."
     }
   ],
   "learn": {

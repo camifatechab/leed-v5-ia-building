@@ -19,7 +19,7 @@ LEED.registerCredit({
         "option": "All",
         "doc": "USGBC calculator",
         "status": "Available",
-        "have": "USGBC Materials Reuse Calculator filled in by Mary (7 Dec): structure and enclosure kept 86.4% by area (11,665 of 13,500 m²) = 3 points (Option 1); ceilings 15.6% and interior walls 15.2% reused = 2 points (Option 2); capped at 3. Areas are estimates from the drawings.",
+        "have": "USGBC Materials Reuse Calculator filled in for the IA Building (7 Dec): structure and enclosure kept 86.4% by area (11,665 of 13,500 m²) = 3 points (Option 1); ceilings 15.6% and interior walls 15.2% reused = 2 points (Option 2); capped at 3. Areas are estimates from the drawings.",
         "img": "assets/img/MRc1/usgbc-calculator-summary.jpg",
         "imgLabel": "Show the calculator summary",
         "link": "https://docs.google.com/spreadsheets/d/1LkSA6j7lAbQep_fPLr-BocA9NLpuyWlwfNf3r08H0Cw/htmlview",
@@ -31,11 +31,11 @@ LEED.registerCredit({
         "option": "Option 1",
         "doc": "Evidence of the existing structure, decking and enclosure to be retained",
         "status": "Available",
-        "have": "Mary's plan and elevation markups (north elevation, B1–B2, 6F–11F) show what is kept; they are under \u201cWhere it is on the building\u201d. Areas are estimated from the drawings, not surveyed.",
+        "have": "Plan and elevation markups (north elevation, B1–B2, 6F–11F) show what is kept; they are under \u201cWhere it is on the building\u201d. Areas are estimated from the drawings, not surveyed.",
         "need": "Required"
       },
     ],
-    "notCounted": "Salvage assessment before deconstruction: not proposed for the IA Building (Mary, 7 Dec). The walls and ceilings are reused in place, not taken down and salvaged.",
+    "notCounted": "Salvage assessment before deconstruction: not proposed for the IA Building (7 Dec). The walls and ceilings are reused in place, not taken down and salvaged.",
     "src": "LEED v5 BD+C Reference Guide, July 2026, Documentation section; status read from the class files (3 Dec 2026; USGBC calculator 7 Dec 2026)"
   },
   "official": {
@@ -72,7 +72,7 @@ LEED.registerCredit({
         {"name": "Targeted materials", "rows": [["Carpeting", "Surface area"], ["Ceilings", "Surface area"], ["Furniture (ancillary and systems)", "Pieces, weight, volume or floor area"], ["Interior walls", "Linear or surface area"]]},
         {"name": "Other materials", "rows": [["Dimensional lumber", "Board foot or linear"], ["Doors", "Count"], ["Casework", "Linear"], ["Floor-covering materials (not including carpet)", "Surface area"], ["Lighting fixtures", "Count"], ["Plumbing fixtures", "Count"], ["Mechanical equipment", "Count"], ["Door hardware", "Count"], ["Project defined other", "Project defined"]]}
       ],
-      "src": "LEED v5 BD+C Reference Guide, July 2026, MRc1 (via Mary's notes and the USGBC Materials Reuse Calculator)"
+      "src": "LEED v5 BD+C Reference Guide, July 2026, MRc1 (via the class notes and the USGBC Materials Reuse Calculator)"
     }
   ],
   "officialOptions": [
@@ -223,7 +223,7 @@ LEED.registerCredit({
         "quantity": "",
         "unit_rate": "",
         "total": "NT$2.21–2.92 M",
-        "source": "Taiwan public-construction price references (Mary, LEED-DOC-INFORMATION, Dec 2026). Kept in place, so the real outlay is about NT$0 plus minor touch-up work.",
+        "source": "Taiwan public-construction price references (LEED-DOC-INFORMATION, Dec 2026). Kept in place, so the real outlay is about NT$0 plus minor touch-up work.",
         "avoided": true
       }
     ],
@@ -301,7 +301,7 @@ LEED.registerCredit({
   "openItems": [
     {
       "kind": "check",
-      "t": "Resolved 7 Dec: Mary's USGBC calculator gives 86.4% by area (was a simple 88% average). The element areas are estimated from drawings; confirm them if a survey becomes available."
+      "t": "Resolved 7 Dec: the USGBC calculator gives 86.4% by area (was a simple 88% average). The element areas are estimated from drawings; confirm them if a survey becomes available."
     },
     {
       "kind": "check",

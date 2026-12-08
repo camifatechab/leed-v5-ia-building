@@ -9,7 +9,8 @@ window.LEED_PROJECT = {
   },
   openItemsUpdated: "7 Dec 2026",
   course: "Green Building Rating Systems (AD 5325701), Taiwan Tech, Fall 2026",
-  scopeNote: "Partial course scope: 11 selected LEED v5 credits from 10 students (Minh covers EAc4 and EAc6), not a complete LEED assessment. A full Platinum assessment would also check minimum program requirements, all prerequisites, the full scorecard and the specific LEED v5 Platinum requirements.",
+  guideDeck: "https://claude.ai/artifact/CAqyC4TxSi89v6FSqDvdAY",   /* "How to use this website" slides */
+  scopeNote: "Partial course scope: 11 selected LEED v5 credits from 10 students (one student covers EAc4 and EAc6), not a complete LEED assessment. A full Platinum assessment would also check minimum program requirements, all prerequisites, the full scorecard and the specific LEED v5 Platinum requirements.",
 
   categories: {
     IP: { name: "Integrative Process, Planning and Assessments", color: "var(--IP)" },
@@ -38,10 +39,10 @@ window.LEED_PROJECT = {
     campus: "National Taiwan University of Science and Technology (Taiwan Tech), Taipei",
     gfa: 7158.31, footprint: 618.7, floorsAbove: 11, floorsBelow: 2,
     uses: "Meeting and exhibition spaces, incubator, offices, research rooms; ground-floor shops",
-    boundary: "Drawn by Howard on the ground-floor plan (draft, not a survey): (1) site / LEED project boundary, used by the site credits; (2) building boundary, all floors, used by the energy, water, materials and indoor credits; (3) lighting boundary at the property line, may extend; (4) roof area for on-site PV; (5) parking, bicycle and transit stops are off this plan. LTc3 also uses boundary 1 (agreed 6 Dec 2026); its density map was drawn earlier around the academic boundary BND01-B (about 1,010 m², court excluded).",
-    trLink: "Both drawings place the IA–TR connection on the east side. Yelly's SSc4 linking plan describes it as an underground link at B1/B2, reported by the client and not surveyed; Howard's boundary plan draws the same route as an assumed bridge (boundary 6), to be included only if it is shared with TR. Still to be confirmed: the level on site, and whether the link is inside the project boundary.",
+    boundary: "Drawn on the ground-floor plan (draft, not a survey): (1) site / LEED project boundary, used by the site credits; (2) building boundary, all floors, used by the energy, water, materials and indoor credits; (3) lighting boundary at the property line, may extend; (4) roof area for on-site PV; (5) parking, bicycle and transit stops are off this plan. LTc3 also uses boundary 1 (agreed 6 Dec 2026); its density map was drawn earlier around the academic boundary BND01-B (about 1,010 m², court excluded).",
+    trLink: "Both drawings place the IA–TR connection on the east side. The SSc4 linking plan describes it as an underground link at B1/B2, reported by the client and not surveyed; the boundary plan draws the same route as an assumed bridge (boundary 6), to be included only if it is shared with TR. Still to be confirmed: the level on site, and whether the link is inside the project boundary.",
     framework: "LEED v5 BD+C (New Construction), proposed renovation, class exercise",
-    drawingsSource: "Completion drawings, Hsiao Li-Jen Architect & Associates (2019); boundaries marked by Howard (Nov 2026)",
+    drawingsSource: "Completion drawings, Hsiao Li-Jen Architect & Associates (2019); boundaries marked by the class (Nov 2026)",
     boundaryImages: [
       { img: "assets/img/IA/ia-boundaries.jpg", caption: "Ground-floor plan with boundaries 1–6 (draft, read from the plan, not a survey)", src: "Howard, D1_plan_boundaries.png" },
       { img: "assets/img/IA/ia-boundary-legend.jpg", caption: "Which credits use which boundary", src: "Howard, D2_credit_legend.png" },
@@ -79,7 +80,7 @@ window.LEED_PROJECT = {
     { item: "Rating system", value: "LEED v5 BD+C New Construction (proposed renovation), hypothetical 2027 registration", status: "Assumed", basis: "Teaching assumption. Use NC point maximums, not Core and Shell." },
     { item: "Climate zone", value: "2A (Taipei)", status: "Assumed", basis: "To confirm against the ASHRAE 90.1 climate table" },
     { item: "Address", value: "Keelung Road Sec. 3, Lane 155 (Taiwan Tech campus), Taipei", status: "Project data", basis: "Used by most credits" },
-    { item: "Assessment boundary", value: "Building, all floors, plus a draft site boundary; IA–TR link assumed", status: "Assumed", basis: "Howard's boundary plan, read from the ground-floor plan, not a survey" },
+    { item: "Assessment boundary", value: "Building, all floors, plus a draft site boundary; IA–TR link assumed", status: "Assumed", basis: "Boundary plan, read from the ground-floor plan, not a survey" },
     { item: "Window-to-wall ratio", value: "About 15% overall (± 5 points)", status: "Estimate", basis: "Visual estimate from the elevations" },
     { item: "Facade, glazing and roof areas", value: "Facade about 5,190 m²; glazing about 780 m²; roof about 619 m²", status: "Estimate", basis: "Derived from the visual dimensions; used for cost estimates only" },
     { item: "Annual energy use", value: "Not measured. EUI 79–158 kWh/m²·yr assumed (566–1,131 MWh/yr)", status: "Assumed", basis: "EAc4 and EAc6; replace with meter data from the facility office" },

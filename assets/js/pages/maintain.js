@@ -15,7 +15,7 @@ LEED.ready(function (credits) {
     "  assets/css/style.css        ← colours, fonts, layout for every page (explore.css: 3D Explorer only)\n" +
     "  assets/js/core.js           ← loads the data, header/footer, helpers\n" +
     "  assets/js/pages/*.js        ← one script per page (credit.js is the shared credit template)\n" +
-    "  assets/js/minh-app.js       ← Minh's 3D model and its 11 credit tools (3D Explorer)\n" +
+    "  assets/js/ia-app.js         ← the 3D model and its 11 credit tools (3D Explorer)\n" +
     "  assets/vendor/              ← three.js r128, the 3D library (do not edit)\n" +
     "  assets/img/&lt;CODE&gt;/          ← images for each credit\n" +
     "  assets/models/              ← 3D model (ia-model.glb, plus ia-model.glb.js for double-click opening)\n" +
@@ -50,19 +50,18 @@ LEED.ready(function (credits) {
     "<p>Current edition: <strong>" + e(P.edition.name) + "</strong> (checked " + e(P.edition.checked) + ").</p>" +
 
     '<h2 id="model">6. The 3D model</h2>' +
-    "<p>The <a href=\"explore.html\">3D Explorer</a> page runs Minh's interactive model: <code>assets/js/minh-app.js</code> (his <code>app.js</code> of 7 Dec 2026, with three.js in <code>assets/vendor/</code>). It holds the 3D scene and the tool for every credit (strategies, switches, scores). " +
-    "The page around it is <code>assets/js/pages/explore.js</code>, and <code>assets/css/explore.css</code> gives his panels the site's look. The building is <code>assets/models/ia-model.glb</code> (plus <code>ia-model.glb.js</code> for double-click opening); every part keeps its Rhino layer name. " +
-    "To update: take Minh's new <code>site/app.js</code> from his Drive folder (3D model › interactive model), re-apply the few site changes marked <code>/* SITE</code> in the current file, and replace both model files (see the note at the top of <code>minh-app.js</code>).</p>" +
-    "<p>The older Rhino export (<code>assets/models/ia-building.glb.js</code>, viewer <code>assets/js/hero3d.js</code>) is no longer shown on the home page; it is kept in case it is needed again.</p>" +
+    "<p>The <a href=\"explore.html\">3D Explorer</a> page runs the interactive 3D model: <code>assets/js/ia-app.js</code> (the 3D model's <code>app.js</code>, 8 Dec 2026, with three.js in <code>assets/vendor/</code>). It holds the 3D scene and the tool for every credit (strategies, switches, scores). " +
+    "The page around it is <code>assets/js/pages/explore.js</code>, and <code>assets/css/explore.css</code> gives its panels the site's look. The building is <code>assets/models/ia-model.glb</code> (plus <code>ia-model.glb.js</code> for double-click opening); every part keeps its Rhino layer name. " +
+    "To update: take the new <code>site/app.js</code> from the class Drive folder (3D model › interactive model), re-apply the few site changes marked <code>/* SITE</code> in the current file, and replace both model files (see the note at the top of <code>ia-app.js</code>).</p>" +
 
     "<h2 id=\"tool\">7. Score Estimator rules</h2>" +
     "<p>Each credit file has a <code>tool</code> block: <code>inputs</code> (questions with labels and units), <code>sample</code> (IA values for the sample button) and <code>evaluate(v, ctx)</code>, which returns <code>{ points, notes, flags }</code>. " +
     "Return <code>points: null</code> when there is not enough information. Use <code>flags</code> for uncertainty and assumptions, so users can see why a result is provisional.</p>" +
 
     "<h2 id=\"credits\">8. Credits on the site now</h2>" +
-    '<div class="table-scroll"><table><tr><th>Credit</th><th>Owner</th>' + "<th>File</th></tr>" +
+    '<div class="table-scroll"><table><tr><th>Credit</th>' + "<th>File</th></tr>" +
     credits.map(function (c) {
-      return '<tr><td><a href="credit.html?c=' + e(c.code) + '">' + e(c.code) + " " + e(c.name) + "</a></td><td>" + e(c.owner) + "</td>" + "<td><code>data/credits/" + e(c.code) + ".js</code></td></tr>";
+      return '<tr><td><a href="credit.html?c=' + e(c.code) + '">' + e(c.code) + " " + e(c.name) + "</a></td>" + "<td><code>data/credits/" + e(c.code) + ".js</code></td></tr>";
     }).join("") + "</table></div>" +
 
     "<h2 id=\"team\">9. Team (Fall 2026)</h2>" +

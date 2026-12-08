@@ -266,35 +266,35 @@ LEED.registerCredit({
         "quantity": "30 users",
         "unit_rate": "≈ NT$900 / set",
         "total": "NT$27,000",
-        "source": "Vincent, assumed"
+        "source": "Assumed"
       },
       {
         "item": "Personal desk fans",
         "quantity": "30 users",
         "unit_rate": "≈ NT$600 / unit",
         "total": "NT$18,000",
-        "source": "Vincent, assumed"
+        "source": "Assumed"
       },
       {
         "item": "Drywall STC 48",
         "quantity": "342 m",
         "unit_rate": "≈ NT$3,300 / m",
         "total": "NT$1,128,600",
-        "source": "Vincent, assumed"
+        "source": "Assumed"
       },
       {
         "item": "Solar control film",
         "quantity": "34.26 m²",
         "unit_rate": "≈ NT$2,000 / m²",
         "total": "NT$68,520",
-        "source": "Vincent, assumed"
+        "source": "Assumed"
       },
       {
         "item": "Total",
         "quantity": "",
         "unit_rate": "",
         "total": "≈ NT$1,242,120",
-        "source": "Vincent, Revision 2 p41 (assumed unit costs; desk fans replace the NT$2.64 M hydronic slab of Revision 1)"
+        "source": "EQc2 presentation, revision 2, p. 41 (assumed unit costs; desk fans replace the NT$2.64 M hydronic slab of Revision 1)"
       }
     ],
     "assumptions": [
@@ -442,7 +442,7 @@ LEED.registerCredit({
     ],
     "sample": {"views": null, "sda": null, "acoustic": ""},
     "evaluate": function (v, ctx) {
-    var r = { points: 0, notes: [], flags: ['Only views, daylight and acoustics are coded. Biophilic, adaptable and thermal options still to add (Vincent).'] };
+    var r = { points: 0, notes: [], flags: ['Only views, daylight and acoustics are coded. Biophilic, adaptable and thermal options still to add.'] };
     if (v.views == null && v.sda == null && !v.acoustic) { r.points = null; return r; }
     var p = 0, q;
     if (v.views != null) { q = v.views >= 90 ? 3 : v.views >= 75 ? 2 : 0; p += q; r.notes.push('Views ' + v.views + '% → ' + q + ' pt'); }

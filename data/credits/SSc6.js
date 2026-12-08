@@ -40,7 +40,7 @@ LEED.registerCredit({
         "option": "All",
         "doc": "Product data for exterior fixtures (backlight, uplight, glare ratings)",
         "status": "Missing",
-        "have": "No luminaire schedule or BUG ratings; fact sheets for the luminaires used are not available (Jens, 6 Dec).",
+        "have": "No luminaire schedule or BUG ratings; fact sheets for the luminaires used are not available (6 Dec).",
         "need": "Required"
       },
       {
@@ -54,7 +54,7 @@ LEED.registerCredit({
         "option": "All",
         "doc": "Maximum night luminance of illuminated signage",
         "status": "Missing",
-        "have": "Not measured. Jens confirms the building complies (it holds the certification); the luminance itself is not documented.",
+        "have": "Not measured. The building is confirmed to comply (it holds the certification); the luminance itself is not documented.",
         "need": "Required"
       },
       {
@@ -247,7 +247,7 @@ LEED.registerCredit({
     ],
     "toVerify": [
       {
-        "t": "Which certification the building holds, to cite for compliance (Jens confirmed compliance on 6 Dec).",
+        "t": "Which certification the building holds, to cite for compliance (compliance confirmed on 6 Dec).",
         "src": "Jens, message of 6 Dec 2026"
       },
       {
@@ -295,15 +295,15 @@ LEED.registerCredit({
   "openItems": [
     {
       "kind": "check",
-      "t": "Compliance settled (Jens, 6 Dec): the building complies, because it holds the certification. Name the certification (and year) so it can be cited here."
+      "t": "Compliance settled (6 Dec): the building complies, because it holds the certification. Name the certification (and year) so it can be cited here."
     },
     {
       "kind": "missing",
-      "t": "Cost in NTD: in Jens's doc file; he is uploading it to his SSc6 folder (6 Dec). Add it here once it is there."
+      "t": "Cost in NTD: in the SSc6 doc file, being uploaded to the SSc6 folder (6 Dec). Add it here once it is there."
     },
     {
       "kind": "missing",
-      "t": "BUG ratings stay missing: there are no fact sheets for the luminaires used (Jens, 6 Dec)."
+      "t": "BUG ratings stay missing: there are no fact sheets for the luminaires used (6 Dec)."
     },
     {
       "kind": "check",

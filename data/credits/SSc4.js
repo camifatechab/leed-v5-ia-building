@@ -323,7 +323,7 @@ LEED.registerCredit({
         "quantity": "",
         "unit_rate": "",
         "total": "NT$8.3–26.2 M",
-        "source": "Yelly_SSc4_Cost_QtyxRate.xlsx",
+        "source": "SSc4 cost sheet",
         "subtotal": true
       },
       {
@@ -331,7 +331,7 @@ LEED.registerCredit({
         "quantity": "",
         "unit_rate": "",
         "total": "NT$1.8–8.2 M",
-        "source": "Yelly, IA CASE STUDY SSc4.pdf"
+        "source": "SSc4 case study summary"
       },
       {
         "item": "Total (all works for the 2 points)",

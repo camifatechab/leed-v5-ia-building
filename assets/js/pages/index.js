@@ -1,4 +1,4 @@
-/* Page 1: LEED v5 Guide (home). Intro text: Mary & Amelia (LEED intro & references). */
+/* Page 1: LEED v5 Guide (home).  */
 LEED.ready(function (credits) {
   var P = LEED.project, e = LEED.esc;
   var ex = 0, pr = 0, max = 0;
@@ -8,12 +8,12 @@ LEED.ready(function (credits) {
   /* Score bar: one segment per credit, sized by its maximum points. Dark = points today, green = added by the proposal. */
   var segs = credits.map(function (c) {
     var s = c.ia.score || {}, m = c.points.nc || 0, a = s.existing || 0, b = Math.max(s.proposed || 0, a);
-    return '<a class="seg" href="credit.html?c=' + e(c.code) + '#ia" style="flex-grow:' + m + '" title="' + e(c.code + " " + c.name + ": " + (s.existing == null ? "–" : s.existing) + " → " + (s.proposed == null ? "–" : s.proposed) + " of " + m + " points (" + c.owner + ")") + '">' +
+    return '<a class="seg" href="credit.html?c=' + e(c.code) + '#ia" style="flex-grow:' + m + '" title="' + e(c.code + " " + c.name + ": " + (s.existing == null ? "–" : s.existing) + " → " + (s.proposed == null ? "–" : s.proposed) + " of " + m + " points") + '">' +
       '<span class="gain" data-w="' + (m ? 100 * b / m : 0) + '"></span><span class="now" data-w="' + (m ? 100 * a / m : 0) + '"></span>' +
       '<span class="sr-only">' + e(c.code + " " + c.name + ": " + (s.existing == null ? "not assessed today" : a) + " to " + b + " of " + m) + "</span></a>";
   }).join("");
 
-  /* Hero carousel: Jenifer's photos (class Drive, "Images for General Use"). Add a photo by adding a line here. */
+  /* Hero carousel: site photos (class Drive, "Images for General Use"). Add a photo by adding a line here. */
   var HERO_PHOTOS = [
     { img: "assets/img/home/ia-entrance-colonnade.jpg", alt: "Ground-floor entrance and colonnade of the IA Building", cap: "The ground-floor entrance and colonnade", pos: "center 38%" },
     { img: "assets/img/home/ia-tower-street.jpg", alt: "The IA Building tower seen from the street", cap: "The IA tower seen from the street", pos: "center 30%" },
@@ -55,7 +55,7 @@ LEED.ready(function (credits) {
 
     '<section class="next-steps" aria-label="Where to go next"><div class="grid cols-2">' +
     '<a class="card go-card" href="explore.html"><p class="go-kicker">3D explorer</p><h3>See where each credit happens on the building</h3>' +
-    '<p class="muted">Pick a credit and switch between the building today and with our proposals. Model by Minh.</p><span class="go-link">Open the 3D explorer →</span></a>' +
+    '<p class="muted">Pick a credit and switch between the building today and with our proposals.</p><span class="go-link">Open the 3D explorer →</span></a>' +
     '<a class="card go-card" href="ia.html"><p class="go-kicker">IA case study</p><h3>' + ex + ' points today · ' + pr + ' with our proposals</h3>' +
     '<p class="muted">Credit by credit: evidence, costs, documents still missing, and the Platinum scenario.</p><span class="go-link">Open the case study →</span></a>' +
     "</div></section>";
@@ -92,7 +92,7 @@ LEED.ready(function (credits) {
       cur = (i + imgs.length) % imgs.length;
       imgs.forEach(function (im, k) { im.classList.toggle("on", k === cur); if (k === cur) im.removeAttribute("aria-hidden"); else im.setAttribute("aria-hidden", "true"); });
       dots.forEach(function (d, k) { d.setAttribute("aria-current", k === cur ? "true" : "false"); });
-      cap.textContent = HERO_PHOTOS[cur].cap + " · Photo: Jenifer";
+      cap.textContent = HERO_PHOTOS[cur].cap;
     }
     function stop() { clearInterval(timer); timer = null; }
     car.addEventListener("click", function (ev) {

@@ -33,7 +33,7 @@ LEED.registerCredit({
         "option": "Strategies",
         "doc": "Checklist of the strategies implemented",
         "status": "Available",
-        "have": "Jenifer's strategy check (2 Dec): 9 of the 10 strategies needed are present.",
+        "have": "Strategy check (2 Dec): 9 of the 10 strategies needed are present.",
         "need": "Required"
       },
       {

@@ -19,7 +19,7 @@ LEED.registerCredit({
         "option": "Option 1 · EVSE",
         "doc": "Site plan of all parking spaces and the spaces with EVSE",
         "status": "Missing",
-        "have": "Marc's B2 TR-garage photos (30 Sep) show the garage, but there is no parking inventory or plan marking the chosen spaces.",
+        "have": "B2 TR-garage photos (30 Sep) show the garage, but there is no parking inventory or plan marking the chosen spaces.",
         "need": "Required"
       },
       {

@@ -278,7 +278,7 @@ LEED.registerCredit({
     },
     {
       "kind": "missing",
-      "t": "Real toilet, urinal and faucet counts per floor (from Howard's plans or a site visit) instead of 300 assumed users."
+      "t": "Real toilet, urinal and faucet counts per floor (from the floor plans or a site visit) instead of 300 assumed users."
     },
     {
       "kind": "conflict",

@@ -21,7 +21,7 @@ LEED.ready(function (credits) {
     if (all.length) tot.costs++;
     var pct = c.points.nc ? Math.round(100 * (s.proposed || 0) / c.points.nc) : 0;
     return '<tr><td class="cr"><a href="credit.html?c=' + e(c.code) + '#ia">' + LEED.catBadge(c.category) + " " + e(c.code) + "</a></td>" +
-      '<td class="nm">' + e(c.name) + '<br><small class="muted">' + e(c.owner) + "</small></td>" +
+      '<td class="nm">' + e(c.name) + "</td>" +
       '<td class="num" data-label="Today">' + val(s.existing) + "</td>" +
       '<td class="num" data-label="With proposals"><strong>' + val(s.proposed) + '</strong> <span class="muted">/ ' + (c.points.nc == null ? "?" : c.points.nc) + '</span><div class="meter" aria-hidden="true"><span style="width:' + pct + '%"></span></div></td>' +
       '<td class="cost" data-label="Cost (NTD)">' + costCell + "</td>" +
@@ -179,7 +179,7 @@ LEED.ready(function (credits) {
     "<p><strong>How we treat it for now:</strong> not decided yet. No credit counts the link inside its boundary. SSc4 adds flood isolation at both ends of the link, and LTc5 uses the shared TR garage. A site check must confirm the link&rsquo;s level and ownership.</p>" +
     '<p class="muted">' + e(B.trLink) + "</p></div>" +
     ((B.boundaryImages || [])[0] ? fig(B.boundaryImages[0]) : "") + "</div>" +
-    ((B.boundaryImages || [])[1] ? '<details class="more"><summary>Which credits use which boundary (Howard)</summary>' + fig(B.boundaryImages[1]) + "</details>" : "") +
+    ((B.boundaryImages || [])[1] ? '<details class="more"><summary>Which credits use which boundary</summary>' + fig(B.boundaryImages[1]) + "</details>" : "") +
 
     '<details class="more"><summary>Drawings (' + (B.drawings || []).length + " sheets)</summary>" +
     '<p class="muted"><small>' + e(B.drawingsSource || "") + ". Click a sheet to open it full size.</small></p>" +

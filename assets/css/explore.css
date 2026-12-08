@@ -1,7 +1,7 @@
 /* =====================================================================
    3D Explorer — explore.html only. Loaded after style.css and uses its tokens
    (--ink, --accent, --accent-soft, --line, ...). .ex-* = page layout and viewer chrome;
-   Minh's tabs, tags and credit panel (assets/js/minh-app.js) are restyled here to the site; his own stylesheet is not used.
+   The 3D tabs, tags and credit panel (assets/js/ia-app.js) are restyled here to the site; its own stylesheet is not used.
    ===================================================================== */
 
 /* One screen: bar, credit chips, then model | panel filling the rest of the window */
@@ -61,7 +61,7 @@ main.wrap.explore { max-width: none; padding: 0 16px; height: var(--ex-h); displ
 .ex-banner b { color: var(--accent); }
 .ex-nogl .ex-legend, .ex-nogl .ex-hint, .ex-nogl .ex-tags { display: none; }
 
-/* Minh's credit tabs (built by minh-app.js into #tabs), drawn as our segmented chips */
+/* The 3D credit tabs (built by ia-app.js into #tabs), drawn as our segmented chips */
 .ex-seg .tab { flex: none; font: inherit; font-size: .875rem; font-weight: 600; color: var(--c, var(--accent)); background: transparent; border: 0; border-radius: 7px; padding: 6px 12px; cursor: pointer; min-height: 0; transition: background .15s, color .15s, box-shadow .15s; }
 .ex-seg .tab i, .ex-seg .tab small { display: none; }
 .ex-seg .tab:hover { background: rgba(255, 255, 255, .6); }
@@ -74,12 +74,12 @@ main.wrap.explore { max-width: none; padding: 0 16px; height: var(--ex-h); displ
 .ex-legend[hidden], .ex-banner[hidden] { display: none; }
 .ex-banner { top: auto; bottom: 64px; border-radius: 10px; }
 
-/* Minh's 3D tags */
+/* 3D tags */
 .ex-tags .tag3 { position: absolute; transform: translate(-50%, -100%); font-size: .75rem; font-weight: 600; color: var(--ink); background: rgba(255, 255, 255, .93); border: 1px solid var(--accent-line); padding: 2px 9px; border-radius: 999px; white-space: nowrap; box-shadow: 0 1px 4px rgba(0, 0, 0, .08); }
 .ex-tags .tag3.warm { background: var(--warn-soft); border-color: var(--warn-line); color: var(--warn); }
 .ex-tags .tag3.alert { background: var(--bad-soft); border-color: #efc3bb; color: var(--bad); }
 
-/* Right: Minh's credit panel (minh-app.js writes it into #panel), in the site's style. The only scroll on the page. */
+/* Right: the 3D credit panel (ia-app.js writes it into #panel), in the site's style. The only scroll on the page. */
 .ex-panel { background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow-y: auto; height: 100%; padding: 14px 18px 18px; font-size: .9375rem; scrollbar-width: thin; }
 .ex-panel p { max-width: none; }
 .ex-panel .ph { display: flex; align-items: center; gap: 8px; font-size: .8125rem; color: var(--muted); }
@@ -162,7 +162,7 @@ main.wrap.explore { max-width: none; padding: 0 16px; height: var(--ex-h); displ
 }
 @media (prefers-reduced-motion: reduce) { .ex-panel .mbar div, .ex-panel .sw::after { transition: none; } }
 
-/* Minh's Rhino model (4 Dec): loading bar, floor cut, EQc3 strategy list */
+/* Rhino model (4 Dec): loading bar, floor cut, EQc3 strategy list */
 .ex-loading { z-index: 3; background: rgba(238, 243, 239, .85); }
 .ex-loading[hidden] { display: none; }
 .ex-loading p { margin: 0 0 8px; font-weight: 600; color: var(--ink); }

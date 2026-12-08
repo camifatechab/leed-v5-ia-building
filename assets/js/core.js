@@ -47,36 +47,39 @@ window.LEED = (function () {
   /* Sources: each distinct source on a page gets a number [n]; refList() prints them.
      File names are shown as readable labels (see SOURCE_NAMES), not raw file names. */
   var SOURCE_NAMES = [
-    [/IA_Presentation\.pdf/, "LTc3 class presentation (Camila)"],
-    [/Marc[ _]LTC7 IA\.pptx/, "LTc5 class presentation (Marc)"],
-    [/Marc[ _]LTC7 TR\.pptx/, "LTc5 TR Building study (Marc)"],
-    [/Marc\s+LTc7\/LEEDv5 credit of Ev[^ ;]*/, "LTc5 summary (Marc)"],
-    [/(Yelly_)?Naphatsanan_SSc4\.pdf/, "SSc4 class presentation (Yelly)"],
-    [/Yelly, IA CASE STUDY SSc4\.pdf/, "SSc4 case study summary (Yelly)"],
-    [/Yelly_SSc4_Cost_QtyxRate\.xlsx/, "SSc4 cost sheet (Yelly)"],
-    [/Yelly, IA_TR_Linking_Plan\.png/, "IA–TR linking plan (Yelly)"],
-    [/Jens SSc6\/SSc6_Summary\.pdf/, "SSc6 summary (Jens)"],
-    [/Jens_SSc6\.pdf/, "SSc6 class presentation (Jens)"],
-    [/Amelia_WEp2_WEc2\.pptx/, "WEc2 class presentation (Amelia)"],
-    [/LEED v5 Energy Efficiency EAp2 and EAc3\.pdf/, "EAc3 class presentation (Howard)"],
-    [/Minh EAc4\+6/, "EAc4 and EAc6 class presentation (Minh)"],
-    [/Su Myat_MRc1\.pdf/, "MRc1 class presentation (Mary)"],
-    [/Vincent_EQc2 Revision 2\.pdf/, "EQc2 presentation, revision 2 (Vincent)"],
-    [/Vincent_EQc2 Revision 1\.pdf/, "EQc2 presentation, revision 1 (Vincent)"],
-    [/Vincent_EQc2\.pdf/, "EQc2 class presentation (Vincent)"],
-    [/Vincent, Notes for Minh\.txt/, "EQc2 model notes (Vincent)"],
-    [/Khaing Thinzar_EQc3_EQc4\.pdf/, "EQc3 class presentation (Jenifer)"],
-    [/Jenifer, IA_Building_EQc3_Proposal_and_Quotation\.docx/, "EQc3 proposal and quotation (Jenifer)"],
-    [/Jenifer, IA Building Accessibility & Inclusion Analysis\.xlsx/, "EQc3 accessibility check (Jenifer)"],
-    [/Jenifer, IMAGES folder|photo, Jenifer/, "Site photos (Jenifer)"],
-    [/Howard, D1_plan_boundaries\.png/, "Boundary plan (Howard)"],
-    [/Howard, D2_credit_legend\.png/, "Boundary legend (Howard)"],
+    [/IA_Presentation\.pdf/, "LTc3 class presentation"],
+    [/Marc[ _]LTC7 IA\.pptx/, "LTc5 class presentation"],
+    [/Marc[ _]LTC7 TR\.pptx/, "LTc5 TR Building study"],
+    [/Marc\s+LTc7\/LEEDv5 credit of Ev[^ ;]*/, "LTc5 summary"],
+    [/(Yelly_)?Naphatsanan_SSc4\.pdf/, "SSc4 class presentation"],
+    [/Yelly, IA CASE STUDY SSc4\.pdf/, "SSc4 case study summary"],
+    [/Yelly_SSc4_Cost_QtyxRate\.xlsx/, "SSc4 cost sheet"],
+    [/Yelly, IA_TR_Linking_Plan\.png/, "IA–TR linking plan"],
+    [/Jens SSc6\/SSc6_Summary\.pdf/, "SSc6 summary"],
+    [/Jens_SSc6\.pdf/, "SSc6 class presentation"],
+    [/Amelia_WEp2_WEc2\.pptx/, "WEc2 class presentation"],
+    [/LEED v5 Energy Efficiency EAp2 and EAc3\.pdf/, "EAc3 class presentation"],
+    [/Minh EAc4\+6/, "EAc4 and EAc6 class presentation"],
+    [/Su Myat_MRc1\.pdf/, "MRc1 class presentation"],
+    [/Vincent_EQc2 Revision 2\.pdf/, "EQc2 presentation, revision 2"],
+    [/Vincent_EQc2 Revision 1\.pdf/, "EQc2 presentation, revision 1"],
+    [/Vincent_EQc2\.pdf/, "EQc2 class presentation"],
+    [/Vincent, Notes for Minh\.txt/, "EQc2 model notes"],
+    [/Khaing Thinzar_EQc3_EQc4\.pdf/, "EQc3 class presentation"],
+    [/Jenifer, IA_Building_EQc3_Proposal_and_Quotation\.docx/, "EQc3 proposal and quotation"],
+    [/Jenifer, IA Building Accessibility & Inclusion Analysis\.xlsx/, "EQc3 accessibility check"],
+    [/Jenifer, IMAGES folder|photo, Jenifer/, "Site photos"],
+    [/Howard, D1_plan_boundaries\.png/, "Boundary plan"],
+    [/Howard, D2_credit_legend\.png/, "Boundary legend"],
     [/(3D model\/)?IA_Model_Credit_Brief\.xlsx/, "IA 3D model brief"],
+    [/^Minh, (\d)/, "EAc4 and EAc6 notes, $1"],
     [/LEED-DOC-INFORMATION\.docx[^;]*/, "Class credit summaries"]
   ];
   function prettySource(s) {
     var out = String(s).replace(/(^|;\s*)(deck|drive):/g, "$1").replace(/^official:\s*/, "USGBC: ");
     SOURCE_NAMES.forEach(function (m) { out = out.replace(new RegExp(m[0].source, "g"), m[1]); });
+    /* Student names are shown only in the Team list (For next year page), not in sources. */
+    out = out.replace(/(^|;\s*)(Camila|Marc|Yelly|Jens|Amelia|Howard|Minh|Mary|Vincent|Jenifer),\s*/g, "$1");
     return out.replace(/ s(\d+)/g, ", slide $1").replace(/ p(\d+)/g, ", p. $1");
   }
   var refs = [];
@@ -127,7 +130,7 @@ window.LEED = (function () {
     document.body.insertBefore(header, document.body.firstChild);
     var footer = document.createElement("footer");
     footer.className = "site-footer";
-    footer.innerHTML = '<div class="wrap">' + esc(P.course) + " · Source edition: <a href=\"" + esc(P.edition.url) + '" target="_blank" rel="noopener">' + esc(P.edition.name) + "</a> (checked " + esc(P.edition.checked) + ")<br>" + esc(P.scopeNote) + "</div>";
+    footer.innerHTML = '<div class="wrap">' + esc(P.course) + " · Source edition: <a href=\"" + esc(P.edition.url) + '" target="_blank" rel="noopener">' + esc(P.edition.name) + "</a> (checked " + esc(P.edition.checked) + ")" + (P.guideDeck ? ' · <a href="' + esc(P.guideDeck) + '" target="_blank" rel="noopener">How to use this website (slides)</a>' : "") + "<br>" + esc(P.scopeNote) + "</div>";
     document.body.appendChild(footer);
     /* Back to top: appears after one screen of scrolling. */
     var top = document.createElement("button");

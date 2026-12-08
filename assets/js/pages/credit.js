@@ -156,7 +156,7 @@ LEED.ready(function (credits) {
     '<div class="credit-head"><div>' +
     "<div>" + LEED.catBadge(c.category) + ' <span class="muted">' + e(cat.name || "") + "</span></div>" +
     "<h1>" + e(c.code) + " " + e(c.name) + "</h1>" +
-    '<div class="muted">Prepared by ' + e(c.owner) + "</div></div>" + pts + "</div>" +
+    "</div>" + pts + "</div>" +
     bar +
     '<section class="panel" role="tabpanel" aria-labelledby="t-guide" id="tab-guide">' + guide + "</section>" +
     '<section class="panel" role="tabpanel" aria-labelledby="t-ia" id="tab-ia" hidden>' + iaHtml + "</section>" +
