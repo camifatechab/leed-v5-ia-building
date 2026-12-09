@@ -40,7 +40,7 @@ LEED.registerCredit({
         "option": "Option 2 · Adaptable",
         "doc": "Narrative of variability and optionality strategies, and a quiet space",
         "status": "Partial",
-        "have": "Some adjustable desks; no dedicated quiet space.",
+        "have": "No dedicated quiet space.",
         "need": "Required"
       },
       {
@@ -191,7 +191,7 @@ LEED.registerCredit({
         "low": true
       },
       {
-        "t": "Adaptable 1 pt: some desks are ergonomically adjustable (no dedicated quiet space).",
+        "t": "Adaptable 0 pt: no dedicated quiet space.",
         "src": "Vincent_EQc2 Revision 2.pdf p37"
       },
       {
@@ -245,9 +245,9 @@ LEED.registerCredit({
       }
     ],
     "score": {
-      "existing": 2,
+      "existing": 1,
       "proposed": 6,
-      "note": "Scope: one 6F room (RA0601, AI Game Research Center, 293 m²), chosen because EQc2 is about the indoor environment and a whole-building study was too large for the course. Room result: 2 today → 6 proposed. A whole-building score would need the same check on all regularly occupied floors.",
+      "note": "Scope: one 6F room (RA0601, AI Game Research Center, 293 m²), chosen because EQc2 is about the indoor environment and a whole-building study was too large for the course. Room result: 1 today → 6 proposed. A whole-building score would need the same check on all regularly occupied floors.",
       "change": "Operable shades and plants, personal desk fans for comfort, and quieter partitions (6F room studied)."
     },
     "evidence": [

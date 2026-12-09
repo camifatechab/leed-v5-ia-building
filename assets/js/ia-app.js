@@ -267,21 +267,24 @@ let weView = 'whole';
    Sound: background <30 / 35–40 / 55 dBA = 1/0/0, walls STC ≥45 + ceiling NRC ≥0.75 together = 1 ·
    Lighting: glazing VLT ≥40% = 1, CRI ≥90 = 1, sDA <55 / ≥55 / ≥75% = 0/1/3 · capped at 7 (LEED v5 NC max). */
 const q2 = {};
-const q2Today = () => Object.assign(q2, {view: 'lt50', plants: false, temp: 't28', noise: 'n35', stc: false, nrc: false, vlt: false, cri: false, sda: 'lt55'});
+/* Today (Vincent, 9 Dec): only daylight sDA ≥ 55% (assumed) = 1 / 7. Adaptability: dedicated quiet space = 1 (off today). */
+const Q2TODAY = {view: 'lt50', plants: false, quiet: false, temp: 't28', noise: 'n35', stc: false, nrc: false, vlt: false, cri: false, sda: 's55'};
+const q2Today = () => Object.assign(q2, Q2TODAY);
 /* Proposed = Vincent's pick (6 / 7): indoor plants only · 20–24 °C · quiet room + STC and NRC together · sDA ≥ 55% + CRI 90.
    "All improvements" switches on every feature at its maximum (capped at 7). */
-const Q2PROP = {view: 'lt50', plants: true, temp: 't20', noise: 'n30', stc: true, nrc: true, vlt: false, cri: true, sda: 's55'};
-const Q2MAX = {view: 'v100', plants: true, temp: 't20', noise: 'n30', stc: true, nrc: true, vlt: true, cri: true, sda: 's75'};
+const Q2PROP = {view: 'lt50', plants: true, quiet: false, temp: 't20', noise: 'n30', stc: true, nrc: true, vlt: false, cri: true, sda: 's55'};
+const Q2MAX = {view: 'v100', plants: true, quiet: true, temp: 't20', noise: 'n30', stc: true, nrc: true, vlt: true, cri: true, sda: 's75'};
 const q2Proposed = () => Object.assign(q2, Q2PROP);
 const q2Max = () => Object.assign(q2, Q2MAX);
 q2Today();
 function q2Score() {
   const bio = ({lt50: 0, v50: 1, v100: 2})[q2.view] + (q2.plants ? 1 : 0);
+  const ad = q2.quiet ? 1 : 0;
   const th = q2.temp === 't20' ? 1 : 0;
   const snd = (q2.noise === 'n30' ? 1 : 0) + (q2.stc && q2.nrc ? 1 : 0);
   const li = (q2.vlt ? 1 : 0) + (q2.cri ? 1 : 0) + ({lt55: 0, s55: 1, s75: 3})[q2.sda];
-  const sum = bio + th + snd + li;
-  return {bio, th, snd, li, sum, total: Math.min(7, sum)};
+  const sum = bio + ad + th + snd + li;
+  return {bio, ad, th, snd, li, sum, total: Math.min(7, sum)};
 }
 const Q2SW = [['plants', 'Indoor plants ≥ 10%'], ['stc', 'Walls STC ≥ 45'], ['nrc', 'Ceiling NRC ≥ 0.75'], ['vlt', 'Glazing VLT ≥ 40%'], ['cri', 'Lighting CRI ≥ 90']];
 
@@ -1316,6 +1319,7 @@ function panelHTML(cr) {
     '<p class="help" id="q2-help"></p>' +
     '<div class="row" style="align-items:center"><div class="t"><b>All improvements</b><p class="help">Every feature at its maximum.</p></div><button type="button" class="sw" role="switch" data-q2all="1" aria-checked="false" aria-label="Turn all EQc2 improvements on or off"></button></div>' +
     grp('Biophilic', 'q2-bio', '<div class="chips">' + chip('q2view', 'lt50', 'View < 50%') + chip('q2view', 'v50', '50%') + chip('q2view', 'v100', '100%') + '</div>' + sw2('plants', 'Indoor plants ≥ 10%')) +
+    grp('Adaptability', 'q2-ad', '<div class="row" style="align-items:center"><div class="t"><b>Dedicated quiet space</b><p class="help">Accessible low-stimulus space to retreat from sensory overload.</p></div><button type="button" class="sw" role="switch" data-q2sw="quiet" aria-checked="false" aria-label="Dedicated quiet space"></button></div>') +
     grp('Thermal', 'q2-th', '<div class="chips">' + chip('q2temp', 't18', '18°C') + chip('q2temp', 't20', '20–24°C') + chip('q2temp', 't28', '28°C') + '</div>') +
     grp('Sound', 'q2-snd', '<div class="chips">' + chip('q2noise', 'n30', '< 30 dBA') + chip('q2noise', 'n35', '35–40 dBA') + chip('q2noise', 'n55', '55 dBA') + '</div>' + sw2('stc', 'Walls STC ≥ 45') + sw2('nrc', 'Ceiling NRC ≥ 0.75') + '<p class="help">Walls and ceiling together = 1 point.</p>') +
     grp('Lighting', 'q2-li', sw2('vlt', 'Glazing VLT ≥ 40% (clearer glass)') + '<p class="help">Higher VLT lets more daylight in, so it earns the point. Dark glass does not count as glare control in LEED.</p>' + sw2('cri', 'Lighting CRI ≥ 90') + '<div class="chips" style="margin-top:6px">' + chip('q2sda', 'lt55', 'Daylight sDA < 55%') + chip('q2sda', 's55', '≥ 55%') + chip('q2sda', 's75', '≥ 75%') + '</div>');
@@ -1465,13 +1469,13 @@ function updatePanel() {
     const sc = q2Score();
     q('pts').innerHTML = sc.total + '<small> / 7</small>';
     q('blocks').innerHTML = Array.from({length: 7}, (_, i) => '<span class="blk' + (i < sc.total ? ' on' : '') + '"></span>').join('');
-    T('q2-bio', sc.bio + ' / 4'); T('q2-th', sc.th + ' / 1'); T('q2-snd', sc.snd + ' / 2'); T('q2-li', sc.li + ' / 5');
-    T('q2-help', sc.sum > 7 ? sc.sum + ' points in total, capped at 7.' : sc.sum ? sc.sum + ' points.' : 'Conventional room: no improvements.');
+    T('q2-bio', sc.bio + ' / 4'); T('q2-ad', sc.ad + ' / 1'); T('q2-th', sc.th + ' / 1'); T('q2-snd', sc.snd + ' / 2'); T('q2-li', sc.li + ' / 5');
+    T('q2-help', sc.sum > 7 ? sc.sum + ' points in total, capped at 7.' : sc.sum ? sc.sum + (sc.sum === 1 ? ' point.' : ' points.') : 'Conventional room: no improvements.');
     ['q2view', 'q2temp', 'q2noise', 'q2sda'].forEach(g => el.querySelectorAll('[data-g="' + g + '"]').forEach(b => b.setAttribute('aria-pressed', String(q2[g.slice(2)] === b.dataset.v))));
     el.querySelectorAll('[data-q2sw]').forEach(b => b.setAttribute('aria-checked', String(!!q2[b.dataset.q2sw])));
-    const Tq = {view: 'lt50', plants: false, temp: 't28', noise: 'n35', stc: false, nrc: false, vlt: false, cri: false, sda: 'lt55'}, eq = O => Object.keys(O).every(k => q2[k] === O[k]);
+    const eq = O => Object.keys(O).every(k => q2[k] === O[k]);
     el.querySelectorAll('[data-q2all]').forEach(b => b.setAttribute('aria-checked', String(eq(Q2MAX))));
-    mode = eq(Tq) ? 'today' : eq(Q2PROP) ? 'proposed' : 'custom';
+    mode = eq(Q2TODAY) ? 'today' : eq(Q2PROP) ? 'proposed' : 'custom';
   } else if (active === 'WEc2') {
     const sc = weScore();
     q('pts').innerHTML = sc.total + '<small> / 8</small>';
@@ -1638,7 +1642,7 @@ function zoomTo(b) {
   if (active === 'LTc5') { const d = b.dataset; if (d.evsw && ev[d.evsw]) goView(evFocus(d.evsw)); else if (d.evall) goView(ev.opt === 'alt' ? VIEWS.evB1 : evMainView()); return; }
   const d = b.dataset, Z = ZOOM[active]; if (!Z) return;
   if (active === 'EQc2') {
-    if (d.q2sw) { if (q2[d.q2sw]) goView(Z[d.q2sw]); }
+    if (d.q2sw) { if (q2[d.q2sw]) goView(Z[d.q2sw] || VIEWS.room6); }
     else if (d.g === 'q2temp') goView(Z[d.v]);
     else if (Z[d.g]) goView(Z[d.g]);
     else if (d.q2all) goView(VIEWS.room6);

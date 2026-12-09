@@ -1,5 +1,10 @@
 # Changelog
 
+## 9 Dec 2026 · EQc2: quiet space and today = 1 / 7 (Vincent)
+- 3D Explorer: new "Adaptability" group with a "Dedicated quiet space" switch (1 point; on with "All improvements", off today and in Proposed).
+- Today now assumes daylight sDA ≥ 55%: 1 / 7 in the 3D and on the credit page (was 2). Existing condition text: "Adaptable 0 pt: no dedicated quiet space."
+- Site total today: 7 (was 8); with proposals unchanged at 33. Cache version 20261209a.
+
 ## 8 Dec 2026 · Slides link, old 3D files removed
 - Footer on every page: link "How to use this website (slides)" (`guideDeck` in `data/project.js`).
 - Removed the unused old 3D viewer (`assets/js/hero3d.js`, `assets/models/ia-building.glb.js`, its CSS). Cache version 20261208c.
