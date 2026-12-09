@@ -176,7 +176,7 @@ LEED.ready(function (credits) {
       '<div class="res-bar"><span style="width:' + pctTotal + '%"></span></div>' +
       '<div class="res-counts"><span class="chip ok">Estimated ' + counts.ok + '</span><span class="chip prov">Rough (inputs missing) ' + counts.prov + '</span><span class="chip none">Needs data ' + counts.none + "</span></div>" +
       (state.lastChange ? '<p class="res-change">' + e(state.lastChange) + "</p>" : "") +
-      (state.start === "ia" && !state.edited ? '<p class="res-note"><strong>Why not 8, like the scorecard?</strong> EQc2&rsquo;s 2 points today come from options the tool does not model yet.</p>' : "") + "</div>";
+      (state.start === "ia" && !state.edited ? '<p class="res-note"><strong>Why not 7, like the scorecard?</strong> EQc2&rsquo;s 1 point today (assumed daylight, sDA &ge; 55%) is not in the tool&rsquo;s IA sample.</p>' : "") + "</div>";
 
     var projMissing = PROJECT_INPUTS.filter(function (f) { return f.required && proj[f.id] == null; }).map(function (f) { return f.label; });
     var keepY = window.scrollY;
