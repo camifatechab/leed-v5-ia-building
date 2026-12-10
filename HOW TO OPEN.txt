@@ -3,7 +3,7 @@ LEED v5 · IA Building website (GBRS Fall 2026)
 HOW TO OPEN
 1. Unzip the whole folder (right-click > Extract All). Don't open it from inside the zip.
 2. Double-click index.html. It opens in your browser. No installation or internet needed.
-   Online version: https://camifatechab.github.io/leed-v5-ia-building/
+   Online version: https://yosuatedja.github.io/leed-v5-ia-building/
 
 PAGES
 - LEED v5 Guide: what LEED is and how it works
